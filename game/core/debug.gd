@@ -121,6 +121,12 @@ func _run_script() -> void:
 			if pc2:
 				pc2.attack(d)
 			await get_tree().create_timer(1.5).timeout
+	if todo.begins_with("playbot:") and p:
+		var bot: Node = load("res://core/playbot.gd").new()
+		bot.scenario = todo.get_slice(":", 1)
+		bot.out_path = String(args.get("out", ""))
+		get_tree().current_scene.add_child(bot)
+		return
 	if todo == "trailer":
 		var trailer: Node = load("res://core/trailer.gd").new()
 		get_tree().current_scene.add_child(trailer)

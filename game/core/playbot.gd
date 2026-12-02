@@ -1,0 +1,379 @@
+extends Node
+## Play-test bot: plays the game through INPUT ONLY (key presses, mouse buttons,
+## mouse movement sent through Godot's input pipeline, exactly like a player).
+## It reads the game's state only to steer (as a player reads the screen) and to
+## write a log of what a player would notice: stuck, dead, floating, headless,
+## swarmed, camera in the face, a mount that won't go.
+##
+##   GODOT --path game --write-movie C:/out/x.avi --fixed-fps 30 --quit-after N -- \
+##         --do=playbot:arena --out=C:/out/arena.json
+## Scenarios: horse, arena, traverse, quest, town.
+
+var scenario := "arena"
+var out_path := ""
+var log: Array = []          ## [{t, kind, text}] in order
+var checks: Dictionary = {}  ## name -> {ok, detail}
+var _t0 := 0.0
+var _player: CharacterBody3D
+
+
+func _ready() -> void:
+	name = "PlayBot"
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_player = get_tree().get_first_node_in_group(&"player") as CharacterBody3D
+	_player.set("synthetic_look", true)
+	_t0 = _now()
+	_run.call_deferred()
+
+
+func _now() -> float:
+	return float(Engine.get_physics_frames()) / float(Engine.physics_ticks_per_second)
+
+
+func note(kind: String, text: String) -> void:
+	log.append({"t": snappedf(_now() - _t0, 0.01), "kind": kind, "text": text})
+	print("PLAYBOT %s %.1f %s" % [kind, _now() - _t0, text])
+
+
+func check(name_: String, ok: bool, detail := "") -> void:
+	checks[name_] = {"ok": ok, "detail": detail}
+	note("PASS" if ok else "FAIL", "%s  %s" % [name_, detail])
+
+
+# --- input, the only way the bot touches the game ---
+
+func press(action: StringName, down: bool) -> void:
+	var ev := InputEventAction.new()
+	ev.action = action
+	ev.pressed = down
+	ev.strength = 1.0 if down else 0.0
+	Input.parse_input_event(ev)
+
+
+func tap(action: StringName) -> void:
+	press(action, true)
+	await frames(2)
+	press(action, false)
+	await frames(1)
+
+
+func hold(action: StringName, seconds: float) -> void:
+	press(action, true)
+	await secs(seconds)
+	press(action, false)
+
+
+func key(code: Key) -> void:
+	var ev := InputEventKey.new()
+	ev.physical_keycode = code
+	ev.keycode = code
+	ev.pressed = true
+	Input.parse_input_event(ev)
+	await frames(2)
+	var up := ev.duplicate()
+	up.pressed = false
+	Input.parse_input_event(up)
+
+
+func mouse_move(rel: Vector2) -> void:
+	var ev := InputEventMouseMotion.new()
+	ev.relative = rel
+	ev.screen_relative = rel
+	Input.parse_input_event(ev)
+
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func secs(s: float) -> void:
+	await frames(int(s * Engine.physics_ticks_per_second))
+
+
+## Turns the view toward a point with mouse movement, a little each frame.
+func look_toward(point: Vector3, max_px := 60.0) -> float:
+	var to := point - _player.global_position
+	var want := atan2(-to.x, -to.z)
+	var d := wrapf(want - float(_player.look_yaw), -PI, PI)
+	var sens: float = _player.get("mouse_sensitivity") if _player.get("mouse_sensitivity") else 0.0025
+	var px := clampf(-d / sens, -max_px, max_px)
+	if absf(px) > 0.5:
+		mouse_move(Vector2(px, 0))
+	return absf(d)
+
+
+## Walks (holding W, steering with the mouse) until within `radius`. Logs if stuck.
+func walk_to(point: Vector3, radius := 1.5, timeout := 25.0, sprint := false) -> bool:
+	var start := _now()
+	var last_pos := _player.global_position
+	var last_check := _now()
+	press(&"move_forward", true)
+	if sprint:
+		press(&"sprint", true)
+	var ok := false
+	while _now() - start < timeout:
+		look_toward(point)
+		await frames(1)
+		var flat := Vector2(point.x - _player.global_position.x, point.z - _player.global_position.z)
+		if flat.length() < radius:
+			ok = true
+			break
+		if _now() - last_check > 2.0:
+			if _player.global_position.distance_to(last_pos) < 0.5:
+				note("STUCK", "no progress for 2 s at %s heading to %s" % [_v(_player.global_position), _v(point)])
+				# Try to get unstuck like a player: jump and veer.
+				await tap(&"jump")
+				mouse_move(Vector2(120, 0))
+			last_pos = _player.global_position
+			last_check = _now()
+	press(&"move_forward", false)
+	press(&"sprint", false)
+	return ok
+
+
+func _v(p: Vector3) -> String:
+	return "(%.1f, %.1f, %.1f)" % [p.x, p.y, p.z]
+
+
+# --- scenarios ---
+
+func _run() -> void:
+	await secs(1.0)
+	note("START", "scenario %s at %s" % [scenario, _v(_player.global_position)])
+	match scenario:
+		"horse":
+			await _horse()
+		"arena":
+			await _arena()
+		"traverse":
+			await _traverse()
+		"quest":
+			await _quest()
+		"town":
+			await _town()
+	_watch_common()
+	_save()
+	note("END", "%d checks, %d failed" % [checks.size(), checks.values().filter(func(c): return not c.ok).size()])
+
+
+func _watch_common() -> void:
+	# Things a player would see on any run.
+	var helm_ok := true
+	for m in _player.find_children("*", "MeshInstance3D", true, false):
+		if String(m.name).to_lower() in ["helm", "coif"] and not m.visible:
+			helm_ok = false
+	check("knight has his head at the end", helm_ok)
+
+
+func _horse() -> void:
+	var horse: Node3D = null
+	for h in get_tree().get_nodes_in_group(&"horses"):
+		if horse == null or h.global_position.distance_to(_player.global_position) < horse.global_position.distance_to(_player.global_position):
+			horse = h
+	if horse == null:
+		check("a horse exists", false)
+		return
+	note("INFO", "nearest horse at %s, %.1f m away" % [_v(horse.global_position), horse.global_position.distance_to(_player.global_position)])
+	var reached := await walk_to(horse.global_position, 1.8, 40.0, true)
+	check("walked up to the horse", reached)
+	await tap(&"interact")
+	await secs(1.0)
+	check("pressing E mounts and stays mounted", _player.get("riding") != null, "riding=%s" % str(_player.get("riding") != null))
+	if _player.get("riding") == null:
+		return
+	var from := horse.global_position
+	await hold(&"move_forward", 4.0)
+	var walked := horse.global_position.distance_to(from)
+	check("holding W rides forward", walked > 6.0, "%.1f m in 4 s" % walked)
+	from = horse.global_position
+	press(&"move_forward", true)
+	press(&"sprint", true)
+	await secs(3.0)
+	var gallop := horse.global_position.distance_to(from)
+	check("Shift gallops", gallop > 18.0, "%.1f m in 3 s" % gallop)
+	var yaw0: float = horse.rotation.y
+	press(&"move_left", true)
+	await secs(1.0)
+	press(&"move_left", false)
+	check("A steers", absf(wrapf(horse.rotation.y - yaw0, -PI, PI)) > 0.3, "turned %.2f rad" % absf(wrapf(horse.rotation.y - yaw0, -PI, PI)))
+	press(&"sprint", false)
+	press(&"move_forward", false)
+	await secs(2.5)
+	await tap(&"interact")
+	await secs(1.0)
+	check("E gets down", _player.get("riding") == null)
+	var ground: float = _ground_y(_player.global_position)
+	check("lands on his feet, not in the ground", absf(_player.global_position.y - ground) < 0.6, "y %.2f ground %.2f" % [_player.global_position.y, ground])
+
+
+func _ground_y(p: Vector3) -> float:
+	var q := PhysicsRayQueryParameters3D.create(p + Vector3.UP * 3.0, p + Vector3.DOWN * 20.0, 1)
+	var hit := _player.get_world_3d().direct_space_state.intersect_ray(q)
+	return hit.position.y if hit else p.y
+
+
+func _arena() -> void:
+	await tap(&"arena_start")
+	await secs(2.0)
+	var arena := get_tree().get_first_node_in_group(&"arena")
+	check("G starts the arena", arena != null and arena.running)
+	var pc: Node = _player.get_node("Combat")
+	var landed := [0]
+	var taken := [0.0]
+	pc.hit_landed.connect(func(_o, r): if r.outcome == "hit": landed[0] += 1)
+	pc.fighter.damaged.connect(func(a, _d): taken[0] += a)
+	var max_swingers := 0
+	var min_cam := INF
+	var deaths := 0
+	var was_alive := true
+	var start := _now()
+	var corpse_reports := 0
+	while _now() - start < 45.0:
+		var foe := _nearest_enemy()
+		var alive: bool = pc.fighter.is_alive()
+		if was_alive and not alive:
+			deaths += 1
+			note("DIED", "player died at %.0f s" % (_now() - start))
+		was_alive = alive
+		if not alive:
+			await secs(1.0)
+			if arena and not arena.running:
+				await tap(&"arena_start")
+			continue
+		# How many enemies are winding up or striking at me right now?
+		var n := 0
+		for e in get_tree().get_nodes_in_group(&"enemies"):
+			if e.combat.fighter.is_alive() and e.combat.fighter.state in ["windup", "release"] \
+					and e.global_position.distance_to(_player.global_position) < 3.5:
+				n += 1
+		max_swingers = maxi(max_swingers, n)
+		min_cam = minf(min_cam, _player._rig.closeness())
+		if foe == null:
+			await frames(5)
+			continue
+		var d: float = foe.global_position.distance_to(_player.global_position)
+		look_toward(foe.global_position, 90.0)
+		if pc.threat_direction != "" and not pc.threat_unblockable:
+			await hold(&"block", 0.35)
+		elif pc.threat_unblockable:
+			await tap(&"dodge")
+		elif d > 2.2:
+			press(&"move_forward", true)
+			await frames(6)
+			press(&"move_forward", false)
+		else:
+			# Flick the mouse to pick a side, then strike, like a player.
+			var flicks := [Vector2(70, 0), Vector2(-70, 0), Vector2(0, -60), Vector2(0, 60)]
+			mouse_move(flicks[randi() % 4])
+			await frames(1)
+			await tap(&"attack")
+			await secs(0.5)
+		# Corpses: anything dead for 2 s should be lying on the ground.
+		for e in get_tree().get_nodes_in_group(&"enemies"):
+			if not e.combat.fighter.is_alive() and e.get("_dead_time") != null and e._dead_time > 2.5 and corpse_reports < 6 and not e.has_meta(&"checked"):
+				e.set_meta(&"checked", true)
+				var sk: Skeleton3D = e.get("_skeleton")
+				if sk:
+					var low := INF
+					for b in sk.get_bone_count():
+						low = minf(low, (sk.global_transform * sk.get_bone_global_pose(b)).origin.y)
+					var g := _ground_y(e.global_position)
+					corpse_reports += 1
+					check("corpse %d lies on the ground" % corpse_reports, low - g < 0.25, "lowest bone %.2f m above ground" % (low - g))
+	check("enemies take turns (at most 1 swinging at once)", max_swingers <= 1, "max %d at once" % max_swingers)
+	check("camera never jammed into the knight", min_cam > 1.0, "closest %.2f m" % min_cam)
+	check("my blows land", landed[0] >= 3, "%d hits in 45 s" % landed[0])
+	note("INFO", "took %.0f damage, died %d times, arena wave %s" % [taken[0], deaths, str(arena.wave) if arena else "-"])
+
+
+func _nearest_enemy() -> Node3D:
+	var best: Node3D = null
+	for e in get_tree().get_nodes_in_group(&"enemies"):
+		if not e.combat.fighter.is_alive():
+			continue
+		if best == null or e.global_position.distance_to(_player.global_position) < best.global_position.distance_to(_player.global_position):
+			best = e
+	return best
+
+
+func _traverse() -> void:
+	var trav: Node = _player.get_node_or_null("Traversal")
+	# Jump, then Space in the air: the shield vault.
+	await tap(&"jump")
+	await secs(0.35)
+	var vy0: float = _player.velocity.y
+	await tap(&"jump")
+	await frames(2)
+	check("Space in mid-air kicks off the shield", _player.velocity.y > 3.0 and trav and trav.air_jumps == 1, "vy %.1f -> %.1f" % [vy0, _player.velocity.y])
+	await secs(0.5)
+	await tap(&"jump")
+	await frames(3)
+	var gliding: bool = trav != null and trav.mode == "glide"
+	check("Space again opens the glider", gliding, "mode=%s" % (trav.mode if trav else "?"))
+	await secs(1.0)
+	if gliding:
+		await tap(&"jump")
+	await secs(2.0)
+	# Sprint, then Ctrl: the shield slide.
+	press(&"move_forward", true)
+	press(&"sprint", true)
+	await secs(1.2)
+	await tap(&"crouch")
+	await frames(4)
+	check("sprint + Ctrl starts a shield slide", trav != null and trav.mode == "slide", "mode=%s" % (trav.mode if trav else "?"))
+	press(&"move_forward", false)
+	press(&"sprint", false)
+	await secs(3.0)
+	await tap(&"throw_shield")
+	await frames(3)
+	check("R throws the shield", trav != null and trav.shield_out != null)
+	await secs(3.0)
+	check("the shield comes back", trav != null and trav.shield_out == null)
+
+
+func _quest() -> void:
+	var captain: Node3D = null
+	for n in get_tree().get_nodes_in_group(&"npcs"):
+		if n.get("npc_id") == "captain":
+			captain = n
+	if captain == null:
+		check("Captain Raimon is in the ward", false)
+		return
+	var reached := await walk_to(captain.global_position, 2.2, 40.0)
+	check("walked to Captain Raimon", reached)
+	look_toward(captain.global_position, 200.0)
+	await frames(3)
+	var stage0: String = Story.stage("arrival")
+	await tap(&"interact")
+	await secs(1.0)
+	var ui := get_tree().get_first_node_in_group(&"dialogue_ui")
+	check("E opens his dialogue", ui != null and ui.get("talk") != null)
+	for i in 6:
+		await key(KEY_1)
+		await secs(0.8)
+	note("INFO", "arrival quest stage %s -> %s; journal: %s" % [stage0, Story.stage("arrival"), Story.objective()])
+	check("talking moves the story on", Story.stage("arrival") != stage0 or Story.is_done("arrival"))
+
+
+func _town() -> void:
+	# Out of the gate and down the road through the village: watch for walls you can't pass.
+	var route := [Vector3(1, 0, 14), Vector3(1, 0, 26), Vector3(Terrain_road(50), 0, 50), Vector3(Terrain_road(80), 0, 80), Vector3(Terrain_road(110), 0, 110)]
+	var all_ok := true
+	for p in route:
+		var ok := await walk_to(p, 2.0, 30.0, true)
+		all_ok = all_ok and ok
+		note("INFO", "waypoint %s %s" % [_v(p), "reached" if ok else "NOT reached"])
+	check("walked from the ward through the village", all_ok)
+
+
+func Terrain_road(z: float) -> float:
+	return load("res://world/terrain.gd").road_x(z)
+
+
+func _save() -> void:
+	if out_path == "":
+		return
+	var f := FileAccess.open(out_path, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify({"scenario": scenario, "checks": checks, "log": log}, "  "))

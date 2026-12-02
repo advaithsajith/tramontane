@@ -54,6 +54,8 @@ var speed_scale := 1.0
 var frozen := false
 ## The horse being ridden, or null.
 var riding: Node = null
+## The play-test bot moves the mouse without capturing the real cursor.
+var synthetic_look := false
 var _combat_cam := 0.0
 var body_yaw := 0.0
 var anim: Anim
@@ -201,7 +203,7 @@ func respawn() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or synthetic_look:
 			apply_mouse_motion((event as InputEventMouseMotion).screen_relative)
 	elif event.is_action_pressed(&"ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
