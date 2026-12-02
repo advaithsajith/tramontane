@@ -1,0 +1,321 @@
+{
+ "axes": "Godot axes after export: +Y up, length along X, the front (door) faces +Z. Origin at ground level in the middle of the footprint; masonry continues below the origin (plinth_below_origin) for sloping ground.",
+ "uv": "1 UV unit = 2 m; bind textures by material slot name; COLOR_0 is baked AO x grime (multiply into albedo).",
+ "pieces": {
+  "house_small": {
+   "file": "house_small.glb",
+   "triangles": 7534,
+   "material_slots": [
+    "medieval_blocks_05",
+    "worn_cracked_plaster",
+    "dark_wooden_planks",
+    "medieval_wood",
+    "iron",
+    "medieval_blocks_03",
+    "old_planks_02",
+    "clay_roof_tiles_02"
+   ],
+   "bbox": {
+    "min": [
+     -3.37,
+     -1.5,
+     -3.12
+    ],
+    "max": [
+     3.35,
+     4.95,
+     3.13
+    ]
+   },
+   "footprint_xz": [
+    6.72,
+    6.25
+   ],
+   "door_faces": "+Z",
+   "plinth_below_origin": 1.5,
+   "notes": "One storey and a loft. Door and one window on the front, windows on the back and right end."
+  },
+  "house_two_storey": {
+   "file": "house_two_storey.glb",
+   "triangles": 11786,
+   "material_slots": [
+    "medieval_blocks_05",
+    "worn_cracked_plaster",
+    "dark_wooden_planks",
+    "medieval_wood",
+    "iron",
+    "medieval_blocks_03",
+    "old_planks_02",
+    "clay_roof_tiles_02"
+   ],
+   "bbox": {
+    "min": [
+     -4.37,
+     -1.5,
+     -3.61
+    ],
+    "max": [
+     4.35,
+     7.56,
+     4.28
+    ]
+   },
+   "footprint_xz": [
+    8.72,
+    7.89
+   ],
+   "door_faces": "+Z",
+   "plinth_below_origin": 1.5,
+   "notes": "Outside stone stair along the front (foot at X=-3.6, landing X=-0.6..+1.2) to the upper door; stable door at X=+2.6. The stair adds 1.05 m in front of the wall."
+  },
+  "house_timber": {
+   "file": "house_timber.glb",
+   "triangles": 11794,
+   "material_slots": [
+    "medieval_blocks_05",
+    "dark_wooden_planks",
+    "medieval_wood",
+    "iron",
+    "medieval_blocks_03",
+    "old_planks_02",
+    "worn_cracked_plaster",
+    "clay_roof_tiles_02"
+   ],
+   "bbox": {
+    "min": [
+     -3.92,
+     -1.5,
+     -3.61
+    ],
+    "max": [
+     3.9,
+     7.56,
+     4.08
+    ]
+   },
+   "footprint_xz": [
+    7.82,
+    7.68
+   ],
+   "door_faces": "+Z",
+   "plinth_below_origin": 1.5,
+   "notes": "Stone ground floor, timber-framed upper floor jettied 0.45 m over the front. Back door too."
+  },
+  "workshop": {
+   "file": "workshop.glb",
+   "triangles": 7792,
+   "material_slots": [
+    "medieval_blocks_03",
+    "medieval_blocks_05",
+    "dark_wooden_planks",
+    "old_planks_02",
+    "clay_roof_tiles_02",
+    "iron"
+   ],
+   "bbox": {
+    "min": [
+     -3.87,
+     -1.5,
+     -3.13
+    ],
+    "max": [
+     3.85,
+     4.34,
+     3.12
+    ]
+   },
+   "footprint_xz": [
+    7.72,
+    6.26
+   ],
+   "door_faces": "+Z",
+   "plinth_below_origin": 1.5,
+   "notes": "Open front on posts; stone back wall and left end wall; forge, anvil, bench and trough inside."
+  },
+  "bread_oven": {
+   "file": "bread_oven.glb",
+   "triangles": 3813,
+   "material_slots": [
+    "medieval_blocks_05",
+    "medieval_blocks_03",
+    "worn_cracked_plaster",
+    "dark_wooden_planks",
+    "clay_roof_tiles_02",
+    "old_planks_02"
+   ],
+   "bbox": {
+    "min": [
+     -1.78,
+     -1.5,
+     -2.0
+    ],
+    "max": [
+     1.75,
+     2.95,
+     1.77
+    ]
+   },
+   "footprint_xz": [
+    3.53,
+    3.76
+   ],
+   "door_faces": "+Z",
+   "plinth_below_origin": 1.5,
+   "notes": "Domed oven on a stone base under a tiled shelter; the oven mouth faces the front."
+  },
+  "well_village": {
+   "file": "well_village.glb",
+   "triangles": 2954,
+   "material_slots": [
+    "medieval_blocks_05",
+    "medieval_blocks_03",
+    "dark_wooden_planks",
+    "iron",
+    "rope",
+    "old_planks_02"
+   ],
+   "bbox": {
+    "min": [
+     -1.35,
+     -1.5,
+     -1.35
+    ],
+    "max": [
+     1.35,
+     2.7,
+     1.35
+    ]
+   },
+   "footprint_xz": [
+    2.7,
+    2.7
+   ],
+   "door_faces": "n/a",
+   "plinth_below_origin": 1.5,
+   "notes": "Stone ring 0.86 m radius with a pulley post on the +X side. Shaft modelled 1.4 m deep."
+  },
+  "field_wall": {
+   "file": "field_wall.glb",
+   "triangles": 5000,
+   "material_slots": [
+    "rock_3"
+   ],
+   "bbox": {
+    "min": [
+     -3.0,
+     -1.0,
+     -0.33
+    ],
+    "max": [
+     3.0,
+     1.12,
+     0.35
+    ]
+   },
+   "footprint_xz": [
+    6.0,
+    0.69
+   ],
+   "door_faces": "n/a",
+   "plinth_below_origin": 1.0,
+   "notes": "Dry-stone wall, 6 m, ends at X=+-3 butt together; 1.0-1.1 m high, footing to Y=-1.0."
+  },
+  "fence": {
+   "file": "fence.glb",
+   "triangles": 2720,
+   "material_slots": [
+    "dark_wooden_planks",
+    "old_planks_02"
+   ],
+   "bbox": {
+    "min": [
+     -2.05,
+     -0.8,
+     -0.06
+    ],
+    "max": [
+     2.04,
+     1.21,
+     0.06
+    ]
+   },
+   "footprint_xz": [
+    4.09,
+    0.13
+   ],
+   "door_faces": "n/a",
+   "plinth_below_origin": 0.8,
+   "notes": "Wattle fence, 4 m, stakes at X=+-2 shared with the next section; stakes go 0.8 m into the ground."
+  }
+ },
+ "trees": {
+  "stone_pine": {
+   "full": {
+    "file": "trees/stone_pine.glb",
+    "triangles": 2275
+   },
+   "height": 14.84,
+   "canopy_radius": 8.25,
+   "far": {
+    "file": "trees/stone_pine_far.glb",
+    "triangles": 280
+   },
+   "material_slots": [
+    "pine_bark",
+    "leaves_stone_pine"
+   ],
+   "notes": "Origin at the trunk base (trunk continues 0.3 m below). Leaf texture drawn in make_trees.py, embedded, alpha MASK 0.45, double sided."
+  },
+  "holm_oak": {
+   "full": {
+    "file": "trees/holm_oak.glb",
+    "triangles": 2742
+   },
+   "height": 10.46,
+   "canopy_radius": 5.94,
+   "far": {
+    "file": "trees/holm_oak_far.glb",
+    "triangles": 304
+   },
+   "material_slots": [
+    "pine_bark",
+    "leaves_holm_oak"
+   ],
+   "notes": "Origin at the trunk base (trunk continues 0.3 m below). Leaf texture drawn in make_trees.py, embedded, alpha MASK 0.45, double sided."
+  },
+  "cypress": {
+   "full": {
+    "file": "trees/cypress.glb",
+    "triangles": 2238
+   },
+   "height": 12.04,
+   "canopy_radius": 3.15,
+   "far": {
+    "file": "trees/cypress_far.glb",
+    "triangles": 158
+   },
+   "material_slots": [
+    "pine_bark",
+    "leaves_cypress"
+   ],
+   "notes": "Origin at the trunk base (trunk continues 0.3 m below). Leaf texture drawn in make_trees.py, embedded, alpha MASK 0.45, double sided."
+  },
+  "olive": {
+   "full": {
+    "file": "trees/olive.glb",
+    "triangles": 2063
+   },
+   "height": 7.39,
+   "canopy_radius": 4.2,
+   "far": {
+    "file": "trees/olive_far.glb",
+    "triangles": 240
+   },
+   "material_slots": [
+    "pine_bark",
+    "leaves_olive"
+   ],
+   "notes": "Origin at the trunk base (trunk continues 0.3 m below). Leaf texture drawn in make_trees.py, embedded, alpha MASK 0.45, double sided."
+  }
+ }
+}

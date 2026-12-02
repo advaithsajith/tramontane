@@ -1,0 +1,71 @@
+{
+ "atk_left": {
+  "length": 1.1,
+  "part_ends": [
+   0.3333,
+   1.1
+  ]
+ },
+ "atk_right": {
+  "length": 1.2667,
+  "part_ends": [
+   0.4333,
+   1.2667
+  ]
+ },
+ "atk_overhead": {
+  "length": 1.6,
+  "part_ends": [
+   1.6
+  ]
+ },
+ "atk_thrust": {
+  "length": 1.2667,
+  "part_ends": [
+   1.2667
+  ]
+ },
+ "atk_heavy": {
+  "length": 3.4667,
+  "part_ends": [
+   3.4667
+  ]
+ },
+ "block": {
+  "length": 1.0,
+  "part_ends": [
+   1.0
+  ]
+ },
+ "knockback": {
+  "length": 0.6667,
+  "part_ends": [
+   0.6667
+  ]
+ },
+ "shield_idle": {
+  "length": 2.0,
+  "part_ends": [
+   2.0
+  ]
+ },
+ "shield_bash": {
+  "length": 0.6667,
+  "part_ends": [
+   0.6667
+  ]
+ },
+ "guard_break": {
+  "length": 0.8667,
+  "part_ends": [
+   0.8667
+  ]
+ },
+ "punch": {
+  "length": 0.8333,
+  "part_ends": [
+   0.3667,
+   0.8333
+  ]
+ }
+}

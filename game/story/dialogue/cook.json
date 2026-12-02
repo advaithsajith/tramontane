@@ -1,0 +1,34 @@
+{
+  "speaker": "Esclarmonda the cook",
+  "entries": [
+    {"if": ["!active:cooks_salt", "!done:cooks_salt"], "node": "ask"},
+    {"if": ["stage:cooks_salt=fetch", "flag:has_salt"], "node": "thanks"},
+    {"if": ["stage:cooks_salt=fetch"], "node": "wait"},
+    {"node": "idle"}
+  ],
+  "nodes": {
+    "ask": {
+      "text": "You! You have two arms. Bertrand promised me a basket of salt for the pot this morning, and it is still sitting in his stores by the east wall. Fetch it, would you? I cannot leave the fire.",
+      "choices": [
+        {"text": "I'll bring it.", "do": ["start:cooks_salt"], "next": "where"},
+        {"text": "I am a knight, not a kitchen boy.", "next": "proud"}
+      ]
+    },
+    "where": {
+      "text": "Bless you. The basket by the barrels, against the east wall."
+    },
+    "proud": {
+      "text": "A knight with an empty belly is a dead knight. Suit yourself."
+    },
+    "wait": {
+      "text": "The salt, knight. The basket by the barrels."
+    },
+    "thanks": {
+      "text": "Ah! Now the stew will taste of something. Here, a few sous, and a bowl when it's ready.",
+      "do": ["coins:+5", "unflag:has_salt", "done:cooks_salt"]
+    },
+    "idle": {
+      "text": "Stew's on. Mind the fire."
+    }
+  }
+}

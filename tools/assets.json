@@ -1,0 +1,16 @@
+[
+  {"id": "castle_wall_slates", "source": "polyhaven", "res": "2k", "use": "curtain walls"},
+  {"id": "old_stone_wall", "source": "polyhaven", "res": "2k", "use": "towers and keep"},
+  {"id": "castle_wall_varriation", "source": "polyhaven", "res": "1k", "use": "wall bases, stable, well"},
+  {"id": "cobblestone_floor_04", "source": "polyhaven", "res": "2k", "use": "courtyard ground"},
+  {"id": "brown_mud_dry", "source": "polyhaven", "res": "1k", "use": "dirt at wall feet and stable"},
+  {"id": "clay_roof_tiles_02", "source": "polyhaven", "res": "1k", "use": "roofs"},
+  {"id": "old_planks_02", "source": "polyhaven", "res": "1k", "use": "planks, cart, crates"},
+  {"id": "medieval_wood", "source": "polyhaven", "res": "1k", "use": "studded doors"},
+  {"id": "dark_wooden_planks", "source": "polyhaven", "res": "1k", "use": "beams, barrels"},
+  {"id": "rough_linen", "source": "polyhaven", "res": "1k", "use": "banners, surcoat"},
+  {"id": "brown_leather", "source": "polyhaven", "res": "1k", "use": "belts, boots, straps"},
+  {"id": "large_sandstone_blocks_01", "source": "polyhaven", "res": "2k", "use": "ashlar wall faces, keep"},
+  {"id": "medieval_blocks_03", "source": "polyhaven", "res": "1k", "use": "dressed stone: quoins, surrounds, steps, copings"},
+  {"id": "medieval_blocks_05", "source": "polyhaven", "res": "1k", "use": "squared rubble, wall variants"}
+]

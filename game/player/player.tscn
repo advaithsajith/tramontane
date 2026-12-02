@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://player/camera_rig.gd" id="2_rig"]
+[ext_resource type="Script" path="res://audio/footsteps.gd" id="3_steps"]
+
+[sub_resource type="CapsuleShape3D" id="capsule"]
+resource_local_to_scene = true
+radius = 0.35
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="probe"]
+radius = 0.15
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+floor_constant_speed = true
+floor_max_angle = 0.802851
+floor_snap_length = 0.3
+script = ExtResource("1_player")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("capsule")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("2_rig")
+
+[node name="Pivot" type="Node3D" parent="CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="Arm" type="SpringArm3D" parent="CameraRig/Pivot"]
+shape = SubResource("probe")
+spring_length = 3.2
+margin = 0.05
+
+[node name="Camera" type="Camera3D" parent="CameraRig/Pivot/Arm"]
+current = true
+fov = 75.0
+near = 0.05
+far = 2000.0
+
+[node name="Footsteps" type="Node3D" parent="."]
+script = ExtResource("3_steps")

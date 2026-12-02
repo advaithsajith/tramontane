@@ -1,0 +1,44 @@
+{
+  "speaker": "King Aimeric",
+  "entries": [
+    {
+      "if": [
+        "stage:royal_visit=greet"
+      ],
+      "node": "greet"
+    },
+    {
+      "node": "idle"
+    }
+  ],
+  "nodes": {
+    "greet": {
+      "text": "Vaucroix. I sent you here to be forgotten, and you have made yourself the talk of the coast. You broke a crown officer's champion in my own port. Should I thank you, or hang you?",
+      "choices": [
+        {
+          "text": "Cabrol robbed your treasury, sire. I only stopped him.",
+          "next": "humble"
+        },
+        {
+          "text": "You took everything from me on a lie. I have earned some of it back.",
+          "next": "defiant"
+        }
+      ]
+    },
+    "humble": {
+      "text": "So my seneschal tells me, now that it is done. Keep the port, then. Keep it well, and keep away from my daughter. The next time you see her across a room, you will look at the floor.",
+      "do": [
+        "stage:royal_visit=night"
+      ]
+    },
+    "defiant": {
+      "text": "A lie? The princess's own maid swore to it. Careful, Vaucroix. A port is a small thing to give and a smaller thing to take back. Keep away from my daughter.",
+      "do": [
+        "stage:royal_visit=night"
+      ]
+    },
+    "idle": {
+      "text": "We have spoken, Vaucroix."
+    }
+  }
+}

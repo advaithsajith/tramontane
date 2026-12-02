@@ -1,0 +1,564 @@
+{
+ "axes": "Godot axes after export: +Y up. A piece's length runs along X; a wall's outside (enemy) face points +Z and its courtyard face -Z. (In Blender these were -Y and +Y.) Origins are at ground level in the middle of the footprint unless a piece says otherwise.",
+ "uv": "Projected so 1 UV unit = 2 m. No textures are embedded: bind them by material slot name. Tangents exported.",
+ "surfaces": "large_sandstone_blocks_01 = wall faces and bossed blocks; medieval_blocks_03 = dressed stone (quoins, arch and slit surrounds, string courses, copings, corbels, paving, steps); medieval_blocks_05 = rubble infill.",
+ "vertex_colour": "COLOR_0 (`Col`): baked ambient occlusion x grime, linear, white = clean. Multiply albedo by it.",
+ "assembled_triangles": 398903,
+ "pieces": {
+  "wall_straight": {
+   "file": "wall_straight.glb",
+   "triangles": 9114,
+   "material_slots": [
+    "large_sandstone_blocks_01",
+    "medieval_blocks_03"
+   ],
+   "bbox": {
+    "min": [
+     -3.0,
+     -0.256,
+     -1.336
+    ],
+    "max": [
+     3.0,
+     11.202,
+     1.634
+    ]
+   },
+   "size": [
+    6.0,
+    11.458,
+    2.97
+   ],
+   "length_axis": "X",
+   "length": 6.0,
+   "outside_face": "+Z",
+   "courtyard_face": "-Z",
+   "connects": "Tile end to end every 6 m along local X (ends at X=-3 and X=+3). Crenels fall on the joints. Ends may be buried in tower_round, gatehouse or keep_front. All wall_straight variants are interchangeable.",
+   "notes": "Curtain wall centred on local Z=0. Wall-walk surface at Y=9.0; parapet sill 9.95, merlon tops 11.2. Wall-walk 1.8 m wide (Z -1.32..+0.5), open on the courtyard side, carried on corbels. Masonry continues 0.25 m below Y=0. The battered base steps out to Z=+1.55 at ground level; water spouts reach Z=+1.52. Lower 3 m of both faces is modelled bossed blocks; blocks that straddle a section joint are split between neighbours on shared course lines, so any variant may follow any other. Plain variant: one arrow loop at X=0."
+  },
+  "wall_straight_a": {
+   "file": "wall_straight_a.glb",
+   "triangles": 9588,
+   "material_slots": [
+    "large_sandstone_blocks_01",
+    "medieval_blocks_03"
+   ],
+   "bbox": {
+    "min": [
+     -3.0,
+     -0.256,
+     -1.336
+    ],
+    "max": [
+     3.0,
+     11.202,
+     1.636
+    ]
+   },
+   "size": [
+    6.0,
+    11.458,
+    2.972
+   ],
+   "length_axis": "X",
+   "length": 6.0,
+   "outside_face": "+Z",
+   "courtyard_face": "-Z",
+   "connects": "Tile end to end every 6 m along local X (ends at X=-3 and X=+3). Crenels fall on the joints. Ends may be buried in tower_round, gatehouse or keep_front. All wall_straight variants are interchangeable.",
+   "notes": "Curtain wall centred on local Z=0. Wall-walk surface at Y=9.0; parapet sill 9.95, merlon tops 11.2. Wall-walk 1.8 m wide (Z -1.32..+0.5), open on the courtyard side, carried on corbels. Masonry continues 0.25 m below Y=0. The battered base steps out to Z=+1.55 at ground level; water spouts reach Z=+1.52. Lower 3 m of both faces is modelled bossed blocks; blocks that straddle a section joint are split between neighbours on shared course lines, so any variant may follow any other. Variant a: two ground-level arrow loops in arched embrasures at X=-1.5 and X=+1.5."
+  },
+  "wall_straight_b": {
+   "file": "wall_straight_b.glb",
+   "triangles": 9978,
+   "material_slots": [
+    "large_sandstone_blocks_01",
+    "medieval_blocks_03",
+    "medieval_blocks_05"
+   ],
+   "bbox": {
+    "min": [
+     -3.0,
+     -0.256,
+     -1.336
+    ],
+    "max": [
+     3.0,
+     11.202,
+     1.66
+    ]
+   },
+   "size": [
+    6.0,
+    11.458,
+    2.996
+   ],
+   "length_axis": "X",
+   "length": 6.0,
+   "outside_face": "+Z",
+   "courtyard_face": "-Z",
+   "connects": "Tile end to end every 6 m along local X (ends at X=-3 and X=+3). Crenels fall on the joints. Ends may be buried in tower_round, gatehouse or keep_front. All wall_straight variants are interchangeable.",
+   "notes": "Curtain wall centred on local Z=0. Wall-walk surface at Y=9.0; parapet sill 9.95, merlon tops 11.2. Wall-walk 1.8 m wide (Z -1.32..+0.5), open on the courtyard side, carried on corbels. Masonry continues 0.25 m below Y=0. The battered base steps out to Z=+1.55 at ground level; water spouts reach Z=+1.52. Lower 3 m of both faces is modelled bossed blocks; blocks that straddle a section joint are split between neighbours on shared course lines, so any variant may follow any other. Variant b: a blocked-up arch on the courtyard face, a second row of putlog holes outside, stones missing."
+  },
+  "wall_straight_c": {
+   "file": "wall_straight_c.glb",
+   "triangles": 11406,
+   "material_slots": [
+    "large_sandstone_blocks_01",
+    "medieval_blocks_03",
+    "medieval_blocks_05",
+    "dark_wooden_planks",
+    "iron",
+    "rope"
+   ],
+   "bbox": {
+    "min": [
+     -3.0,
+     -0.256,
+     -2.405
+    ],
+    "max": [
+     3.0,
+     11.204,
+     1.637
+    ]
+   },
+   "size": [
+    6.0,
+    11.46,
+    4.042
+   ],
+   "length_axis": "X",
+   "length": 6.0,
+   "outside_face": "+Z",
+   "courtyard_face": "-Z",
+   "connects": "Tile end to end every 6 m along local X (ends at X=-3 and X=+3). Crenels fall on the joints. Ends may be buried in tower_round, gatehouse or keep_front. All wall_straight variants are interchangeable.",
+   "notes": "Curtain wall centred on local Z=0. Wall-walk surface at Y=9.0; parapet sill 9.95, merlon tops 11.2. Wall-walk 1.8 m wide (Z -1.32..+0.5), open on the courtyard side, carried on corbels. Masonry continues 0.25 m below Y=0. The battered base steps out to Z=+1.55 at ground level; water spouts reach Z=+1.52. Lower 3 m of both faces is modelled bossed blocks; blocks that straddle a section joint are split between neighbours on shared course lines, so any variant may follow any other. Variant c: one arrow loop at X=+1.25, a rubble repair and a timber hoist beam on the courtyard face, beam stubs outside, heavier damp on the courtyard face (use it where that face looks north)."
+  },
+  "wall_stair": {
+   "file": "wall_stair.glb",
+   "triangles": 24812,
+   "material_slots": [
+    "large_sandstone_blocks_01",
+    "medieval_blocks_03",
+    "dark_wooden_planks"
+   ],
+   "bbox": {
+    "min": [
+     -6.003,
+     -0.256,
+     -2.518
+    ],
+    "max": [
+     6.0,
+     11.203,
+     1.646
+    ]
+   },
+   "size": [
+    12.003,
+    11.459,
+    4.164
+   ],
+   "length_axis": "X",
+   "length": 12.0,
+   "outside_face": "+Z",
+   "courtyard_face": "-Z",
+   "connects": "Takes the place of TWO wall sections (ends at X=-6 and X=+6). Same end profile as wall_straight.",
+   "notes": "Curtain wall centred on local Z=0. Wall-walk surface at Y=9.0; parapet sill 9.95, merlon tops 11.2. Wall-walk 1.8 m wide (Z -1.32..+0.5), open on the courtyard side, carried on corbels. Masonry continues 0.25 m below Y=0. The battered base steps out to Z=+1.55 at ground level; water spouts reach Z=+1.52. Lower 3 m of both faces is modelled bossed blocks; blocks that straddle a section joint are split between neighbours on shared course lines, so any variant may follow any other. One straight stone flight on the courtyard side: foot at X=+5.55, climbing toward -X, 40 risers of 0.225 m, treads 0.28 m, flight 1.5 m wide (Z from -0.92 to -2.45), top landing X=-6..-5.37 level with the wall-walk. Timber rail on the open side."
+  },
+  "wall_corner": {
+   "file": "wall_corner.glb",
+   "triangles": 2568,
+   "material_slots": [
+    "large_sandstone_blocks_01",
+    "medieval_blocks_03"
+   ],
+   "bbox": {
+    "min": [
+     -1.647,
+     -0.253,
+     -1.392
+    ],
+    "max": [
+     1.392,
+     11.143,
+     1.647
+    ]
+   },
+   "size": [
+    3.039,
+    11.396,
+    3.039
+   ],
+   "length_axis": "none",
+   "outside_face": "-X and +Z (the outer angle)",
+   "courtyard_face": "toward +X,-Z",
+   "connects": "Place at the point where two wall centre lines cross. One wall leaves along local +X, the other along local -Z; both wall ends stop AT the origin. Rotations for a ward with north = -Z: SW corner 0, SE 90, NE 180, NW 270.",
+   "notes": "A closed solid filling the outer quadrant (the wall bodies overlap on the inside): batter with battered quoins, quoins to the parapet, an L-shaped merlon, raised paving over the wall-walk crossing."
+  },
+  "tower_round": {
+   "file": "tower_round.glb",
+   "triangles": 25473,
+   "material_slots": [
+    "large_sandstone_blocks_01",
+    "medieval_blocks_03",
+    "clay_roof_tiles_02",
+    "dark_wooden_planks",
+    "iron",
+    "medieval_wood"
+   ],
+   "bbox": {
+    "min": [
+     -4.142,
+     -0.25,
+     -4.118
+    ],
+    "max": [
+     4.097,
+     14.91,
+     4.111
+    ]
+   },
+   "size": [
+    8.239,
+    15.16,
+    8.229
+   ],
+   "length_axis": "none",
+   "outside_face": "-X and +Z (the outer angle)",
+   "courtyard_face": "toward +X,-Z",
+   "connects": "Corner tower, same placement and rotations as wall_corner: wall ends run to the tower centre and are swallowed by it. Doors onto the wall-walks face local +X and local -Z at Y=9.0; the ground door (in a small porch) faces the courtyard diagonal (+X,-Z).",
+   "notes": "7 m diameter shaft, battered to 8.1 m at the ground, bossed base. Masonry top (merlons) at Y=13.1, conical tile roof apex Y=14.45, finial to 14.9. Solid: the doors do not open."
+  },
+  "gatehouse": {
+   "file": "gatehouse.glb",
+   "triangles": 34966,
+   "material_slots": [
+    "medieval_blocks_03",
+    "large_sandstone_blocks_01",
+    "clay_roof_tiles_02",
+    "dark_wooden_planks",
+    "iron",
+    "medieval_wood",
+    "old_planks_02"
+   ],
+   "bbox": {
+    "min": [
+     -7.056,
+     -0.25,
+     -3.316
+    ],
+    "max": [
+     7.055,
+     15.41,
+     4.47
+    ]
+   },
+   "size": [
+    14.111,
+    15.66,
+    7.786
+   ],
+   "length_axis": "X",
+   "length": 12.0,
+   "outside_face": "+Z",
+   "courtyard_face": "-Z",
+   "connects": "Takes the place of TWO wall sections (ends at X=-6 and X=+6); wall ends butt against its flanks, where plank doors open onto the wall-walk at Y=9.0. Timber galleries at Y=9.0 run from each wall-walk round the courtyard angle to a door in the courtyard face; they overhang to X=+-7.1 and Z=-3.3, beside the neighbouring wall-walks.",
+   "notes": "Block 4 m deep (Z -2..+2), roof walk at Y=11.5. Passage 3.0 m wide, 4.9 m to the point of the arch, open right through along Z, with murder holes in the vault and drawbar sockets. Portcullis raised in its slot at Z=+1.25..1.5 with its foot at Y=3.2. Gate leaves stand open against the passage walls. Guard-room door at X=-4, barred window at X=+4 on the courtyard face. Flanking drum towers 4 m diameter centred X=+-3.9, Z=+2, merlon tops Y=14.6, roof finials Y=15.4."
+  },
+  "keep_front": {
+   "file": "keep_front.glb",
+   "triangles": 26748,
+   "material_slots": [
+    "medieval_blocks_03",
+    "large_sandstone_blocks_01",
+    "medieval_wood",
+    "iron"
+   ],
+   "bbox": {
+    "min": [
+     -7.52,
+     -0.254,
+     -4.912
+    ],
+    "max": [
+     7.52,
+     16.355,
+     2.02
+    ]
+   },
+   "size": [
+    15.04,
+    16.609,
+    6.932
+   ],
+   "length_axis": "X",
+   "length": 14.0,
+   "outside_face": "+Z (the blank back)",
+   "courtyard_face": "-Z (the facade)",
+   "connects": "Stands across the wall line. Put its origin 0.3 m to the courtyard side of the wall centre line; curtain walls stop 1 m inside each flank (flanks at X=+-7). Flank doors meet the wall-walk at Y=9.0.",
+   "notes": "Facade only: 14 wide, 3.0 deep, merlon tops Y=16.35. Door sill at Y=1.4 up seven steps; the steps reach 3.4 m out from the facade. Corbelled machicolations, carved shield over the door."
+  },
+  "ground_cobble": {
+   "file": "ground_cobble.glb",
+   "triangles": 17154,
+   "material_slots": [
+    "cobblestone_floor_04",
+    "medieval_blocks_03"
+   ],
+   "bbox": {
+    "min": [
+     -15.0,
+     -0.434,
+     -15.0
+    ],
+    "max": [
+     15.0,
+     0.051,
+     17.393
+    ]
+   },
+   "size": [
+    30.0,
+    0.485,
+    32.393
+   ],
+   "length_axis": "none",
+   "outside_face": "n/a",
+   "courtyard_face": "n/a",
+   "connects": "30 x 30 m, centred, plus flagstones that run on through the gate passage to Z=+17.4. A stone-lined gutter runs along +Z (toward the gate) at X=+0.9 from Z=+4.6 to a drain slab at Z=+12.2..13. Kerb stones edge the cobbles at X=+-14.2..14.5; beyond them ground_dirt shows.",
+   "notes": "Surface lies between about Y=-0.10 and Y=+0.04. The worn middle is a 5 cm hollow, darkened in the vertex colour. Flagstones lie at the foot of the keep steps (Z=-8.1..-9.95)."
+  },
+  "ground_dirt": {
+   "file": "ground_dirt.glb",
+   "triangles": 6032,
+   "material_slots": [
+    "brown_mud_dry"
+   ],
+   "bbox": {
+    "min": [
+     -27.0,
+     -0.342,
+     -24.0
+    ],
+    "max": [
+     27.0,
+     0.038,
+     24.0
+    ]
+   },
+   "size": [
+    54.0,
+    0.38,
+    48.0
+   ],
+   "length_axis": "none",
+   "outside_face": "n/a",
+   "courtyard_face": "n/a",
+   "connects": "54 x 48 m apron placed at the same origin as ground_cobble; sits 0.3 m under the cobbles and comes up to Y=0 outside the kerbs and outside the walls.",
+   "notes": ""
+  },
+  "well": {
+   "file": "well.glb",
+   "triangles": 9778,
+   "material_slots": [
+    "medieval_blocks_03",
+    "medieval_blocks_05",
+    "dark_wooden_planks",
+    "iron",
+    "old_planks_02",
+    "rope"
+   ],
+   "bbox": {
+    "min": [
+     -1.819,
+     -1.8,
+     -1.764
+    ],
+    "max": [
+     1.82,
+     3.222,
+     1.769
+    ]
+   },
+   "size": [
+    3.639,
+    5.022,
+    3.533
+   ],
+   "length_axis": "X (the windlass axle)",
+   "outside_face": "n/a",
+   "courtyard_face": "n/a",
+   "connects": "Free-standing. Footprint radius 1.8 m.",
+   "notes": "Shaft is modelled 1.8 m deep and darkened."
+  },
+  "cart": {
+   "file": "cart.glb",
+   "triangles": 7336,
+   "material_slots": [
+    "dark_wooden_planks",
+    "iron",
+    "old_planks_02",
+    "rope"
+   ],
+   "bbox": {
+    "min": [
+     -1.281,
+     -0.012,
+     -1.12
+    ],
+    "max": [
+     3.258,
+     1.883,
+     1.12
+    ]
+   },
+   "size": [
+    4.539,
+    1.895,
+    2.24
+   ],
+   "length_axis": "X (shafts toward +X)",
+   "outside_face": "n/a",
+   "courtyard_face": "n/a",
+   "connects": "Free-standing, tipped forward onto its shafts. Origin under the axle.",
+   "notes": ""
+  },
+  "stable_leanto": {
+   "file": "stable_leanto.glb",
+   "triangles": 14487,
+   "material_slots": [
+    "dark_wooden_planks",
+    "medieval_blocks_03",
+    "clay_roof_tiles_02",
+    "old_planks_02",
+    "iron",
+    "rope"
+   ],
+   "bbox": {
+    "min": [
+     -4.25,
+     -0.156,
+     -2.424
+    ],
+    "max": [
+     4.22,
+     4.006,
+     1.941
+    ]
+   },
+   "size": [
+    8.47,
+    4.162,
+    4.365
+   ],
+   "length_axis": "X",
+   "length": 8.4,
+   "outside_face": "+Z (the high back, against the wall)",
+   "courtyard_face": "-Z (open front)",
+   "connects": "Back edge of the roof is at local Z=+1.80; put that against the wall's courtyard face (1.0 m from the wall centre line).",
+   "notes": "Roof 8.44 x 4.0 m in plan, back posts at Z=+1.6, front posts at Z=-1.55. Straw and hay use the `rope` slot."
+  },
+  "torch_sconce": {
+   "file": "torch_sconce.glb",
+   "triangles": 774,
+   "material_slots": [
+    "iron",
+    "rope",
+    "dark_wooden_planks"
+   ],
+   "bbox": {
+    "min": [
+     -0.106,
+     -0.2,
+     -0.404
+    ],
+    "max": [
+     0.106,
+     0.412,
+     -0.0
+    ]
+   },
+   "size": [
+    0.212,
+    0.612,
+    0.404
+   ],
+   "length_axis": "none",
+   "outside_face": "+Z (the wall it is fixed to)",
+   "courtyard_face": "-Z (bracket stands out)",
+   "connects": "Origin is the fixing point ON the wall face, not on the ground. Child node `flame` marks the flame.",
+   "notes": "Iron cresset basket. Give it a height of about 2.6 m in the layout.",
+   "child_nodes": {
+    "flame": [
+     0.0,
+     0.43,
+     -0.3
+    ]
+   }
+  },
+  "banner": {
+   "file": "banner.glb",
+   "triangles": 1432,
+   "material_slots": [
+    "iron",
+    "dark_wooden_planks",
+    "rough_linen"
+   ],
+   "bbox": {
+    "min": [
+     -0.93,
+     -4.485,
+     -0.402
+    ],
+    "max": [
+     0.93,
+     0.09,
+     -0.0
+    ]
+   },
+   "size": [
+    1.86,
+    4.575,
+    0.402
+   ],
+   "length_axis": "X (the pole)",
+   "outside_face": "+Z (the wall it is fixed to)",
+   "courtyard_face": "-Z",
+   "connects": "Origin is ON the wall face at pole height; the cloth hangs 4.5 m down from there.",
+   "notes": "Cloth is a single sheet: draw it double-sided."
+  },
+  "hoarding": {
+   "file": "hoarding.glb",
+   "triangles": 11736,
+   "material_slots": [
+    "dark_wooden_planks",
+    "old_planks_02",
+    "iron"
+   ],
+   "bbox": {
+    "min": [
+     -3.005,
+     7.646,
+     -1.553
+    ],
+    "max": [
+     3.006,
+     13.095,
+     2.903
+    ]
+   },
+   "size": [
+    6.011,
+    5.449,
+    4.456
+   ],
+   "length_axis": "X",
+   "length": 6.0,
+   "outside_face": "+Z",
+   "courtyard_face": "-Z",
+   "connects": "Timber fighting gallery for a wall top. Give it the SAME position and rotation as the wall section it sits on; sections tile end to end every 6 m. Not solid ground: floor at Y=9.17 outside the parapet (Z=+1.1..+2.4), roof plate posts stand on the courtyard edge of the wall-walk.",
+   "notes": "Has no geometry below Y=7.6."
+  }
+ }
+}

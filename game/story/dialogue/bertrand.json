@@ -1,0 +1,33 @@
+{
+  "speaker": "Bertrand the quartermaster",
+  "entries": [
+    {"if": ["stage:two_masters=ledger", "!flag:has_roster"], "node": "ask"},
+    {"node": "idle"}
+  ],
+  "nodes": {
+    "ask": {
+      "text": "Bertrand, keeper of every nail and nosebag in this ward. What do you need, knight?",
+      "choices": [
+        {"text": "I need to see the tax cart roster.", "next": "roster"},
+        {"text": "Nothing. Good day.", "next": "end"}
+      ]
+    },
+    "roster": {
+      "text": "The roster? That is Master Cabrol's business, not a disgraced knight's. Unless a man could be persuaded. Fifteen sous might persuade him.",
+      "choices": [
+        {"text": "Here, fifteen sous.", "if": ["coins>=15"], "do": ["coins:-15", "flag:has_roster"], "next": "sold"},
+        {"text": "I don't have fifteen sous.", "if": ["!coins>=15"], "next": "poor"},
+        {"text": "Forget it.", "next": "end"}
+      ]
+    },
+    "sold": {
+      "text": "I never saw you, and there was never any roster."
+    },
+    "poor": {
+      "text": "Then the roster stays where it is. On my belt."
+    },
+    "idle": {
+      "text": "Mind the stores, knight. Everything in them is counted."
+    }
+  }
+}

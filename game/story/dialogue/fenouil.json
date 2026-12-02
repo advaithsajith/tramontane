@@ -1,0 +1,177 @@
+{
+  "speaker": "Fenouil",
+  "entries": [
+    {
+      "if": [
+        "!done:arrival"
+      ],
+      "node": "early"
+    },
+    {
+      "if": [
+        "stage:two_masters=listen"
+      ],
+      "node": "pitch"
+    },
+    {
+      "if": [
+        "stage:two_masters=ledger",
+        "flag:has_roster"
+      ],
+      "node": "roster"
+    },
+    {
+      "if": [
+        "stage:two_masters=ledger"
+      ],
+      "node": "ledger_wait"
+    },
+    {
+      "if": [
+        "done:champion"
+      ],
+      "node": "lord"
+    },
+    {
+      "if": [
+        "stage:ledger=reveal_outlaw"
+      ],
+      "node": "ledger_done"
+    },
+    {
+      "if": [
+        "stage:salt_cart=share",
+        "flag:has_strongbox"
+      ],
+      "node": "share"
+    },
+    {
+      "if": [
+        "stage:salt_cart=ambush"
+      ],
+      "node": "ambush_wait"
+    },
+    {
+      "if": [
+        "stage:two_masters=report_outlaw"
+      ],
+      "node": "cold"
+    },
+    {
+      "node": "after"
+    }
+  ],
+  "nodes": {
+    "early": {
+      "text": "Not now, knight. The captain's men are watching you. So am I."
+    },
+    "pitch": {
+      "text": "The disgraced lord. I watched you in the yard; you fight like a man with nothing left to lose. I am Fenouil. Some of us in the pine wood say Master Cabrol skims the crown's salt and sells it twice. His tax cart goes out soon, and the man who knows when is Bertrand, the quartermaster.",
+      "choices": [
+        {
+          "text": "What do you want from me?",
+          "next": "ask"
+        },
+        {
+          "text": "Outlaws in the King's ward? I should call the guard.",
+          "next": "threat"
+        }
+      ]
+    },
+    "threat": {
+      "text": "Call them, then, and go on being the King's dog for whatever bones he throws you.",
+      "choices": [
+        {
+          "text": "Tell me what you want first.",
+          "next": "ask"
+        },
+        {
+          "text": "I will.",
+          "do": [
+            "stage:two_masters=report_outlaw"
+          ],
+          "next": "refused"
+        }
+      ]
+    },
+    "ask": {
+      "text": "The cart roster. Bertrand keeps it in his purse like a holy relic. Bring it to me and the wood will remember your name, the way the court has forgotten it.",
+      "choices": [
+        {
+          "text": "I'll get your roster.",
+          "do": [
+            "stage:two_masters=ledger"
+          ],
+          "next": "agreed"
+        },
+        {
+          "text": "No. I serve the crown, not thieves.",
+          "do": [
+            "stage:two_masters=report_outlaw"
+          ],
+          "next": "refused"
+        }
+      ]
+    },
+    "agreed": {
+      "text": "Talk to him, buy it, or lift it from his belt. If you choose the last, crouch and come at him from behind, and do not let the guards see you."
+    },
+    "refused": {
+      "text": "Then we are done. Run to your captain."
+    },
+    "ledger_wait": {
+      "text": "Bertrand's roster, knight. Then we talk."
+    },
+    "roster": {
+      "text": "The roster. You have more nerve than your enemies at court ever gave you credit for. The cart leaves at dawn, and now we know which road it takes. Here, a share of what the wood can spare.",
+      "do": [
+        "coins:+20",
+        "done:two_masters",
+        "flag:road_outlaw",
+        "unflag:has_roster",
+        "stage:salt_cart=ambush"
+      ],
+      "choices": [
+        {
+          "text": "What happens now?",
+          "next": "next"
+        },
+        {
+          "text": "Until dawn.",
+          "next": "end"
+        }
+      ]
+    },
+    "next": {
+      "text": "The cart rolls south past the village today. My men will be in the grass by the road beyond the last houses. Join us there and the strongbox is ours."
+    },
+    "cold": {
+      "text": "Nothing to say to you, King's dog."
+    },
+    "after": {
+      "text": "The wood remembers, knight."
+    },
+    "ambush_wait": {
+      "text": "The bend south of the village, knight. Past the last houses. We'll be in the grass."
+    },
+    "share": {
+      "text": "Cabrol's own strongbox. The wood eats well tonight, and so do you. One more thing: his steward is in the village with the account ledger. That book is worth more than the salt. Get it to me.",
+      "do": [
+        "coins:+40",
+        "unflag:has_strongbox",
+        "done:salt_cart",
+        "start:ledger"
+      ]
+    },
+    "ledger_done": {
+      "text": "His own steward's hand. We'll nail a copy to the church door and send the book to men at court who hate him. Cabrol won't wait for court. He'll send his champion. Gaucelm the Black. Kill him, knight, and this coast is yours.",
+      "do": [
+        "done:ledger",
+        "start:champion"
+      ]
+    },
+    "lord": {
+      "text": "The wood remembers who killed Gaucelm. So does the coast."
+    }
+  }
+}

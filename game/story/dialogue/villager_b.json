@@ -1,0 +1,8 @@
+{
+  "entries": [{"if": ["bounty>0"], "node": "wary"}, {"if": ["done:arrival"], "node": "heard"}, {"node": "idle"}],
+  "nodes": {
+    "idle": {"text": "You're the one from court, aren't you? The one they sent down. My cousin says the princess wept for a week."},
+    "heard": {"text": "We heard the yard ring all afternoon. They say the disgraced lord still knows his sword."},
+    "wary": {"text": "Keep away from me. The guards are asking after you."}
+  }
+}

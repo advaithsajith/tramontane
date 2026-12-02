@@ -1,0 +1,10 @@
+# Built games and engine binaries (downloads are on the Releases page)
+build/
+tools/godot/
+# Godot's import cache
+game/.godot/
+# Raw downloaded asset sources (re-fetch with tools/fetch_assets.py)
+assets-src/
+__pycache__/
+*.pyc
+*.blend1

@@ -1,0 +1,58 @@
+{
+  "speaker": "",
+  "entries": [
+    {
+      "if": [
+        "bounty>0",
+        "!renown>=3"
+      ],
+      "node": "wary"
+    },
+    {
+      "node": "idle"
+    }
+  ],
+  "nodes": {
+    "idle": {
+      "text": "Good day, sir knight. Mind the muck by the stable.",
+      "choices": [
+        {
+          "text": "Here. Ten sous, for bread. (alms)",
+          "if": [
+            "coins>=10"
+          ],
+          "do": [
+            "coins:-10",
+            "renown:+1"
+          ],
+          "next": "thanks"
+        },
+        {
+          "text": "Farewell."
+        }
+      ]
+    },
+    "wary": {
+      "text": "I want no trouble with you. The guards are looking for someone of your description.",
+      "choices": [
+        {
+          "text": "Here. Ten sous, for bread. (alms)",
+          "if": [
+            "coins>=10"
+          ],
+          "do": [
+            "coins:-10",
+            "renown:+1"
+          ],
+          "next": "thanks"
+        },
+        {
+          "text": "Farewell."
+        }
+      ]
+    },
+    "thanks": {
+      "text": "God keep you, sir! There's few of your kind with an open hand. If anyone asks, I never saw you."
+    }
+  }
+}

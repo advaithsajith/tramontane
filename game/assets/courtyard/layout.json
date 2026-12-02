@@ -1,0 +1,486 @@
+{
+ "axes": "Godot: +Y up, +X east, +Z south (so north is -Z). Metres. rotation_y_deg is about +Y.",
+ "ward": {
+  "wall_centre_lines": {
+   "x": [
+    -18,
+    18
+   ],
+   "z": [
+    -15,
+    15
+   ]
+  },
+  "size": [
+   36,
+   30
+  ]
+ },
+ "spawn": {
+  "position": [
+   0.0,
+   0.05,
+   11.0
+  ],
+  "rotation_y_deg": 0.0,
+  "note": "just inside the gate, facing north (-Z) toward the keep"
+ },
+ "placements": [
+  {
+   "piece": "ground_dirt",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation_y_deg": 0.0
+  },
+  {
+   "piece": "ground_cobble",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation_y_deg": 0.0
+  },
+  {
+   "piece": "wall_straight_a",
+   "position": [
+    -15,
+    0,
+    15
+   ],
+   "rotation_y_deg": 0,
+   "note": "south curtain"
+  },
+  {
+   "piece": "wall_straight_c",
+   "position": [
+    -9,
+    0,
+    15
+   ],
+   "rotation_y_deg": 0,
+   "note": "south curtain"
+  },
+  {
+   "piece": "wall_straight_b",
+   "position": [
+    9,
+    0,
+    15
+   ],
+   "rotation_y_deg": 0,
+   "note": "south curtain"
+  },
+  {
+   "piece": "wall_straight_c",
+   "position": [
+    15,
+    0,
+    15
+   ],
+   "rotation_y_deg": 0,
+   "note": "south curtain"
+  },
+  {
+   "piece": "gatehouse",
+   "position": [
+    0,
+    0,
+    15
+   ],
+   "rotation_y_deg": 0,
+   "note": "south gate"
+  },
+  {
+   "piece": "wall_straight_b",
+   "position": [
+    -15,
+    0,
+    -15
+   ],
+   "rotation_y_deg": 180,
+   "note": "north curtain"
+  },
+  {
+   "piece": "wall_straight_a",
+   "position": [
+    -9,
+    0,
+    -15
+   ],
+   "rotation_y_deg": 180,
+   "note": "north curtain"
+  },
+  {
+   "piece": "wall_straight_b",
+   "position": [
+    9,
+    0,
+    -15
+   ],
+   "rotation_y_deg": 180,
+   "note": "north curtain"
+  },
+  {
+   "piece": "wall_straight_a",
+   "position": [
+    15,
+    0,
+    -15
+   ],
+   "rotation_y_deg": 180,
+   "note": "north curtain"
+  },
+  {
+   "piece": "keep_front",
+   "position": [
+    0,
+    0,
+    -14.7
+   ],
+   "rotation_y_deg": 180,
+   "note": "keep facade, north side"
+  },
+  {
+   "piece": "wall_straight_a",
+   "position": [
+    -18,
+    0,
+    -12
+   ],
+   "rotation_y_deg": 270,
+   "note": "west curtain"
+  },
+  {
+   "piece": "wall_straight_c",
+   "position": [
+    -18,
+    0,
+    -6
+   ],
+   "rotation_y_deg": 270,
+   "note": "west curtain"
+  },
+  {
+   "piece": "wall_stair",
+   "position": [
+    -18,
+    0,
+    3
+   ],
+   "rotation_y_deg": 270,
+   "note": "west curtain, stair foot at the south end"
+  },
+  {
+   "piece": "wall_straight_b",
+   "position": [
+    -18,
+    0,
+    12
+   ],
+   "rotation_y_deg": 270,
+   "note": "west curtain"
+  },
+  {
+   "piece": "wall_straight_c",
+   "position": [
+    18,
+    0,
+    -12
+   ],
+   "rotation_y_deg": 90,
+   "note": "east curtain"
+  },
+  {
+   "piece": "wall_straight_a",
+   "position": [
+    18,
+    0,
+    -6
+   ],
+   "rotation_y_deg": 90,
+   "note": "east curtain"
+  },
+  {
+   "piece": "wall_straight_b",
+   "position": [
+    18,
+    0,
+    0
+   ],
+   "rotation_y_deg": 90,
+   "note": "east curtain"
+  },
+  {
+   "piece": "wall_straight_a",
+   "position": [
+    18,
+    0,
+    6
+   ],
+   "rotation_y_deg": 90,
+   "note": "east curtain"
+  },
+  {
+   "piece": "wall_straight_b",
+   "position": [
+    18,
+    0,
+    12
+   ],
+   "rotation_y_deg": 90,
+   "note": "east curtain"
+  },
+  {
+   "piece": "tower_round",
+   "position": [
+    -18,
+    0,
+    -15
+   ],
+   "rotation_y_deg": 270,
+   "note": "north-west tower"
+  },
+  {
+   "piece": "tower_round",
+   "position": [
+    18,
+    0,
+    -15
+   ],
+   "rotation_y_deg": 180,
+   "note": "north-east tower"
+  },
+  {
+   "piece": "wall_corner",
+   "position": [
+    -18,
+    0,
+    15
+   ],
+   "rotation_y_deg": 0,
+   "note": "south-west angle"
+  },
+  {
+   "piece": "wall_corner",
+   "position": [
+    18,
+    0,
+    15
+   ],
+   "rotation_y_deg": 90,
+   "note": "south-east angle"
+  },
+  {
+   "piece": "stable_leanto",
+   "position": [
+    15.18,
+    0,
+    -4.5
+   ],
+   "rotation_y_deg": 90,
+   "note": "against the east wall"
+  },
+  {
+   "piece": "well",
+   "position": [
+    -6.5,
+    0,
+    -3.5
+   ],
+   "rotation_y_deg": 20
+  },
+  {
+   "piece": "cart",
+   "position": [
+    7.0,
+    0,
+    6.5
+   ],
+   "rotation_y_deg": 200
+  },
+  {
+   "piece": "torch_sconce",
+   "position": [
+    -1.75,
+    3.7,
+    -13.2
+   ],
+   "rotation_y_deg": 180,
+   "note": "keep door"
+  },
+  {
+   "piece": "torch_sconce",
+   "position": [
+    1.75,
+    3.7,
+    -13.2
+   ],
+   "rotation_y_deg": 180,
+   "note": "keep door"
+  },
+  {
+   "piece": "torch_sconce",
+   "position": [
+    -2.6,
+    2.7,
+    13.0
+   ],
+   "rotation_y_deg": 0,
+   "note": "gate, courtyard side"
+  },
+  {
+   "piece": "torch_sconce",
+   "position": [
+    2.6,
+    2.7,
+    13.0
+   ],
+   "rotation_y_deg": 0,
+   "note": "gate, courtyard side"
+  },
+  {
+   "piece": "torch_sconce",
+   "position": [
+    -17.0,
+    2.7,
+    -9.0
+   ],
+   "rotation_y_deg": 270,
+   "note": "west wall"
+  },
+  {
+   "piece": "torch_sconce",
+   "position": [
+    -17.0,
+    2.7,
+    10.0
+   ],
+   "rotation_y_deg": 270,
+   "note": "west wall, by the stair foot"
+  },
+  {
+   "piece": "torch_sconce",
+   "position": [
+    17.0,
+    2.7,
+    3.0
+   ],
+   "rotation_y_deg": 90,
+   "note": "east wall"
+  },
+  {
+   "piece": "torch_sconce",
+   "position": [
+    17.0,
+    2.7,
+    9.0
+   ],
+   "rotation_y_deg": 90,
+   "note": "east wall"
+  },
+  {
+   "piece": "torch_sconce",
+   "position": [
+    -11.5,
+    2.7,
+    -14.0
+   ],
+   "rotation_y_deg": 180,
+   "note": "north wall, by the tower door"
+  },
+  {
+   "piece": "torch_sconce",
+   "position": [
+    11.5,
+    2.7,
+    -14.0
+   ],
+   "rotation_y_deg": 180,
+   "note": "north wall, by the tower door"
+  },
+  {
+   "piece": "torch_sconce",
+   "position": [
+    -12.0,
+    2.7,
+    14.0
+   ],
+   "rotation_y_deg": 0,
+   "note": "south wall"
+  },
+  {
+   "piece": "torch_sconce",
+   "position": [
+    12.0,
+    2.7,
+    14.0
+   ],
+   "rotation_y_deg": 0,
+   "note": "south wall"
+  },
+  {
+   "piece": "banner",
+   "position": [
+    -2.6,
+    12.6,
+    -12.88
+   ],
+   "rotation_y_deg": 180,
+   "note": "on a keep buttress"
+  },
+  {
+   "piece": "banner",
+   "position": [
+    2.6,
+    12.6,
+    -12.88
+   ],
+   "rotation_y_deg": 180,
+   "note": "on a keep buttress"
+  },
+  {
+   "piece": "banner",
+   "position": [
+    -2.2,
+    10.4,
+    13.0
+   ],
+   "rotation_y_deg": 0,
+   "note": "gatehouse, courtyard side"
+  },
+  {
+   "piece": "banner",
+   "position": [
+    2.2,
+    10.4,
+    13.0
+   ],
+   "rotation_y_deg": 0,
+   "note": "gatehouse, courtyard side"
+  },
+  {
+   "piece": "hoarding",
+   "position": [
+    18,
+    0,
+    6
+   ],
+   "rotation_y_deg": 90,
+   "note": "timber hoarding on the east curtain"
+  },
+  {
+   "piece": "hoarding",
+   "position": [
+    18,
+    0,
+    12
+   ],
+   "rotation_y_deg": 90,
+   "note": "timber hoarding on the east curtain"
+  }
+ ]
+}

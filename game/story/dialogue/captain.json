@@ -1,0 +1,208 @@
+{
+  "speaker": "Captain Raimon",
+  "entries": [
+    {
+      "if": [
+        "stage:arrival=report"
+      ],
+      "node": "first"
+    },
+    {
+      "if": [
+        "stage:arrival=trial"
+      ],
+      "node": "trial_wait"
+    },
+    {
+      "if": [
+        "stage:arrival=return"
+      ],
+      "node": "return"
+    },
+    {
+      "if": [
+        "stage:two_masters=report_outlaw"
+      ],
+      "node": "report"
+    },
+    {
+      "if": [
+        "done:champion"
+      ],
+      "node": "lord"
+    },
+    {
+      "if": [
+        "stage:champion=field"
+      ],
+      "node": "champion_go"
+    },
+    {
+      "if": [
+        "stage:ledger=reveal_loyal"
+      ],
+      "node": "ledger_done"
+    },
+    {
+      "if": [
+        "stage:salt_cart=return_cart"
+      ],
+      "node": "cart_done"
+    },
+    {
+      "if": [
+        "flag:road_loyal",
+        "!active:salt_cart",
+        "!done:salt_cart"
+      ],
+      "node": "cart_offer"
+    },
+    {
+      "if": [
+        "flag:road_loyal"
+      ],
+      "node": "loyal_idle"
+    },
+    {
+      "node": "idle"
+    }
+  ],
+  "nodes": {
+    "first": {
+      "text": "So. The Lord of Vaucroix, come down in the world. They told me to expect you, {name}. A landless knight with a royal scandal on his heels.",
+      "choices": [
+        {
+          "text": "I am here to serve the garrison.",
+          "next": "work"
+        },
+        {
+          "text": "What happened at court is no business of yours.",
+          "next": "proud"
+        }
+      ]
+    },
+    "proud": {
+      "text": "Everything inside these walls is my business. The King took your lands and your name because you were found in the princess's chambers. Here you are one more sword, and not a trusted one.",
+      "choices": [
+        {
+          "text": "Then give me work.",
+          "next": "work"
+        }
+      ]
+    },
+    "work": {
+      "text": "Work. Good. Master Cabrol farms the salt tax for the crown, and the coin he pays to keep raiders off his pans buys less every month. This yard needs swords that hold. Show me yours: three waves of the rabble we keep penned for training.",
+      "choices": [
+        {
+          "text": "I'm ready. Open the pens.",
+          "do": [
+            "stage:arrival=trial",
+            "event:arena"
+          ],
+          "next": "end"
+        },
+        {
+          "text": "Give me a moment first.",
+          "do": [
+            "stage:arrival=trial"
+          ],
+          "next": "later"
+        }
+      ]
+    },
+    "later": {
+      "text": "Come back when you are ready, or shout for the pens and my men will open them. Press G."
+    },
+    "trial_wait": {
+      "text": "The pens are still shut, {name}. Ready?",
+      "choices": [
+        {
+          "text": "Open them.",
+          "do": [
+            "event:arena"
+          ],
+          "next": "end"
+        },
+        {
+          "text": "Not yet.",
+          "next": "end"
+        }
+      ]
+    },
+    "return": {
+      "text": "You live. That is more than I wagered. The garrison pays its swords, even the disgraced ones.",
+      "do": [
+        "coins:+10",
+        "done:arrival",
+        "start:two_masters"
+      ],
+      "choices": [
+        {
+          "text": "Who is this Cabrol?",
+          "next": "cabrol"
+        },
+        {
+          "text": "Thank you, Captain.",
+          "next": "end"
+        }
+      ]
+    },
+    "cabrol": {
+      "text": "The salt-tax farmer. He takes the crown's due from every pan on this coast and lives better than the King. Mind your tongue about him. He has friends at court, and you have none."
+    },
+    "report": {
+      "text": "An outlaw, in my stable? You did right to tell me. I will have him whipped out of the ward. Perhaps you are not quite the traitor they say.",
+      "do": [
+        "done:two_masters",
+        "flag:road_loyal",
+        "coins:+15",
+        "event:leave:fenouil"
+      ]
+    },
+    "loyal_idle": {
+      "text": "Cabrol's tax cart leaves at dawn, {name}. I may have use for a sword that knows its loyalties."
+    },
+    "idle": {
+      "text": "Keep your blade clean and your hands cleaner, {name}."
+    },
+    "cart_offer": {
+      "text": "Cabrol's salt cart leaves the gate today, strongbox and all. The road past the village is thick with raiders this season. Walk with it, {name}. If it reaches the bend unplundered, the crown will remember.",
+      "choices": [
+        {
+          "text": "I'll guard it.",
+          "do": [
+            "stage:salt_cart=escort",
+            "event:cart"
+          ],
+          "next": "end"
+        },
+        {
+          "text": "Not yet.",
+          "next": "end"
+        }
+      ]
+    },
+    "cart_done": {
+      "text": "The cart got through, and the raiders lie in the road. Here is the garrison's thanks. And now something stranger: Cabrol's steward is in the village with the account ledger. If Cabrol cheats the crown, that book will say so. Get it. Take this writ; it carries my seal.",
+      "do": [
+        "coins:+30",
+        "done:salt_cart",
+        "flag:writ",
+        "start:ledger"
+      ]
+    },
+    "ledger_done": {
+      "text": "Every barrel he skimmed, in his own steward's hand. I'll send this to the King's seneschal. Cabrol will not wait for the seneschal, though. He will send his champion for you. Be ready.",
+      "do": [
+        "done:ledger",
+        "start:champion"
+      ]
+    },
+    "champion_go": {
+      "text": "Sir Gaucelm the Black waits on the tourney field east of the walls. Beat him, and there is no one left between you and this port. Watch for the glint on his blade; that blow you cannot block. Dodge it."
+    },
+    "lord": {
+      "text": "My lord. It sits strangely to say it to you, doesn't it? The port is yours to keep until the King says otherwise. There is a letter for you, sealed with the royal crown."
+    }
+  }
+}

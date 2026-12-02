@@ -1,0 +1,22 @@
+{
+  "speaker": "Peire Cabrol, farmer of the salt tax",
+  "entries": [
+    {
+      "if": [
+        "stage:champion=field"
+      ],
+      "node": "taunt"
+    },
+    {
+      "node": "idle"
+    }
+  ],
+  "nodes": {
+    "taunt": {
+      "text": "The Lord of Vaucroix, who lost everything in a lady's bedchamber. Did you think a stolen book would hang me? Gaucelm! Teach the King's leftovers some manners."
+    },
+    "idle": {
+      "text": "..."
+    }
+  }
+}

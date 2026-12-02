@@ -1,0 +1,17 @@
+{
+  "adapter": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "avg_fps": 37.7,
+  "cpu_ms": 4.71,
+  "draw_calls": 229,
+  "frames": 302,
+  "gi": "sdfgi",
+  "gpu_ms": 9.1,
+  "hour": 11.0,
+  "low1_fps": 19.0,
+  "preset": "low",
+  "primitives": 871917,
+  "ram_mb": 229.0,
+  "texture_mb": 974.0,
+  "vram_mb": 1095.0,
+  "window": "(1920.0, 1080.0)"
+}

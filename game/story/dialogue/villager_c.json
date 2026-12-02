@@ -1,0 +1,54 @@
+{
+  "entries": [
+    {
+      "if": [
+        "bounty>0"
+      ],
+      "node": "wary"
+    },
+    {
+      "node": "idle"
+    }
+  ],
+  "nodes": {
+    "idle": {
+      "text": "When the tramontane blows down from the hills you can smell the salt pans from here. Good weather for drying, bad for the chest.",
+      "choices": [
+        {
+          "text": "What lies past the hills?",
+          "next": "hills"
+        },
+        {
+          "text": "Good day.",
+          "next": "end"
+        }
+      ]
+    },
+    "hills": {
+      "text": "Pine wood, the salt pans and the marsh. Goblins in the reeds, if you believe the old women. I believe the old women.",
+      "choices": [
+        {
+          "text": "I'll deal with these goblins.",
+          "if": [
+            "!active:reed_king",
+            "!done:reed_king"
+          ],
+          "do": [
+            "start:reed_king"
+          ],
+          "next": "thanks"
+        },
+        {
+          "text": "Good day.",
+          "next": "end"
+        }
+      ]
+    },
+    "wary": {
+      "text": "Not now, not with the guards looking for you."
+    },
+    "thanks": {
+      "text": "God go with you. Their camp is out west, in the hills past the pines. Mind the ones that leap."
+    }
+  }
+}

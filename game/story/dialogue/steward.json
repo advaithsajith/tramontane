@@ -1,0 +1,56 @@
+{
+  "speaker": "Maitre Rostanh, steward to Cabrol",
+  "entries": [
+    {
+      "if": [
+        "stage:ledger=find",
+        "!flag:has_ledger"
+      ],
+      "node": "meet"
+    },
+    {
+      "node": "idle"
+    }
+  ],
+  "nodes": {
+    "meet": {
+      "text": "Yes? I am about Master Cabrol's business, and Master Cabrol's business is none of a disgraced knight's.",
+      "choices": [
+        {
+          "text": "Hand over the account ledger. In the captain's name.",
+          "if": [
+            "flag:writ"
+          ],
+          "next": "writ"
+        },
+        {
+          "text": "Forty sous for an hour with that book.",
+          "if": [
+            "coins>=40"
+          ],
+          "do": [
+            "coins:-40",
+            "flag:has_ledger"
+          ],
+          "next": "sold"
+        },
+        {
+          "text": "Never mind.",
+          "next": "end"
+        }
+      ]
+    },
+    "writ": {
+      "text": "The captain's seal. He would not dare... very well. Take it, and remember I did not give it gladly.",
+      "do": [
+        "flag:has_ledger"
+      ]
+    },
+    "sold": {
+      "text": "An hour, mind. And I never saw your face."
+    },
+    "idle": {
+      "text": "Good day to you."
+    }
+  }
+}

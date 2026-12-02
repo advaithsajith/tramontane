@@ -1,0 +1,187 @@
+extends CharacterBody3D
+## A riding horse. Grazes where it stands until mounted (E); then W and S ask
+## for more or less pace (walk, trot, canter), Shift gallops, A and D steer,
+## and E gets down again.
+
+const MODEL := "res://assets/characters/horse_real.glb"
+const STANDIN := "res://assets/characters/horse.glb"
+## The real horse comes as one long take at 24 fps; these are its clean loops.
+const TAKE := "Take 001"
+const TAKE_FPS := 24.0
+const SLICES := {"idle": [36, 220], "walk": [720, 752], "trot": [856, 892], "run": [808, 824],
+	"walk_slow": [720, 752], "rear": [1028, 1090], "death": [930, 990]}
+## Gaits: [speed m/s, clip, clip's natural speed at playback rate 1].
+const GAITS := [[0.0, "idle", 1.0], [1.7, "walk", 2.2], [4.0, "trot", 4.2], [7.5, "run", 9.0]]
+const GALLOP := 11.5
+const TURN := 1.9        ## radians a second at a walk; less at speed
+const ACCEL := 5.5
+const SADDLE := Vector3(0.0, 1.42, -0.12)  ## seat height and position on the back
+
+var rider: CharacterBody3D = null
+## 0 stand, 1 slow walk, 2 walk, 3 canter.
+var gait := 0
+var speed := 0.0
+var galloping := false
+## Off when something other than the keyboard rides (tests, cut-scenes).
+var auto_input := true
+
+var _ap: AnimationPlayer
+var _model: Node3D
+var _gravity := 9.8
+var _clip := ""
+
+
+func _ready() -> void:
+	add_to_group(&"interactable")
+	add_to_group(&"horses")
+	_gravity = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
+	floor_snap_length = 0.5
+	floor_max_angle = deg_to_rad(42.0)
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.8, 1.4, 2.4)
+	shape.shape = box
+	shape.position = Vector3(0, 1.0, 0)
+	add_child(shape)
+	_model = Node3D.new()
+	_model.name = "Model"
+	add_child(_model)
+	var path := MODEL if ResourceLoader.exists(MODEL) else STANDIN
+	if ResourceLoader.exists(path):
+		var h: Node3D = (load(path) as PackedScene).instantiate()
+		h.rotation.y = PI  # the model faces +Z; bodies here face -Z
+		_model.add_child(h)
+		var players := h.find_children("*", "AnimationPlayer", true, false)
+		if not players.is_empty():
+			_ap = players[0]
+			_slice_take(_ap)
+			for c in ["idle", "walk", "walk_slow", "trot", "run"]:
+				if _ap.has_animation(c):
+					_ap.get_animation(c).loop_mode = Animation.LOOP_LINEAR
+	_play("idle", 1.0)
+
+
+## Cuts the one long take into named clips, keeping each track's keys in range.
+static func _slice_take(ap: AnimationPlayer) -> void:
+	if not ap.has_animation(TAKE):
+		return
+	var src := ap.get_animation(TAKE)
+	var lib := ap.get_animation_library(&"")
+	for clip in SLICES:
+		if lib.has_animation(clip):
+			continue
+		var t0: float = SLICES[clip][0] / TAKE_FPS
+		var t1: float = SLICES[clip][1] / TAKE_FPS
+		var a := Animation.new()
+		a.length = t1 - t0
+		for i in src.get_track_count():
+			var ti := a.add_track(src.track_get_type(i))
+			a.track_set_path(ti, src.track_get_path(i))
+			a.track_set_interpolation_type(ti, src.track_get_interpolation_type(i))
+			for k in src.track_get_key_count(i):
+				var kt := src.track_get_key_time(i, k)
+				if kt >= t0 - 0.001 and kt <= t1 + 0.001:
+					a.track_insert_key(ti, kt - t0, src.track_get_key_value(i, k))
+		lib.add_animation(clip, a)
+
+
+func forward() -> Vector3:
+	return -global_transform.basis.z
+
+
+# --- the player's E ---
+
+func interact_kind(p: Node3D) -> String:
+	if rider != null:
+		return ""
+	return "mount" if global_position.distance_to(p.global_position) < 2.6 else ""
+
+
+func interact_label(_kind: String) -> String:
+	return "E   Mount the horse"
+
+
+func mount(p: CharacterBody3D) -> void:
+	if rider != null:
+		return
+	rider = p
+	gait = 0
+	speed = 0.0
+	p.set_riding(self)
+
+
+func dismount() -> void:
+	if rider == null:
+		return
+	var p := rider
+	rider = null
+	gait = 0
+	galloping = false
+	# Step down on the left side, clear of the horse.
+	var side := global_transform.basis.x * -1.2
+	p.set_riding(null, global_position + side + Vector3(0, 0.3, 0))
+
+
+## Riding controls, also used by tests: throttle -1/0/+1 changes gait once,
+## steer -1..1, gallop held.
+func ride_input(throttle: int, steer: float, gallop: bool, delta: float) -> void:
+	if throttle != 0:
+		gait = clampi(gait + throttle, 0, GAITS.size() - 1)
+	galloping = gallop and gait >= 2
+	var target: float = GALLOP if galloping else float(GAITS[gait][0])
+	speed = move_toward(speed, target, ACCEL * delta * (2.0 if target < speed else 1.0))
+	var turn := TURN * lerpf(1.0, 0.45, clampf(speed / GALLOP, 0.0, 1.0))
+	rotation.y -= steer * turn * delta * (1.0 if speed > 0.2 else 0.6)
+
+
+func _physics_process(delta: float) -> void:
+	if rider:
+		if auto_input:
+			var throttle := 0
+			if Input.is_action_just_pressed(&"move_forward"):
+				throttle = 1
+			elif Input.is_action_just_pressed(&"move_back"):
+				throttle = -1
+			var steer := Input.get_axis(&"move_left", &"move_right")
+			ride_input(throttle, steer, Input.is_action_pressed(&"sprint"), delta)
+			if Input.is_action_just_pressed(&"interact"):
+				dismount()
+	else:
+		speed = move_toward(speed, 0.0, ACCEL * delta * 2.0)
+	if not is_on_floor():
+		velocity.y -= _gravity * delta
+	else:
+		velocity.y = -0.5
+	var f := forward() * speed
+	velocity.x = f.x
+	velocity.z = f.z
+	move_and_slide()
+	# Lean the body with the ground under it.
+	if is_on_floor():
+		var n := get_floor_normal()
+		var pitch := asin(clampf(-n.dot(forward()), -0.5, 0.5))
+		_model.rotation.x = lerp_angle(_model.rotation.x, pitch, minf(1.0, delta * 6.0))
+	_animate()
+	if rider:
+		rider.ride_follow(global_transform * SADDLE, rotation.y)
+
+
+func _animate() -> void:
+	if speed < 0.15:
+		_play("idle", 1.0)
+		return
+	var best := 1
+	for i in range(1, GAITS.size()):
+		if speed >= float(GAITS[i][0]) * 0.7:
+			best = i
+	var g: Array = GAITS[best]
+	_play(g[1], clampf(speed / float(g[2]), 0.6, 1.8))
+
+
+func _play(clip: String, rate: float) -> void:
+	if _ap == null or not _ap.has_animation(clip):
+		return
+	if clip != _clip:
+		_ap.play(clip, 0.25)
+		_clip = clip
+	_ap.speed_scale = rate

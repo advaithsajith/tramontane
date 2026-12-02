@@ -1,0 +1,8 @@
+{
+  "entries": [{"if": ["bounty>0"], "node": "wary"}, {"if": ["flag:road_outlaw"], "node": "wood"}, {"node": "idle"}],
+  "nodes": {
+    "idle": {"text": "Salt, salt, always salt. Cabrol's men weigh every basket twice and pay for it once. God keep you, sir knight."},
+    "wood": {"text": "They say the men in the pine wood pay a fair price for news. Not that I would know."},
+    "wary": {"text": "I've seen nothing, I know nothing, and I'm going home."}
+  }
+}

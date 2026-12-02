@@ -1,0 +1,82 @@
+{
+  "speaker": "Princess Elisenda",
+  "entries": [
+    {
+      "if": [
+        "stage:royal_visit=greet"
+      ],
+      "node": "watched"
+    },
+    {
+      "if": [
+        "stage:royal_visit=night",
+        "!night"
+      ],
+      "node": "later"
+    },
+    {
+      "if": [
+        "stage:royal_visit=night"
+      ],
+      "node": "night"
+    },
+    {
+      "if": [
+        "done:royal_visit"
+      ],
+      "node": "after"
+    },
+    {
+      "node": "watched"
+    }
+  ],
+  "nodes": {
+    "watched": {
+      "text": "Not here. My father's eyes are everywhere in this yard."
+    },
+    "later": {
+      "text": "Not in daylight. After dark, by the well."
+    },
+    "night": {
+      "text": "You came. I was afraid you would not, after everything. Listen, there is little time. The night they found you in my chambers, my maid was paid to swear what she swore. I found the purse. It came from Bernat de Sauve, my father's seneschal.",
+      "choices": [
+        {
+          "text": "Why would the seneschal want me gone?",
+          "next": "why"
+        },
+        {
+          "text": "Then tell your father.",
+          "next": "tell"
+        }
+      ]
+    },
+    "why": {
+      "text": "Because you would have stopped my marriage to the Count of Barcelona's son, and Bernat has sold that marriage twice over. With you disgraced, no one at court dares say a word against him.",
+      "choices": [
+        {
+          "text": "What do you want me to do?",
+          "next": "ask"
+        }
+      ]
+    },
+    "tell": {
+      "text": "With what proof? A purse and a frightened maid? He would never believe me over Bernat. Not without letters in Bernat's own hand.",
+      "choices": [
+        {
+          "text": "What do you want me to do?",
+          "next": "ask"
+        }
+      ]
+    },
+    "ask": {
+      "text": "Bernat writes to Barcelona by sea, through this very port. Find his letters, and we have him. And when we do... my father is old, and ill, and the crown will need someone. I hope it needs you.",
+      "do": [
+        "done:royal_visit",
+        "flag:met_princess"
+      ]
+    },
+    "after": {
+      "text": "Find Bernat's letters. And be careful. I have lost you once."
+    }
+  }
+}

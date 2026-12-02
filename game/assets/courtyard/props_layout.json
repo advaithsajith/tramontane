@@ -1,0 +1,2724 @@
+{
+ "props": [
+  {
+   "file": "res://assets/props/wooden_stool_02/stool_rough.gltf",
+   "position": [
+    -3.4,
+    0,
+    12.4
+   ],
+   "rotation_deg": [
+    0.0,
+    30,
+    0.0
+   ],
+   "scale": 2.2,
+   "collision": "convex",
+   "note": "guard post"
+  },
+  {
+   "file": "res://assets/props/wooden_lantern_01/lantern.gltf",
+   "position": [
+    -3.9,
+    0,
+    12.9
+   ],
+   "rotation_deg": [
+    0.0,
+    15,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/kite_shield/shield.gltf",
+   "position": [
+    -4.6,
+    0.02,
+    13.82
+   ],
+   "rotation_deg": [
+    -14,
+    8,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": "leaning on the wall"
+  },
+  {
+   "file": "res://assets/props/ornate_medieval_mace/mace.gltf",
+   "position": [
+    -4.05,
+    0.02,
+    13.86
+   ],
+   "rotation_deg": [
+    -12,
+    0,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/ornate_war_hammer/war_hammer.gltf",
+   "position": [
+    -5.1,
+    0.02,
+    13.86
+   ],
+   "rotation_deg": [
+    -10,
+    20,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wooden_bucket_01/bucket.gltf",
+   "position": [
+    -2.9,
+    0,
+    13.3
+   ],
+   "rotation_deg": [
+    0.0,
+    70,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wooden_barrels_01/barrel_a.gltf",
+   "position": [
+    16.2,
+    0,
+    -10.2
+   ],
+   "rotation_deg": [
+    0.0,
+    10,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": "stores"
+  },
+  {
+   "file": "res://assets/props/wooden_barrels_01/barrel_b.gltf",
+   "position": [
+    15.35,
+    0,
+    -10.5
+   ],
+   "rotation_deg": [
+    0.0,
+    70,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": "stores"
+  },
+  {
+   "file": "res://assets/props/wooden_barrels_01/barrel_a.gltf",
+   "position": [
+    16.3,
+    0,
+    -11.1
+   ],
+   "rotation_deg": [
+    0.0,
+    140,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": "stores"
+  },
+  {
+   "file": "res://assets/props/wooden_barrels_01/barrel_b.gltf",
+   "position": [
+    15.4,
+    0,
+    -11.4
+   ],
+   "rotation_deg": [
+    0.0,
+    200,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": "stores"
+  },
+  {
+   "file": "res://assets/props/wooden_barrels_01/barrel_a.gltf",
+   "position": [
+    15.85,
+    0.92,
+    -10.75
+   ],
+   "rotation_deg": [
+    0.0,
+    33,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": "stacked"
+  },
+  {
+   "file": "res://assets/props/wooden_crate_02/crate_long.gltf",
+   "position": [
+    14.3,
+    0,
+    -10.4
+   ],
+   "rotation_deg": [
+    0.0,
+    84,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wooden_crate_02/crate_long_open.gltf",
+   "position": [
+    14.35,
+    0.46,
+    -10.45
+   ],
+   "rotation_deg": [
+    0.0,
+    96,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wooden_crate_02/crate_long_lid.gltf",
+   "position": [
+    13.6,
+    0.02,
+    -10.9
+   ],
+   "rotation_deg": [
+    -62,
+    40,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wooden_crate_01/crate_chest.gltf",
+   "position": [
+    14.2,
+    0,
+    -11.7
+   ],
+   "rotation_deg": [
+    0.0,
+    10,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wicker_basket_02/basket_open.gltf",
+   "position": [
+    13.5,
+    0,
+    -11.6
+   ],
+   "rotation_deg": [
+    0.0,
+    50,
+    0.0
+   ],
+   "scale": 1.6,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wicker_basket_01/basket_tray.gltf",
+   "position": [
+    14.2,
+    0.36,
+    -11.7
+   ],
+   "rotation_deg": [
+    0.0,
+    20,
+    0.0
+   ],
+   "scale": 1.4,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/treasure_chest/chest.gltf",
+   "position": [
+    16.35,
+    0,
+    -12.2
+   ],
+   "rotation_deg": [
+    0.0,
+    -75,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": "half hidden behind the barrels"
+  },
+  {
+   "file": "res://assets/props/street_rat/rat.gltf",
+   "position": [
+    15.0,
+    0,
+    -12.3
+   ],
+   "rotation_deg": [
+    0.0,
+    120,
+    0.0
+   ],
+   "scale": 1.6,
+   "collision": "none",
+   "note": "surprise"
+  },
+  {
+   "file": "res://assets/props/wooden_ladder/ladder_long.gltf",
+   "position": [
+    16.75,
+    0,
+    -8.6
+   ],
+   "rotation_deg": [
+    -9,
+    90,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "trimesh",
+   "note": "against the east wall"
+  },
+  {
+   "file": "res://assets/props/rusted_spade_01/spade.gltf",
+   "position": [
+    16.82,
+    0.02,
+    -7.6
+   ],
+   "rotation_deg": [
+    -8,
+    90,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/picke_dirty_01/pick.gltf",
+   "position": [
+    16.8,
+    0.02,
+    -7.1
+   ],
+   "rotation_deg": [
+    -10,
+    100,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/tree_stump_01/stump.gltf",
+   "position": [
+    12.5,
+    0.19,
+    11.0
+   ],
+   "rotation_deg": [
+    0.0,
+    15,
+    0.0
+   ],
+   "scale": 0.55,
+   "collision": "convex",
+   "note": "chopping block"
+  },
+  {
+   "file": "res://assets/props/wooden_axe_02/axe_lean.gltf",
+   "position": [
+    12.05,
+    0.02,
+    11.25
+   ],
+   "rotation_deg": [
+    -18,
+    60,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/dry_branches_medium_01/branch_b.gltf",
+   "position": [
+    13.8,
+    0.07,
+    11.6
+   ],
+   "rotation_deg": [
+    0.0,
+    80,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": "cut wood"
+  },
+  {
+   "file": "res://assets/props/dry_branches_medium_01/branch_c.gltf",
+   "position": [
+    13.9,
+    0.07,
+    11.9
+   ],
+   "rotation_deg": [
+    0.0,
+    86,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": "cut wood"
+  },
+  {
+   "file": "res://assets/props/dry_branches_medium_01/branch_b.gltf",
+   "position": [
+    14.0,
+    0.07,
+    12.2
+   ],
+   "rotation_deg": [
+    0.0,
+    78,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": "cut wood"
+  },
+  {
+   "file": "res://assets/props/dry_branches_medium_01/branch_a.gltf",
+   "position": [
+    13.7,
+    0.19,
+    12.5
+   ],
+   "rotation_deg": [
+    0.0,
+    92,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": "cut wood"
+  },
+  {
+   "file": "res://assets/props/dry_branches_medium_01/branch_c.gltf",
+   "position": [
+    14.1,
+    0.07,
+    12.75
+   ],
+   "rotation_deg": [
+    0.0,
+    84,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": "cut wood"
+  },
+  {
+   "file": "res://assets/props/dry_branches_medium_01/branch_b.gltf",
+   "position": [
+    13.9,
+    0.2,
+    12.05
+   ],
+   "rotation_deg": [
+    0.0,
+    70,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/dry_branches_medium_01/branch_c.gltf",
+   "position": [
+    13.85,
+    0.2,
+    12.4
+   ],
+   "rotation_deg": [
+    0.0,
+    100,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wooden_barrels_01/stave_1.gltf",
+   "position": [
+    12.9,
+    0.01,
+    10.2
+   ],
+   "rotation_deg": [
+    0.0,
+    20,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": "offcuts"
+  },
+  {
+   "file": "res://assets/props/wooden_barrels_01/stave_2.gltf",
+   "position": [
+    12.2,
+    0.01,
+    10.5
+   ],
+   "rotation_deg": [
+    0.0,
+    110,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": "offcuts"
+  },
+  {
+   "file": "res://assets/props/wooden_barrels_01/board_2.gltf",
+   "position": [
+    11.7,
+    0.01,
+    11.6
+   ],
+   "rotation_deg": [
+    0.0,
+    60,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": "offcuts"
+  },
+  {
+   "file": "res://assets/props/wooden_barrels_01/board_4.gltf",
+   "position": [
+    13.1,
+    0.01,
+    11.2
+   ],
+   "rotation_deg": [
+    0.0,
+    150,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": "offcuts"
+  },
+  {
+   "file": "res://assets/props/wooden_barrels_01/hoop_2.gltf",
+   "position": [
+    11.9,
+    0.01,
+    12.1
+   ],
+   "rotation_deg": [
+    0.0,
+    0,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": "offcuts"
+  },
+  {
+   "file": "res://assets/props/wooden_barrels_01/barrel_half.gltf",
+   "position": [
+    11.3,
+    0,
+    12.9
+   ],
+   "rotation_deg": [
+    0.0,
+    40,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wooden_bucket_01/bucket.gltf",
+   "position": [
+    -5.2,
+    0,
+    -2.6
+   ],
+   "rotation_deg": [
+    0.0,
+    200,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": "well"
+  },
+  {
+   "file": "res://assets/props/wooden_bucket_02/tub.gltf",
+   "position": [
+    -7.7,
+    0,
+    -2.5
+   ],
+   "rotation_deg": [
+    0.0,
+    30,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wicker_basket_02/basket_base.gltf",
+   "position": [
+    -5.6,
+    0,
+    -4.7
+   ],
+   "rotation_deg": [
+    0.0,
+    10,
+    0.0
+   ],
+   "scale": 1.6,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/painted_wooden_table/trestle_table.gltf",
+   "position": [
+    -6.0,
+    0,
+    -10.5
+   ],
+   "rotation_deg": [
+    0.0,
+    6,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "trimesh",
+   "note": "mess table"
+  },
+  {
+   "file": "res://assets/props/wooden_bowl_01/bowl_root.gltf",
+   "position": [
+    -6.6,
+    0.96,
+    -10.4
+   ],
+   "rotation_deg": [
+    0.0,
+    0,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/food_apple_01/apple.gltf",
+   "position": [
+    -6.62,
+    1.0,
+    -10.42
+   ],
+   "rotation_deg": [
+    0.0,
+    0,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/food_apple_01/apple.gltf",
+   "position": [
+    -6.52,
+    1.0,
+    -10.36
+   ],
+   "rotation_deg": [
+    0.0,
+    60,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/food_pomegranate_01/pomegranate.gltf",
+   "position": [
+    -6.68,
+    1.0,
+    -10.34
+   ],
+   "rotation_deg": [
+    0.0,
+    20,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/carved_wooden_plate/plate.gltf",
+   "position": [
+    -5.9,
+    0.96,
+    -10.2
+   ],
+   "rotation_deg": [
+    0.0,
+    0,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/carved_wooden_plate/plate.gltf",
+   "position": [
+    -5.45,
+    0.96,
+    -10.78
+   ],
+   "rotation_deg": [
+    0.0,
+    0,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wooden_spoon/spoon.gltf",
+   "position": [
+    -5.7,
+    0.96,
+    -10.18
+   ],
+   "rotation_deg": [
+    0.0,
+    75,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/brass_goblets/goblet_a.gltf",
+   "position": [
+    -5.75,
+    0.96,
+    -10.6
+   ],
+   "rotation_deg": [
+    0.0,
+    0,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/brass_goblets/goblet_b.gltf",
+   "position": [
+    -5.25,
+    0.96,
+    -10.3
+   ],
+   "rotation_deg": [
+    0.0,
+    0,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/brass_goblets/goblet_c.gltf",
+   "position": [
+    -6.2,
+    1.03,
+    -10.8
+   ],
+   "rotation_deg": [
+    0.0,
+    30,
+    90
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": "knocked over"
+  },
+  {
+   "file": "res://assets/props/wooden_cutting_board/board.gltf",
+   "position": [
+    -6.95,
+    0.96,
+    -10.7
+   ],
+   "rotation_deg": [
+    0.0,
+    12,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/yellow_onion/onion.gltf",
+   "position": [
+    -6.9,
+    1.0,
+    -10.7
+   ],
+   "rotation_deg": [
+    0.0,
+    0,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/yellow_onion/onion.gltf",
+   "position": [
+    -7.0,
+    1.0,
+    -10.63
+   ],
+   "rotation_deg": [
+    0.0,
+    40,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/brass_pot_02/basin.gltf",
+   "position": [
+    -5.05,
+    0.96,
+    -10.55
+   ],
+   "rotation_deg": [
+    0.0,
+    20,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wooden_table_02/wooden_table_02_1k.gltf",
+   "position": [
+    -5.7,
+    0,
+    -9.35
+   ],
+   "rotation_deg": [
+    0.0,
+    4,
+    0.0
+   ],
+   "scale": 0.6,
+   "collision": "trimesh",
+   "note": "used as a bench"
+  },
+  {
+   "file": "res://assets/props/wooden_stool_02/stool_rough.gltf",
+   "position": [
+    -6.9,
+    0,
+    -11.5
+   ],
+   "rotation_deg": [
+    0.0,
+    15,
+    0.0
+   ],
+   "scale": 2.2,
+   "collision": "convex",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wooden_stool_02/stool_rough.gltf",
+   "position": [
+    -5.3,
+    0,
+    -11.55
+   ],
+   "rotation_deg": [
+    0.0,
+    -20,
+    0.0
+   ],
+   "scale": 2.2,
+   "collision": "convex",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/stone_fire_pit/fire_pit.gltf",
+   "position": [
+    -9.6,
+    0.19,
+    -8.6
+   ],
+   "rotation_deg": [
+    0.0,
+    0,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "trimesh",
+   "note": "cook fire"
+  },
+  {
+   "file": "res://assets/props/brass_pot_01/pot_lidded.gltf",
+   "position": [
+    -9.6,
+    0.28,
+    -8.6
+   ],
+   "rotation_deg": [
+    0.0,
+    30,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/brass_pan_01/pan.gltf",
+   "position": [
+    -8.7,
+    0.02,
+    -8.1
+   ],
+   "rotation_deg": [
+    0.0,
+    140,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/ceramic_pot/crock.gltf",
+   "position": [
+    -10.6,
+    0,
+    -9.4
+   ],
+   "rotation_deg": [
+    0.0,
+    0,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wine_barrel_01/wine_barrel.gltf",
+   "position": [
+    -8.3,
+    0,
+    -11.6
+   ],
+   "rotation_deg": [
+    0.0,
+    0,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wooden_barrels_01/barrel_b.gltf",
+   "position": [
+    8.9,
+    0,
+    8.3
+   ],
+   "rotation_deg": [
+    0.0,
+    20,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": "cart"
+  },
+  {
+   "file": "res://assets/props/wine_barrel_01/wine_barrel.gltf",
+   "position": [
+    9.7,
+    0.38,
+    7.2
+   ],
+   "rotation_deg": [
+    0.0,
+    35,
+    90
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": "on its side"
+  },
+  {
+   "file": "res://assets/props/wooden_crate_02/crate_long.gltf",
+   "position": [
+    5.4,
+    0,
+    8.4
+   ],
+   "rotation_deg": [
+    0.0,
+    25,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wooden_crate_01/crate_chest.gltf",
+   "position": [
+    5.5,
+    0.46,
+    8.45
+   ],
+   "rotation_deg": [
+    0.0,
+    40,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "convex",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/wooden_barrels_01/lid.gltf",
+   "position": [
+    8.3,
+    0.01,
+    9.0
+   ],
+   "rotation_deg": [
+    0.0,
+    10,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/nettle_plant/nettle_c.gltf",
+   "position": [
+    -15.706,
+    0.0,
+    -13.57
+   ],
+   "rotation_deg": [
+    0.0,
+    159.9,
+    0.0
+   ],
+   "scale": 1.28,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_b.gltf",
+   "position": [
+    -15.541,
+    0.0,
+    -13.471
+   ],
+   "rotation_deg": [
+    0.0,
+    266.2,
+    0.0
+   ],
+   "scale": 1.12,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_d.gltf",
+   "position": [
+    -15.112,
+    0.0,
+    -13.743
+   ],
+   "rotation_deg": [
+    0.0,
+    218.4,
+    0.0
+   ],
+   "scale": 1.19,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/shrub_03/stalks_b.gltf",
+   "position": [
+    -14.328,
+    0.0,
+    -13.717
+   ],
+   "rotation_deg": [
+    0.0,
+    210.0,
+    0.0
+   ],
+   "scale": 0.92,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_a.gltf",
+   "position": [
+    -13.456,
+    0.0,
+    -13.777
+   ],
+   "rotation_deg": [
+    0.0,
+    196.3,
+    0.0
+   ],
+   "scale": 1.43,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/nettle_plant/nettles_b.gltf",
+   "position": [
+    -12.812,
+    0.0,
+    -13.924
+   ],
+   "rotation_deg": [
+    0.0,
+    359.0,
+    0.0
+   ],
+   "scale": 1.44,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_a.gltf",
+   "position": [
+    -12.571,
+    0.0,
+    -13.792
+   ],
+   "rotation_deg": [
+    0.0,
+    319.7,
+    0.0
+   ],
+   "scale": 1.03,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/nettle_plant/nettles_b.gltf",
+   "position": [
+    -11.949,
+    0.0,
+    -13.835
+   ],
+   "rotation_deg": [
+    0.0,
+    187.1,
+    0.0
+   ],
+   "scale": 1.02,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    -11.894,
+    0.0,
+    -14.106
+   ],
+   "rotation_deg": [
+    0.0,
+    334.1,
+    0.0
+   ],
+   "scale": 1.06,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_b.gltf",
+   "position": [
+    -11.441,
+    0.0,
+    -13.856
+   ],
+   "rotation_deg": [
+    0.0,
+    230.3,
+    0.0
+   ],
+   "scale": 1.27,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_a.gltf",
+   "position": [
+    -11.141,
+    0.0,
+    -14.124
+   ],
+   "rotation_deg": [
+    0.0,
+    150.6,
+    0.0
+   ],
+   "scale": 1.06,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    -10.796,
+    0.0,
+    -13.905
+   ],
+   "rotation_deg": [
+    0.0,
+    234.3,
+    0.0
+   ],
+   "scale": 1.11,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    -10.34,
+    0.0,
+    -13.698
+   ],
+   "rotation_deg": [
+    0.0,
+    157.0,
+    0.0
+   ],
+   "scale": 1.34,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_d.gltf",
+   "position": [
+    -9.596,
+    0.0,
+    -13.757
+   ],
+   "rotation_deg": [
+    0.0,
+    52.9,
+    0.0
+   ],
+   "scale": 1.28,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    -9.088,
+    0.0,
+    -13.577
+   ],
+   "rotation_deg": [
+    0.0,
+    144.7,
+    0.0
+   ],
+   "scale": 0.91,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_a.gltf",
+   "position": [
+    -8.478,
+    0.0,
+    -13.609
+   ],
+   "rotation_deg": [
+    0.0,
+    46.6,
+    0.0
+   ],
+   "scale": 0.84,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    -8.485,
+    0.0,
+    -13.898
+   ],
+   "rotation_deg": [
+    0.0,
+    233.4,
+    0.0
+   ],
+   "scale": 1.07,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_b.gltf",
+   "position": [
+    8.044,
+    0.0,
+    -13.775
+   ],
+   "rotation_deg": [
+    0.0,
+    148.9,
+    0.0
+   ],
+   "scale": 1.23,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_a.gltf",
+   "position": [
+    7.917,
+    0.0,
+    -13.608
+   ],
+   "rotation_deg": [
+    0.0,
+    335.4,
+    0.0
+   ],
+   "scale": 1.04,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_a.gltf",
+   "position": [
+    8.607,
+    0.0,
+    -13.583
+   ],
+   "rotation_deg": [
+    0.0,
+    232.7,
+    0.0
+   ],
+   "scale": 1.3,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_a.gltf",
+   "position": [
+    8.837,
+    0.0,
+    -13.578
+   ],
+   "rotation_deg": [
+    0.0,
+    97.3,
+    0.0
+   ],
+   "scale": 0.83,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/nettle_plant/nettle_c.gltf",
+   "position": [
+    9.308,
+    0.0,
+    -13.665
+   ],
+   "rotation_deg": [
+    0.0,
+    305.8,
+    0.0
+   ],
+   "scale": 1.22,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/nettle_plant/nettle_c.gltf",
+   "position": [
+    9.741,
+    0.0,
+    -13.913
+   ],
+   "rotation_deg": [
+    0.0,
+    349.9,
+    0.0
+   ],
+   "scale": 1.43,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/nettle_plant/nettle_c.gltf",
+   "position": [
+    10.142,
+    0.0,
+    -13.805
+   ],
+   "rotation_deg": [
+    0.0,
+    98.8,
+    0.0
+   ],
+   "scale": 1.35,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_a.gltf",
+   "position": [
+    10.961,
+    0.0,
+    -13.976
+   ],
+   "rotation_deg": [
+    0.0,
+    25.5,
+    0.0
+   ],
+   "scale": 1.02,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_b.gltf",
+   "position": [
+    11.075,
+    0.0,
+    -13.722
+   ],
+   "rotation_deg": [
+    0.0,
+    127.9,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_d.gltf",
+   "position": [
+    11.267,
+    0.0,
+    -13.598
+   ],
+   "rotation_deg": [
+    0.0,
+    259.6,
+    0.0
+   ],
+   "scale": 0.99,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_c.gltf",
+   "position": [
+    11.546,
+    0.0,
+    -13.728
+   ],
+   "rotation_deg": [
+    0.0,
+    182.0,
+    0.0
+   ],
+   "scale": 1.12,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_a.gltf",
+   "position": [
+    11.62,
+    0.0,
+    -13.623
+   ],
+   "rotation_deg": [
+    0.0,
+    203.1,
+    0.0
+   ],
+   "scale": 1.47,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_b.gltf",
+   "position": [
+    12.175,
+    0.0,
+    -13.842
+   ],
+   "rotation_deg": [
+    0.0,
+    218.3,
+    0.0
+   ],
+   "scale": 1.16,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weed_c.gltf",
+   "position": [
+    12.703,
+    0.0,
+    -13.923
+   ],
+   "rotation_deg": [
+    0.0,
+    26.0,
+    0.0
+   ],
+   "scale": 1.35,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_b.gltf",
+   "position": [
+    12.562,
+    0.0,
+    -14.144
+   ],
+   "rotation_deg": [
+    0.0,
+    80.4,
+    0.0
+   ],
+   "scale": 0.78,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_b.gltf",
+   "position": [
+    13.463,
+    0.0,
+    -13.871
+   ],
+   "rotation_deg": [
+    0.0,
+    74.9,
+    0.0
+   ],
+   "scale": 1.39,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_a.gltf",
+   "position": [
+    13.986,
+    0.0,
+    -13.687
+   ],
+   "rotation_deg": [
+    0.0,
+    120.3,
+    0.0
+   ],
+   "scale": 1.03,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_b.gltf",
+   "position": [
+    14.429,
+    0.0,
+    -13.706
+   ],
+   "rotation_deg": [
+    0.0,
+    238.6,
+    0.0
+   ],
+   "scale": 1.22,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_b.gltf",
+   "position": [
+    15.019,
+    0.0,
+    -13.674
+   ],
+   "rotation_deg": [
+    0.0,
+    258.7,
+    0.0
+   ],
+   "scale": 1.31,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_d.gltf",
+   "position": [
+    15.686,
+    0.0,
+    -13.648
+   ],
+   "rotation_deg": [
+    0.0,
+    118.4,
+    0.0
+   ],
+   "scale": 1.04,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    15.797,
+    0.0,
+    -13.904
+   ],
+   "rotation_deg": [
+    0.0,
+    35.2,
+    0.0
+   ],
+   "scale": 0.72,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_b.gltf",
+   "position": [
+    16.229,
+    0.0,
+    -13.962
+   ],
+   "rotation_deg": [
+    0.0,
+    154.3,
+    0.0
+   ],
+   "scale": 1.07,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    16.101,
+    0.0,
+    -14.09
+   ],
+   "rotation_deg": [
+    0.0,
+    187.8,
+    0.0
+   ],
+   "scale": 1.06,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weed_c.gltf",
+   "position": [
+    16.827,
+    0.0,
+    -13.713
+   ],
+   "rotation_deg": [
+    0.0,
+    263.3,
+    0.0
+   ],
+   "scale": 1.16,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weed_c.gltf",
+   "position": [
+    16.75,
+    0.0,
+    -13.675
+   ],
+   "rotation_deg": [
+    0.0,
+    305.7,
+    0.0
+   ],
+   "scale": 0.98,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_a.gltf",
+   "position": [
+    -15.327,
+    0.0,
+    13.631
+   ],
+   "rotation_deg": [
+    0.0,
+    256.7,
+    0.0
+   ],
+   "scale": 0.93,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_b.gltf",
+   "position": [
+    -15.275,
+    0.0,
+    13.599
+   ],
+   "rotation_deg": [
+    0.0,
+    241.8,
+    0.0
+   ],
+   "scale": 1.14,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_c.gltf",
+   "position": [
+    -14.029,
+    0.0,
+    13.864
+   ],
+   "rotation_deg": [
+    0.0,
+    293.2,
+    0.0
+   ],
+   "scale": 1.36,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weed_c.gltf",
+   "position": [
+    -14.166,
+    0.0,
+    13.61
+   ],
+   "rotation_deg": [
+    0.0,
+    156.1,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_b.gltf",
+   "position": [
+    -13.373,
+    0.0,
+    13.901
+   ],
+   "rotation_deg": [
+    0.0,
+    160.8,
+    0.0
+   ],
+   "scale": 1.35,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weed_c.gltf",
+   "position": [
+    -12.288,
+    0.0,
+    13.617
+   ],
+   "rotation_deg": [
+    0.0,
+    205.3,
+    0.0
+   ],
+   "scale": 0.87,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_c.gltf",
+   "position": [
+    -12.207,
+    0.0,
+    13.565
+   ],
+   "rotation_deg": [
+    0.0,
+    101.0,
+    0.0
+   ],
+   "scale": 0.97,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_a.gltf",
+   "position": [
+    -10.904,
+    0.0,
+    13.894
+   ],
+   "rotation_deg": [
+    0.0,
+    40.7,
+    0.0
+   ],
+   "scale": 1.14,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_c.gltf",
+   "position": [
+    7.996,
+    0.0,
+    13.609
+   ],
+   "rotation_deg": [
+    0.0,
+    291.3,
+    0.0
+   ],
+   "scale": 1.24,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_a.gltf",
+   "position": [
+    7.835,
+    0.0,
+    13.351
+   ],
+   "rotation_deg": [
+    0.0,
+    77.5,
+    0.0
+   ],
+   "scale": 0.81,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_a.gltf",
+   "position": [
+    8.839,
+    0.0,
+    13.825
+   ],
+   "rotation_deg": [
+    0.0,
+    172.1,
+    0.0
+   ],
+   "scale": 1.37,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_b.gltf",
+   "position": [
+    8.762,
+    0.0,
+    13.984
+   ],
+   "rotation_deg": [
+    0.0,
+    152.1,
+    0.0
+   ],
+   "scale": 0.8,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_a.gltf",
+   "position": [
+    11.817,
+    0.0,
+    13.575
+   ],
+   "rotation_deg": [
+    0.0,
+    157.2,
+    0.0
+   ],
+   "scale": 0.82,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_d.gltf",
+   "position": [
+    14.215,
+    0.0,
+    13.64
+   ],
+   "rotation_deg": [
+    0.0,
+    65.8,
+    0.0
+   ],
+   "scale": 0.91,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_a.gltf",
+   "position": [
+    16.195,
+    0.0,
+    13.96
+   ],
+   "rotation_deg": [
+    0.0,
+    146.5,
+    0.0
+   ],
+   "scale": 1.23,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/nettle_plant/nettles_a.gltf",
+   "position": [
+    -16.851,
+    0.0,
+    -12.804
+   ],
+   "rotation_deg": [
+    0.0,
+    275.0,
+    0.0
+   ],
+   "scale": 0.98,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weed_c.gltf",
+   "position": [
+    -16.562,
+    0.0,
+    -12.76
+   ],
+   "rotation_deg": [
+    0.0,
+    86.1,
+    0.0
+   ],
+   "scale": 0.99,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_b.gltf",
+   "position": [
+    -16.724,
+    0.0,
+    -11.091
+   ],
+   "rotation_deg": [
+    0.0,
+    296.1,
+    0.0
+   ],
+   "scale": 1.3,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_b.gltf",
+   "position": [
+    -16.775,
+    0.0,
+    -11.343
+   ],
+   "rotation_deg": [
+    0.0,
+    184.3,
+    0.0
+   ],
+   "scale": 1.11,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/nettle_plant/nettle_c.gltf",
+   "position": [
+    -16.983,
+    0.0,
+    -10.381
+   ],
+   "rotation_deg": [
+    0.0,
+    191.9,
+    0.0
+   ],
+   "scale": 1.31,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_b.gltf",
+   "position": [
+    -16.98,
+    0.0,
+    -9.408
+   ],
+   "rotation_deg": [
+    0.0,
+    223.0,
+    0.0
+   ],
+   "scale": 0.87,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_a.gltf",
+   "position": [
+    -16.787,
+    0.0,
+    -9.588
+   ],
+   "rotation_deg": [
+    0.0,
+    37.5,
+    0.0
+   ],
+   "scale": 1.16,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_a.gltf",
+   "position": [
+    -16.648,
+    0.0,
+    -8.409
+   ],
+   "rotation_deg": [
+    0.0,
+    114.1,
+    0.0
+   ],
+   "scale": 1.37,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/nettle_plant/nettles_b.gltf",
+   "position": [
+    -16.94,
+    0.0,
+    -7.902
+   ],
+   "rotation_deg": [
+    0.0,
+    212.4,
+    0.0
+   ],
+   "scale": 1.06,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_b.gltf",
+   "position": [
+    -16.715,
+    0.0,
+    -7.198
+   ],
+   "rotation_deg": [
+    0.0,
+    64.2,
+    0.0
+   ],
+   "scale": 0.86,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_c.gltf",
+   "position": [
+    -16.97,
+    0.0,
+    -6.596
+   ],
+   "rotation_deg": [
+    0.0,
+    160.2,
+    0.0
+   ],
+   "scale": 1.21,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weed_c.gltf",
+   "position": [
+    -16.874,
+    0.0,
+    -6.749
+   ],
+   "rotation_deg": [
+    0.0,
+    141.0,
+    0.0
+   ],
+   "scale": 1.16,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    -16.969,
+    0.0,
+    -5.979
+   ],
+   "rotation_deg": [
+    0.0,
+    145.5,
+    0.0
+   ],
+   "scale": 1.26,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    -16.817,
+    0.0,
+    -4.235
+   ],
+   "rotation_deg": [
+    0.0,
+    122.4,
+    0.0
+   ],
+   "scale": 0.95,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_b.gltf",
+   "position": [
+    -16.879,
+    0.0,
+    -3.662
+   ],
+   "rotation_deg": [
+    0.0,
+    73.9,
+    0.0
+   ],
+   "scale": 1.32,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_a.gltf",
+   "position": [
+    -16.619,
+    0.0,
+    -3.938
+   ],
+   "rotation_deg": [
+    0.0,
+    111.1,
+    0.0
+   ],
+   "scale": 1.02,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weed_c.gltf",
+   "position": [
+    -16.8,
+    0.0,
+    13.616
+   ],
+   "rotation_deg": [
+    0.0,
+    107.5,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_b.gltf",
+   "position": [
+    -16.843,
+    0.0,
+    13.762
+   ],
+   "rotation_deg": [
+    0.0,
+    333.2,
+    0.0
+   ],
+   "scale": 0.75,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_c.gltf",
+   "position": [
+    16.883,
+    0.0,
+    -12.906
+   ],
+   "rotation_deg": [
+    0.0,
+    283.2,
+    0.0
+   ],
+   "scale": 1.32,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weed_c.gltf",
+   "position": [
+    16.833,
+    0.0,
+    -13.103
+   ],
+   "rotation_deg": [
+    0.0,
+    40.3,
+    0.0
+   ],
+   "scale": 1.18,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_b.gltf",
+   "position": [
+    16.865,
+    0.0,
+    -11.814
+   ],
+   "rotation_deg": [
+    0.0,
+    288.3,
+    0.0
+   ],
+   "scale": 1.37,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_a.gltf",
+   "position": [
+    16.94,
+    0.0,
+    -11.035
+   ],
+   "rotation_deg": [
+    0.0,
+    202.3,
+    0.0
+   ],
+   "scale": 1.48,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/nettle_plant/nettle_c.gltf",
+   "position": [
+    16.761,
+    0.0,
+    -10.646
+   ],
+   "rotation_deg": [
+    0.0,
+    96.4,
+    0.0
+   ],
+   "scale": 1.24,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_a.gltf",
+   "position": [
+    16.921,
+    0.0,
+    -10.749
+   ],
+   "rotation_deg": [
+    0.0,
+    37.6,
+    0.0
+   ],
+   "scale": 1.08,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_b.gltf",
+   "position": [
+    16.791,
+    0.0,
+    -9.205
+   ],
+   "rotation_deg": [
+    0.0,
+    262.3,
+    0.0
+   ],
+   "scale": 1.13,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    16.668,
+    0.0,
+    -9.247
+   ],
+   "rotation_deg": [
+    0.0,
+    71.0,
+    0.0
+   ],
+   "scale": 1.17,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_c.gltf",
+   "position": [
+    16.949,
+    0.0,
+    0.582
+   ],
+   "rotation_deg": [
+    0.0,
+    236.7,
+    0.0
+   ],
+   "scale": 1.23,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weed_c.gltf",
+   "position": [
+    16.971,
+    0.0,
+    0.731
+   ],
+   "rotation_deg": [
+    0.0,
+    178.4,
+    0.0
+   ],
+   "scale": 1.04,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_a.gltf",
+   "position": [
+    16.883,
+    0.0,
+    5.38
+   ],
+   "rotation_deg": [
+    0.0,
+    311.9,
+    0.0
+   ],
+   "scale": 0.89,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weeds_b.gltf",
+   "position": [
+    17.14,
+    0.0,
+    5.401
+   ],
+   "rotation_deg": [
+    0.0,
+    55.5,
+    0.0
+   ],
+   "scale": 1.16,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_a.gltf",
+   "position": [
+    16.643,
+    0.0,
+    7.213
+   ],
+   "rotation_deg": [
+    0.0,
+    321.6,
+    0.0
+   ],
+   "scale": 0.82,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_b.gltf",
+   "position": [
+    16.585,
+    0.0,
+    9.858
+   ],
+   "rotation_deg": [
+    0.0,
+    59.1,
+    0.0
+   ],
+   "scale": 0.99,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/weed_plant_02/weed_c.gltf",
+   "position": [
+    16.72,
+    0.0,
+    13.334
+   ],
+   "rotation_deg": [
+    0.0,
+    129.3,
+    0.0
+   ],
+   "scale": 0.85,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    16.53,
+    0.0,
+    13.633
+   ],
+   "rotation_deg": [
+    0.0,
+    218.6,
+    0.0
+   ],
+   "scale": 1.15,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    -5.358,
+    0.0,
+    -3.194
+   ],
+   "rotation_deg": [
+    0.0,
+    29.7,
+    0.0
+   ],
+   "scale": 0.71,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    -6.355,
+    0.0,
+    -4.833
+   ],
+   "rotation_deg": [
+    0.0,
+    61.6,
+    0.0
+   ],
+   "scale": 0.74,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_a.gltf",
+   "position": [
+    -5.831,
+    0.0,
+    -4.592
+   ],
+   "rotation_deg": [
+    0.0,
+    200.3,
+    0.0
+   ],
+   "scale": 0.94,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_a.gltf",
+   "position": [
+    -7.106,
+    0.0,
+    -2.329
+   ],
+   "rotation_deg": [
+    0.0,
+    30.5,
+    0.0
+   ],
+   "scale": 0.97,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    -7.724,
+    0.0,
+    -3.798
+   ],
+   "rotation_deg": [
+    0.0,
+    21.2,
+    0.0
+   ],
+   "scale": 1.06,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_02/dry_tuft_c.gltf",
+   "position": [
+    -6.091,
+    0.0,
+    -2.22
+   ],
+   "rotation_deg": [
+    0.0,
+    316.3,
+    0.0
+   ],
+   "scale": 0.75,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_b.gltf",
+   "position": [
+    -7.173,
+    0.0,
+    -4.603
+   ],
+   "rotation_deg": [
+    0.0,
+    141.5,
+    0.0
+   ],
+   "scale": 1.0,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_c.gltf",
+   "position": [
+    -8.456,
+    0.0,
+    -7.709
+   ],
+   "rotation_deg": [
+    0.0,
+    62.8,
+    0.0
+   ],
+   "scale": 1.03,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_c.gltf",
+   "position": [
+    -9.792,
+    0.0,
+    -10.185
+   ],
+   "rotation_deg": [
+    0.0,
+    246.4,
+    0.0
+   ],
+   "scale": 0.7,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_b.gltf",
+   "position": [
+    -10.316,
+    0.0,
+    -7.605
+   ],
+   "rotation_deg": [
+    0.0,
+    41.7,
+    0.0
+   ],
+   "scale": 0.84,
+   "collision": "none",
+   "note": ""
+  },
+  {
+   "file": "res://assets/props/grass_medium_01/tuft_d.gltf",
+   "position": [
+    -9.299,
+    0.0,
+    -7.391
+   ],
+   "rotation_deg": [
+    0.0,
+    169.5,
+    0.0
+   ],
+   "scale": 0.73,
+   "collision": "none",
+   "note": ""
+  }
+ ]
+}

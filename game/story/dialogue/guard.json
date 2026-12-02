@@ -1,0 +1,34 @@
+{
+  "speaker": "Guard",
+  "entries": [
+    {
+      "node": "idle"
+    }
+  ],
+  "nodes": {
+    "idle": {
+      "text": "Move along, {name}. The captain has his eye on you.",
+      "choices": [
+        {
+          "text": "Any work for a sword?",
+          "if": [
+            "done:arrival",
+            "!active:red_hand",
+            "!done:red_hand"
+          ],
+          "next": "bounty"
+        },
+        {
+          "text": "Good day.",
+          "next": "end"
+        }
+      ]
+    },
+    "bounty": {
+      "text": "There's a price on Rascasse the Red. Robs pilgrims, burns barns, laughs about it. His camp's in the hills east of here. Bring us his head and the crown pays well.",
+      "do": [
+        "start:red_hand"
+      ]
+    }
+  }
+}

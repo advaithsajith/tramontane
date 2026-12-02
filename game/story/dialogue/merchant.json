@@ -1,0 +1,22 @@
+{
+  "speaker": "",
+  "entries": [
+    {
+      "if": [
+        "bounty>0"
+      ],
+      "node": "wary"
+    },
+    {
+      "node": "idle"
+    }
+  ],
+  "nodes": {
+    "idle": {
+      "text": "Good day, sir knight. The road from Narbonne is long, and not safe. They say Rascasse the Red has men in the hills."
+    },
+    "wary": {
+      "text": "Keep your distance, knight. I have heard what you are. My men are paid well."
+    }
+  }
+}

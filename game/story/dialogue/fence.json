@@ -1,0 +1,83 @@
+{
+  "speaker": "",
+  "entries": [
+    {
+      "if": [
+        "goods>0"
+      ],
+      "node": "offer"
+    },
+    {
+      "node": "idle"
+    }
+  ],
+  "nodes": {
+    "idle": {
+      "text": "A knight at my door. Either you are lost, or you have something to sell. You have nothing to sell.",
+      "choices": [
+        {
+          "text": "Sell me lockpicks. (15 sous for three)",
+          "if": [
+            "coins>=15"
+          ],
+          "do": [
+            "coins:-15",
+            "picks:+3"
+          ],
+          "next": "picks"
+        },
+        {
+          "text": "Who is worth robbing?",
+          "next": "tip"
+        },
+        {
+          "text": "Nothing. Good night."
+        }
+      ]
+    },
+    "picks": {
+      "text": "Good steel, Toledo-made. Or so the man I stole them from said. Try the houses at night, when the families sleep."
+    },
+    "tip": {
+      "text": "Merchants come up the south road from Narbonne every few hours, fat with coin, a hired sword or two beside them. Raise your blade and they will hand over everything. Mind: they run straight to the guards after. Unless the poor of this town love you. Give alms, and nobody saw a thing.",
+      "choices": [
+        {
+          "text": "And the houses?",
+          "next": "houses"
+        }
+      ]
+    },
+    "houses": {
+      "text": "Any door along the road. One pick a try, and they snap. By day the goodwife is home and screams. By night, a cup here, a saint there. Bring it to me."
+    },
+    "offer": {
+      "text": "Let me see... silver, wool, a saint with the gilt half off. I will give you {goods} sous for the lot, and I never saw you.",
+      "choices": [
+        {
+          "text": "Done.",
+          "do": [
+            "sell_goods"
+          ],
+          "next": "sold"
+        },
+        {
+          "text": "Lockpicks too. (15 sous for three)",
+          "if": [
+            "coins>=15"
+          ],
+          "do": [
+            "coins:-15",
+            "picks:+3"
+          ],
+          "next": "offer"
+        },
+        {
+          "text": "Not today."
+        }
+      ]
+    },
+    "sold": {
+      "text": "Pleasure. Spend it somewhere far from here."
+    }
+  }
+}

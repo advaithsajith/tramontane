@@ -1,0 +1,38 @@
+[
+  {
+    "adapter": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "avg_fps": 37.7,
+    "cpu_ms": 4.71,
+    "draw_calls": 229,
+    "frames": 302,
+    "gi": "sdfgi",
+    "gpu_ms": 9.1,
+    "hour": 11.0,
+    "low1_fps": 19.0,
+    "preset": "low",
+    "primitives": 871917,
+    "ram_mb": 229.0,
+    "texture_mb": 974.0,
+    "vram_mb": 1095.0,
+    "window": "(1920.0, 1080.0)",
+    "exit": 0
+  },
+  {
+    "adapter": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "avg_fps": 35.4,
+    "cpu_ms": 4.97,
+    "draw_calls": 229,
+    "frames": 283,
+    "gi": "sdfgi",
+    "gpu_ms": 23.81,
+    "hour": 11.0,
+    "low1_fps": 19.3,
+    "preset": "medium",
+    "primitives": 918081,
+    "ram_mb": 230.0,
+    "texture_mb": 1094.0,
+    "vram_mb": 1226.0,
+    "window": "(1920.0, 1080.0)",
+    "exit": 0
+  }
+]

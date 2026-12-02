@@ -1,0 +1,188 @@
+{
+  "arrival": {
+    "title": "Salt and Shame",
+    "main": true,
+    "first": "report",
+    "stages": {
+      "report": "Report to Captain Raimon on the keep steps.",
+      "trial": "Hold the yard against three waves of raiders. Speak to the captain when ready, or press G.",
+      "return": "Return to Captain Raimon on the keep steps."
+    },
+    "done_text": "You held the yard and earned the captain's grudging coin.",
+    "markers": {
+      "report": [
+        2.6,
+        -11.4
+      ],
+      "return": [
+        2.6,
+        -11.4
+      ]
+    }
+  },
+  "two_masters": {
+    "title": "Two Masters",
+    "main": true,
+    "first": "listen",
+    "stages": {
+      "listen": "A hooded man in the stable by the east wall wants a word.",
+      "ledger": "Get the tax cart roster from Bertrand the quartermaster by the stores. Buy it, or crouch behind him and lift it from his purse.",
+      "report_outlaw": "Tell Captain Raimon about the outlaw in the stable."
+    },
+    "done_text": "You chose your road.",
+    "markers": {
+      "listen": [
+        15.6,
+        -2.6
+      ],
+      "ledger": [
+        12.7,
+        -9.4
+      ],
+      "report_outlaw": [
+        2.6,
+        -11.4
+      ]
+    }
+  },
+  "cooks_salt": {
+    "title": "A Pinch of Salt",
+    "main": false,
+    "first": "fetch",
+    "stages": {
+      "fetch": "Bring the basket of salt from the stores by the east wall to the cook by the fire."
+    },
+    "done_text": "The cook has her salt, and the stew tastes of something.",
+    "markers": {
+      "fetch": [
+        12.9,
+        -11.3
+      ]
+    }
+  },
+  "salt_cart": {
+    "title": "The Salt Cart",
+    "main": true,
+    "first": "escort",
+    "stages": {
+      "escort": "Walk with Cabrol's salt cart from the gate and see it safely past the village.",
+      "ambush": "Meet Fenouil's men on the road south of the village and take Cabrol's salt cart.",
+      "loot": "Take the strongbox from the cart.",
+      "return_cart": "Report to Captain Raimon on the keep steps.",
+      "share": "Bring the strongbox to Fenouil in the stable."
+    },
+    "done_text": "The salt cart's business is settled.",
+    "markers": {
+      "escort": [
+        0.0,
+        24.0
+      ],
+      "ambush": [
+        21.8,
+        112.0
+      ],
+      "loot": [
+        21.8,
+        112.0
+      ],
+      "return_cart": [
+        2.6,
+        -11.4
+      ],
+      "share": [
+        15.6,
+        -2.6
+      ]
+    }
+  },
+  "ledger": {
+    "title": "The Steward's Ledger",
+    "main": true,
+    "first": "find",
+    "stages": {
+      "find": "Cabrol's steward, Maitre Rostanh, is in the village with the account ledger. Talk it out of him, buy it, or crouch behind him and lift it from his purse. Mind his bodyguards.",
+      "reveal_loyal": "Take the ledger to Captain Raimon.",
+      "reveal_outlaw": "Take the ledger to Fenouil."
+    },
+    "done_text": "Cabrol's own hand proves he cheats the crown.",
+    "markers": {
+      "find": [
+        10.0,
+        70.0
+      ],
+      "reveal_loyal": [
+        2.6,
+        -11.4
+      ],
+      "reveal_outlaw": [
+        15.6,
+        -2.6
+      ]
+    }
+  },
+  "champion": {
+    "title": "The Champion",
+    "main": true,
+    "first": "field",
+    "stages": {
+      "field": "Cabrol has named a champion, Sir Gaucelm the Black, to answer you. Meet him on the tourney field east of the castle walls."
+    },
+    "done_text": "Sir Gaucelm is dead and Cabrol has fled. You are master of the port. Chapter One ends here.",
+    "markers": {
+      "field": [
+        33.0,
+        0.0
+      ]
+    }
+  },
+  "reed_king": {
+    "title": "Goblins in the Reeds",
+    "main": false,
+    "first": "camp",
+    "stages": {
+      "camp": "Goblins raid the village from a camp in the western hills. Find it and kill their chieftain, the Reed King."
+    },
+    "markers": {
+      "camp": [
+        -150.0,
+        40.0
+      ]
+    },
+    "done_text": "The Reed King is dead and his camp burns."
+  },
+  "red_hand": {
+    "title": "The Red Hand",
+    "main": false,
+    "first": "camp",
+    "stages": {
+      "camp": "A bounty on Rascasse the Red, a bandit chief who robs pilgrims and peasants alike. His camp is in the hills to the east."
+    },
+    "markers": {
+      "camp": [
+        160.0,
+        150.0
+      ]
+    },
+    "done_text": "Rascasse the Red is dead. The roads are safer."
+  },
+  "royal_visit": {
+    "title": "The Royal Visit",
+    "main": true,
+    "first": "greet",
+    "stages": {
+      "greet": "King Aimeric has come to the port to see Cabrol's fall for himself. Greet him in the castle ward.",
+      "night": "A maid slipped you a folded note in the princess's hand: meet her by the well after dark."
+    },
+    "markers": {
+      "greet": [
+        0.0,
+        -8.5
+      ],
+      "night": [
+        -5.6,
+        -2.4
+      ]
+    },
+    "done_text": "Elisenda told you the truth: the evidence that ruined you was forged by the King's seneschal. The sea, and the court, are next. Stage Two continues in the next update."
+  }
+}
