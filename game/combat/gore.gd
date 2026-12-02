@@ -92,6 +92,16 @@ static func pool(parent: Node, at: Vector3, size := 1.2) -> Decal:
 
 ## The head comes off: its meshes fly as one body, blood jets from the neck.
 ## Returns the flying head, or null if this body has no head meshes.
+## Puts the head back after a beheading (on revive or respawn): the helm, coif
+## and hood meshes were hidden when the severed copy flew off.
+func restore_head() -> void:
+	if _model == null:
+		return
+	for m in _model.find_children("*", "MeshInstance3D", true, false):
+		if String(m.name).to_lower() in HEAD_MESHES:
+			m.visible = true
+
+
 func behead(push: Vector3) -> RigidBody3D:
 	var head_bone := _skeleton.find_bone("DEF-head")
 	if head_bone < 0:

@@ -204,6 +204,20 @@ func run(t) -> void:
 		t.check(first_x - last_x > 0.4, "the left slash sweeps the hand leftward (%.2f m)" % (first_x - last_x))
 		t.check(reached < 0.15, "the hand really reaches the arc (closest %.2f m)" % reached)
 
+	# --- beheaded, then back on his feet: the head comes back ---
+	var helm_meshes: Array = []
+	for m in player.find_children("*", "MeshInstance3D", true, false):
+		if String(m.name).to_lower() in ["helm", "coif"]:
+			helm_meshes.append(m)
+	if not helm_meshes.is_empty() and combat.gore:
+		combat.gore.behead(Vector3.FORWARD)
+		t.check(not helm_meshes[0].visible, "a beheading takes the knight's helm and head")
+		combat.revive()
+		var all_back := true
+		for m in helm_meshes:
+			all_back = all_back and m.visible
+		t.check(all_back, "reviving gives the knight his head back (no more headless knight)")
+
 	# --- input ---
 	Input.action_press(&"attack")
 	await _wait(t, 0.1)

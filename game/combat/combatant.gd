@@ -90,6 +90,9 @@ func revive() -> void:
 		body.frozen = false
 	if anim:
 		anim.revive()
+	# A beheaded fighter gets their head back when they get up again.
+	if gore:
+		gore.restore_head()
 	body.add_to_group(&"combatants_alive")
 
 
