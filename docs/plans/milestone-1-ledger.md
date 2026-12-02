@@ -87,3 +87,9 @@ Trailer: game/core/trailer.gd (scripted camera tour + bot-fought arena wave), re
 - Drag and accel (`Fighter.bend`): during a wind-up or release, moving the mouse the way the blade travels speeds the blow up (by up to 30% of the wind-up); moving it the other way delays it (by up to 35%). Turn cap: the view turns at 40% speed while the blade is live.
 - HUD flourishes: "To the head", "Hamstrung", "Glanced off the steel", "Clash!". Controls page updated.
 - `tests/test_realism.gd` 15 checks; full suite 816/816.
+
+## 2026-12-02 — realistic royal faces
+- Installed MPFB 2.0.18 (Blender extension, sha256 checked) and the CC0 MakeHuman system assets (267 MB), unpacked into MPFB's user data folder. The downloads sit in assets-src/ (git-ignored).
+- `tools/blender/make_royal_face.py --who=princess|king`: builds a MakeHuman of the right sex and age with system skin, eyes, brows, lashes and hair (princess: long01, auburn; king: short02, greyed), cuts the head and neck, fits it to the old head's skull depth and crown, bakes the tints into the textures, and exports `<who>_face.glb` in model space.
+- `enemy.gd _put_face`: hangs the face on DEF-head through a BoneAttachment3D and hides the old head and hair, plus the veil (princess) or beard (king).
+- The King is now clean-shaven: there is no CC0 beard asset.

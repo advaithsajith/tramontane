@@ -104,3 +104,4 @@ Every asset in the game, where it came from and its licence. Added to as assets 
 - Worn Cracked Plaster (texture 1k) by Amal Kumar — https://polyhaven.com/a/worn_cracked_plaster — CC0
 - Farm Animals Animated (horse rig and animations) by Quaternius — https://quaternius.itch.io/lowpoly-animated-animals — CC0
 - Horse Rigged (Game Ready) (model, rig and animations) by abhayexe — https://sketchfab.com/3d-models/horse-riggedgame-ready-bc64f4ff7966474ca9bacd42fa73a754 — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), used unchanged apart from splitting the animation take
+- Faces, hair, eyes, eyebrows and eyelashes of Princess Elisenda and King Aimeric: built with MPFB 2 (MakeHuman for Blender) from the MakeHuman system assets — https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html — CC0. Only the CC0 meshes and textures ship; MPFB's own code (GPL) was used as a tool and is not included.

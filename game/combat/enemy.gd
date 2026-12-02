@@ -117,6 +117,7 @@ func _ready() -> void:
 	_model.add_child(knight)
 	_skeleton = knight.find_children("*", "Skeleton3D", true, false)[0]
 	Cloth.setup(_skeleton)
+	_put_face(knight)
 	var players := knight.find_children("*", "AnimationPlayer", true, false)
 	if not players.is_empty() and Anim.has_clips(players[0]):
 		anim = Anim.new(players[0])
@@ -368,3 +369,34 @@ func _separation() -> Vector3:
 		if d < 1.1 and d > 0.01:
 			out += away / d * (1.1 - d) * 3.0
 	return out
+
+
+## Realistic faces (MakeHuman, CC0; tools/blender/make_royal_face.py) for the royals, hung on the head
+## bone in place of the old scripted head, hair, veil and beard.
+const FACES := {"princess": ["head", "hair", "veil"], "king": ["head", "hair", "beard"]}
+
+
+func _put_face(root: Node3D) -> void:
+	var path := "res://assets/characters/%s_face.glb" % kind
+	if not FACES.has(kind) or not ResourceLoader.exists(path):
+		return
+	var bone := _skeleton.find_bone("DEF-head")
+	if bone < 0:
+		return
+	for part in FACES[kind]:
+		for m in root.find_children(part, "MeshInstance3D", true, false):
+			m.visible = false
+	var att := BoneAttachment3D.new()
+	att.name = "Face"
+	att.bone_name = "DEF-head"
+	_skeleton.add_child(att)
+	var face: Node3D = (load(path) as PackedScene).instantiate()
+	# The face was modelled in the character file's own space: carry it into the head bone's rest space.
+	var skel_in_root := Transform3D.IDENTITY
+	var n: Node = _skeleton
+	while n != root and n is Node3D:
+		skel_in_root = (n as Node3D).transform * skel_in_root
+		n = n.get_parent()
+	face.transform = (skel_in_root * _skeleton.get_bone_global_rest(bone)).affine_inverse()
+	att.add_child(face)
+
