@@ -4,6 +4,8 @@ A realistic medieval knight game in first and third person, made in Godot 4.7.
 
 You were a high noble until a scandal ruined you. Exiled to a salt port on the southern coast as a lowly knight, you work your way back up. The road leads, in time, to the King himself.
 
+**Trailer:** https://youtu.be/moVpbtg0p44
+
 **This is an early beta.** Chapter One (the port) is playable, along with a sandbox battle arena.
 
 ## What's in it
