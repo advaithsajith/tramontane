@@ -355,9 +355,9 @@ func _tips(delta: float) -> void:
 			break
 	var tips := [
 		["tip_heat", story.heat > 0, "Wanted! Break line of sight and get clear of where they saw you. Crouch in long grass or the dark to slip away."],
-		["tip_glide", not player.is_on_floor() and player.velocity.y < -4.0 and player.get("riding") == null, "In the air, press Space again to open the glider."],
+		["tip_glide", not player.is_on_floor() and player.velocity.y < -4.0 and player.get("riding") == null, "In the air: Space kicks off your shield for a second jump. Space again opens the glider."],
 		["tip_slide", _sprint_for > 2.0, "Sprinting: press Ctrl to drop onto your shield and slide. Faster downhill."],
-		["tip_throw", pc != null and pc.fighter.state != "idle", "R throws your shield. Land on it in mid-air to jump again."],
+		["tip_throw", pc != null and pc.fighter.state != "idle", "R throws your shield at a foe. It flies back to you."],
 		["tip_holdup", near_merchant, "A merchant. Hold right mouse to raise your sword, then E: \"Your purse or your life.\""],
 		["tip_goods", story.goods > 0, "Stolen goods are worth nothing until a fence buys them. Mirelle, in the village, asks no questions."],
 	]

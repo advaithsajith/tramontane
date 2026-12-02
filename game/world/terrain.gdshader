@@ -53,6 +53,8 @@ void fragment() {
 	NORMAL_MAP = mix(n, vec3(0.5, 0.5, 1.0), far * 0.6);
 	AO = orm.r;
 	AO_LIGHT_AFFECT = 0.3;
-	ROUGHNESS = orm.g;
+	// Dry earth, gravel and grass are matte: the road's map read glossy, like a wet street.
+	ROUGHNESS = max(orm.g, 0.82);
+	SPECULAR = 0.3;
 	METALLIC = 0.0;
 }

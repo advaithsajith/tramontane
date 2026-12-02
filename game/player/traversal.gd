@@ -28,6 +28,8 @@ var mode := ""
 var slide_speed := 0.0
 var shield_out: Node3D = null    ## the thrown shield, while it flies
 var bounces := 0
+## Air jumps used since last on the ground (the shield vault is one per jump).
+var air_jumps := 0
 
 var _slide_dir := Vector3.FORWARD
 var _wing: Node3D
@@ -113,6 +115,28 @@ func throw_shield() -> bool:
 	return true
 
 
+## A second jump in mid-air: the shield drops under the knight's feet, he kicks
+## off it, and it flies back to him (Space in the air, once per jump).
+func shield_vault() -> bool:
+	if player.is_on_floor() or mode != "" or air_jumps > 0:
+		return false
+	air_jumps += 1
+	bounces += 1
+	player.velocity.y = BOUNCE_SPEED
+	if shield_out == null:
+		shield_out = _make_board()
+		shield_out.name = "ThrownShield"
+		player.get_parent().add_child(shield_out)
+		_set_back_shield(false)
+	shield_out.global_position = player.global_position + Vector3(0, -0.1, 0)
+	_thrown_vel = Vector3(0, -4.0, 0)
+	_thrown_age = THROW_HANG
+	_returning = false
+	if player.anim:
+		player.anim.jump()
+	return true
+
+
 ## Called by the player each physics frame. True when this moved the body.
 func step(delta: float) -> bool:
 	if Input.is_action_just_pressed(&"throw_shield") and not player.frozen:
@@ -130,7 +154,12 @@ func step(delta: float) -> bool:
 		if Input.is_action_just_pressed(&"crouch") and player.is_sprinting:
 			if start_slide():
 				return true
+		if player.is_on_floor():
+			air_jumps = 0
 		if Input.is_action_just_pressed(&"jump") and not player.is_on_floor() and player._coyote <= 0.0:
+			# First press in the air: kick off the shield for a second jump. Next press: the glider.
+			if air_jumps == 0 and shield_vault():
+				return false
 			if open_glider():
 				return true
 	return false

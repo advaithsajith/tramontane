@@ -133,8 +133,12 @@ func _process(delta: float) -> void:
 	_orbit += delta * 0.35
 	if player.view != "third":
 		player.set_view("third")
-	player.set_look(player.body_yaw + PI + sin(_orbit) * 0.7, -0.08)
+	player.set_look(player.body_yaw + PI + sin(_orbit) * 0.6, -0.05)
 	if player.get("_rig") != null:
+		# Close in on the knight and set him to the right of the panel.
+		player._rig.arm.spring_length = 2.3
+		player._rig.pivot_height = 1.2
+		player._rig.shoulder_offset = -0.75
 		player._rig.tick(delta, player._head_offset(), false, 0.0)
 
 
@@ -207,13 +211,25 @@ func _slider(parent: Control, text: String, key: String, step: float) -> HSlider
 	s.step = step
 	s.value = Profile.get_value(key)
 	s.custom_minimum_size = Vector2(0, 24)
+	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	s.value_changed.connect(func(v: float) -> void: Profile.set_value(key, v))
 	parent.add_child(s)
 	return s
 
 
+## Heraldic names with the plain colour beside them.
+const PLAIN := {"gules": "red", "azure": "blue", "vert": "green", "sable": "black", "purpure": "purple",
+	"tenne": "orange", "murrey": "mulberry", "argent": "white", "or": "gold", "bright": "polished",
+	"oiled": "oiled", "blackened": "blackened", "russet": "rust-brown"}
+
+
+func _swatch_caption(text: String, id: String) -> String:
+	var plain: String = PLAIN.get(id, "")
+	return "%s:  %s" % [text, String(id).capitalize() + ("  (%s)" % plain if plain != "" and plain != id else "")]
+
+
 func _swatches(parent: Control, text: String, key: String, colours: Dictionary) -> void:
-	_caption(parent, text)
+	var cap := _caption(parent, _swatch_caption(text, String(Profile.get_value(key))))
 	var grid := GridContainer.new()
 	grid.columns = 5
 	grid.add_theme_constant_override("h_separation", 8)
@@ -230,11 +246,18 @@ func _swatches(parent: Control, text: String, key: String, colours: Dictionary) 
 		var on := sb.duplicate()
 		on.border_color = GOLD
 		on.set_border_width_all(3)
-		b.add_theme_stylebox_override("normal", sb)
+		b.set_meta(&"plain", sb)
+		b.set_meta(&"on", on)
+		b.add_theme_stylebox_override("normal", on if Profile.get_value(key) == id else sb)
 		b.add_theme_stylebox_override("hover", on)
 		b.add_theme_stylebox_override("pressed", on)
 		b.add_theme_stylebox_override("focus", on)
-		b.pressed.connect(func() -> void: Profile.set_value(key, id))
+		b.pressed.connect(func() -> void:
+			Profile.set_value(key, id)
+			cap.text = _swatch_caption(text, String(id))
+			# The chosen swatch keeps its gold border.
+			for other in grid.get_children():
+				other.add_theme_stylebox_override("normal", other.get_meta(&"on") if other == b else other.get_meta(&"plain")))
 		grid.add_child(b)
 
 
@@ -339,8 +362,8 @@ const CONTROLS := [
 		["Turn with your swing", "accel: it lands sooner (against it: drag, to beat a parry)"],
 		["Crouch and cut", "go for the legs: he limps"], ["Overhead", "goes for the head: it rings his helm"],
 		["On plate or mail", "cuts can glance off; thrust, crush or swing heavy"]]],
-	["Daring", [["Sprint, then Ctrl", "shield slide; A and D steer"], ["Space in the air", "open the glider; Space closes it"],
-		["R", "throw your shield; land on it in mid-air to jump again"]]],
+	["Daring", [["Sprint, then Ctrl", "shield slide; A and D steer"], ["Space in the air", "kick off your shield: a second jump"], ["Space again", "open the glider; Space closes it"],
+		["R", "throw your shield at a foe; it comes back"]]],
 	["Thieving", [["Crouch behind, hold E", "pick a purse"], ["Hold E at a door", "pick the lock"],
 		["Right mouse, then E", "hold up a merchant"], ["Talk to townsfolk", "give alms; they stop reporting you"],
 		["Red diamonds", "wanted: break line of sight to lose them"]]],

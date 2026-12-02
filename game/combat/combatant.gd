@@ -64,7 +64,9 @@ func setup(p_body: Node3D, p_anim, p_team: String, p_facing: Callable, weapon_id
 		var drv: SkeletonModifier3D = SwingDriver.new()
 		drv.setup(fighter, facing)
 		skeleton.add_child(drv)
-		if drv.usable():
+		# Code-driven arcs only for the player's first-person view; everyone seen in third
+		# person swings with the authored full-body sword animations, which read far better.
+		if drv.usable() and p_team == "player":
 			driver = drv
 		else:
 			drv.queue_free()
@@ -94,12 +96,12 @@ func revive() -> void:
 func _on_attack_started(direction: String) -> void:
 	var w := fighter.weapon()
 	# With a swing driver the arm is moved by code, every blow its own arc.
-	if anim and driver == null:
+	if anim and (driver == null or not driver.active):
 		anim.play_action(ATTACK_CLIPS.get(direction, &"atk_right"), (w.windup + w.release + w.recover) * 1.15)
 
 
 func _on_block_changed(blocking: bool, _direction: String) -> void:
-	if anim and driver == null:
+	if anim and (driver == null or not driver.active):
 		anim.set_guard(blocking)
 
 

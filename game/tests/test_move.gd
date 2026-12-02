@@ -84,6 +84,16 @@ func run(t) -> void:
 	t.check(trav.bounces == 1 and player.velocity.y > 4.0, "landing on it in mid-air bounces him up again")
 	await _wait(t, 3.0)
 	t.check(trav.shield_out == null, "and the shield comes back to him")
+
+	# --- Space in mid-air: the shield vault, once per jump ---
+	player.global_position = Vector3(0, 6.0, 10)
+	player.velocity = Vector3(0, -1.0, 0)
+	await _wait(t, 0.1)
+	trav.air_jumps = 0
+	t.check(trav.shield_vault() and player.velocity.y > 4.0, "in mid-air he kicks off his shield and rises again")
+	t.check(not trav.shield_vault(), "but only once per jump")
+	await _wait(t, 3.0)
+	t.check(player.is_on_floor() and trav.shield_out == null, "lands, and the shield is back on his arm")
 	player.queue_free()
 	flat.queue_free()
 	await t.process_frame

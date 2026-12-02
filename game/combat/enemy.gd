@@ -91,6 +91,9 @@ var _leap_cooldown := 0.0
 
 
 func _ready() -> void:
+	# People live on layer 2: they block each other and the player, but not the camera.
+	collision_layer = 2
+	collision_mask = 3
 	_cfg = KINDS.get(kind, KINDS["bandit"])
 	_gravity = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
 	_rng.randomize()
@@ -207,12 +210,37 @@ func _target() -> Node:
 	return best
 
 
+## Enemies take turns against the player: only this many swing at once, and a
+## short gap between swings. The rest circle at a distance, waiting their turn.
+const MAX_SWINGERS := 1
+const TURN_GAP := 0.5
+const WAIT_RANGE := 3.4
+static var _swing_clock: Dictionary = {}
+var _last_target: Node = null
+
+
+func _my_turn(target: Node) -> bool:
+	if target == null or target.team != "player" or has_method("start_move"):
+		return true
+	var n := 0
+	for e in get_tree().get_nodes_in_group(&"enemies"):
+		if e != self and e.get("_last_target") == target and e.combat.fighter.state in ["windup", "release"]:
+			n += 1
+	var last: float = _swing_clock.get(target.get_instance_id(), -10.0)
+	return n < MAX_SWINGERS and _game_time() - last > TURN_GAP
+
+
+static func _game_time() -> float:
+	return float(Engine.get_physics_frames()) / float(Engine.physics_ticks_per_second)
+
+
 func _physics_process(delta: float) -> void:
 	var f := combat.fighter
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
 	if not f.is_alive():
 		_dead_time += delta
+		_settle_corpse(delta)
 		velocity.x = 0.0
 		velocity.z = 0.0
 		collision_layer = 0
@@ -236,6 +264,10 @@ func _physics_process(delta: float) -> void:
 		var reach: float = f.weapon().reach
 		var busy := f.state != "idle"
 		var keep: float = _cfg.get("keep", 0.0)
+		_last_target = target
+		# Not my turn: hang back at the edge of the fight and circle.
+		if keep <= 0.0 and not _leaping and f.state == "idle" and not _my_turn(target):
+			keep = WAIT_RANGE
 		if _leaping:
 			wish = Vector3.ZERO
 		elif keep > 0.0:
@@ -250,7 +282,8 @@ func _physics_process(delta: float) -> void:
 					_strafe_time = _rng.randf_range(1.2, 2.8)
 					_strafe = -_strafe
 				wish = dir.cross(Vector3.UP) * _strafe * 1.2
-			_ranged(delta, target, dist)
+			if _cfg.has("ranged"):
+				_ranged(delta, target, dist)
 		elif dist > reach * 0.85:
 			wish = dir * _cfg.speed * combat.fighter.gait() * (0.45 if busy else 1.0)
 		else:
@@ -350,7 +383,10 @@ func _think(delta: float, target: Node, dist: float, reach: float) -> void:
 			_cooldown = _rng.randf_range(0.8, 1.4)
 			return
 		var heavy_blow: bool = _rng.randf() < 0.25 * float(_cfg.guard) + float(_cfg.get("heavies", 0.0))
+		if not _my_turn(target):
+			return
 		if f.start_attack(Rules.DIRECTIONS[_rng.randi() % 4], heavy_blow):
+			_swing_clock[target.get_instance_id()] = _game_time()
 			_cooldown = _rng.randf_range(0.7, 1.5) / _cfg.aggression
 	# Knights sometimes feint to draw out a parry.
 	elif f.state == "windup" and _cfg.guard > 0.5 and foe.state == "block" and f.phase_progress() < 0.5 and _rng.randf() < delta * 0.8:
@@ -399,4 +435,18 @@ func _put_face(root: Node3D) -> void:
 		n = n.get_parent()
 	face.transform = (skel_in_root * _skeleton.get_bone_global_rest(bone)).affine_inverse()
 	att.add_child(face)
+
+
+## The death clip's fall is pinned with the rest of its motion, so a body could
+## end up lying at standing height. Lower the model until its lowest bone rests
+## on the ground under it.
+func _settle_corpse(delta: float) -> void:
+	if _dead_time > 3.0 or _skeleton == null or _dead_time < 0.35:
+		return
+	var low := INF
+	for b in _skeleton.get_bone_count():
+		low = minf(low, (_skeleton.global_transform * _skeleton.get_bone_global_pose(b)).origin.y)
+	var gap := low - global_position.y - 0.07
+	if gap > 0.02:
+		_model.position.y -= minf(gap, 2.5 * delta)
 

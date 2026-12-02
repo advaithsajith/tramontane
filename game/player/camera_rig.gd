@@ -41,6 +41,8 @@ var _height := 0.0
 func setup(body: CharacterBody3D) -> void:
 	_body = body
 	arm.add_excluded_object(body.get_rid())
+	# Walls and ground only: people (layer 2) never shove the camera into the knight's back.
+	arm.collision_mask = 1
 	_shoulder = shoulder_offset
 	_height = pivot_height
 	arm.spring_length = distance

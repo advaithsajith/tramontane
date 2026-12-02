@@ -181,6 +181,8 @@ func _physics_process(delta: float) -> void:
 	var near := _enemy_near()
 	_player.set_combat_camera(near)
 	if driver:
+		# Code-driven arcs in first person only; third person plays the authored swings.
+		driver.active = _player.view == "first"
 		# In first person the blade is always in view, held ready.
 		driver.ready_stance = near or _player.view == "first"
 		driver.view_camera = _player.camera if _player.view == "first" else null

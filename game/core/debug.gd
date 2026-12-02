@@ -114,6 +114,13 @@ func _run_script() -> void:
 				pc.attack(todo.get_slice(":", 1))
 			await get_tree().create_timer(float(args.get("walk", 0.3))).timeout
 			args.erase("walk")
+	if todo == "swings":
+		# For recording: one blow in each direction, a second and a half apart.
+		var pc2: Node = p.get_node_or_null("Combat") if p else null
+		for d in ["right", "left", "overhead", "thrust"]:
+			if pc2:
+				pc2.attack(d)
+			await get_tree().create_timer(1.5).timeout
 	if todo == "trailer":
 		var trailer: Node = load("res://core/trailer.gd").new()
 		get_tree().current_scene.add_child(trailer)

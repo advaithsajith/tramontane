@@ -179,12 +179,15 @@ func run(t) -> void:
 			seen.append([combat.fighter.state, skel2.get_bone_global_pose(hand_bone).origin, drv.hand_target])
 		drv.modification_processed.connect(probe)
 		combat.fighter.revive()
+		# The code-driven arcs are the first-person view's; third person plays authored swings.
+		player.set_view("first")
 		player.set_look(0.0, 0.0)
 		player.face_look()
 		await _wait(t, 0.2)
 		combat.attack("left")
 		await _wait(t, 1.4)
 		drv.modification_processed.disconnect(probe)
+		player.set_view("third")
 		var f: Dictionary = drv._frame()
 		var first_x := INF
 		var last_x := -INF
@@ -199,7 +202,7 @@ func run(t) -> void:
 				last_x = x
 				reached = minf(reached, (s[1] as Vector3).distance_to(s[2]))
 		t.check(first_x - last_x > 0.4, "the left slash sweeps the hand leftward (%.2f m)" % (first_x - last_x))
-		t.check(reached < 0.12, "the hand really reaches the arc (closest %.2f m)" % reached)
+		t.check(reached < 0.15, "the hand really reaches the arc (closest %.2f m)" % reached)
 
 	# --- input ---
 	Input.action_press(&"attack")

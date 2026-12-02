@@ -93,3 +93,14 @@ Trailer: game/core/trailer.gd (scripted camera tour + bot-fought arena wave), re
 - `tools/blender/make_royal_face.py --who=princess|king`: builds a MakeHuman of the right sex and age with system skin, eyes, brows, lashes and hair (princess: long01, auburn; king: short02, greyed), cuts the head and neck, fits it to the old head's skull depth and crown, bakes the tints into the textures, and exports `<who>_face.glb` in model space.
 - `enemy.gd _put_face`: hangs the face on DEF-head through a BoneAttachment3D and hides the old head and hair, plus the veil (princess) or beard (king).
 - The King is now clean-shaven: there is no CC0 beard asset.
+
+## 2026-12-02 — fixes from the owner's play-through
+- Swarming: enemies take turns at the player. One swings at a time, with a 0.5 s gap measured in game time; the rest circle at 3.4 m. Bosses are exempt.
+- Floating corpses: pin_in_place had frozen the death fall. `enemy._settle_corpse` lowers the model until its lowest bone rests on the ground.
+- Horse: the E that mounts also dismounted on the same frame; there is now a 0.4 s guard. Hold W to ride on (walk, trot, canter), Shift to gallop, S to slow.
+- Camera crammed into the knight's back in crowds: people (enemies, NPCs, horses) are on physics layer 2, and the camera arm only hits layer 1. Step-up rays use layer 1.
+- Sword animations: third person and all NPCs now play the authored UAL2 full-body sword clips. The procedural swing driver is the player's only, and active only in first person.
+- Shield: Space in mid-air is a shield vault (a second jump, once per jump); Space again opens the glider; R throws the shield at foes.
+- Road: terrain roughness is at least 0.82 and specular is 0.3, so it is matte.
+- Knight editor: the chosen swatch keeps a gold border, captions name the colour, and the camera frames the knight closer.
+- The "headless bug" was not found; it needs the owner to say where they saw it.

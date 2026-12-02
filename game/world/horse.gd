@@ -29,9 +29,12 @@ var _ap: AnimationPlayer
 var _model: Node3D
 var _gravity := 9.8
 var _clip := ""
+var _mounted_for := 0.0
 
 
 func _ready() -> void:
+	collision_layer = 2
+	collision_mask = 3
 	add_to_group(&"interactable")
 	add_to_group(&"horses")
 	_gravity = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
@@ -105,6 +108,7 @@ func mount(p: CharacterBody3D) -> void:
 	if rider != null:
 		return
 	rider = p
+	_mounted_for = 0.0
 	gait = 0
 	speed = 0.0
 	p.set_riding(self)
@@ -136,15 +140,19 @@ func ride_input(throttle: int, steer: float, gallop: bool, delta: float) -> void
 
 func _physics_process(delta: float) -> void:
 	if rider:
+		_mounted_for += delta
 		if auto_input:
-			var throttle := 0
-			if Input.is_action_just_pressed(&"move_forward"):
-				throttle = 1
-			elif Input.is_action_just_pressed(&"move_back"):
-				throttle = -1
+			# Hold W to ride on (walk, then trot, then canter), Shift to gallop; let go and she slows.
+			var held := Input.is_action_pressed(&"move_forward")
+			var back := Input.is_action_pressed(&"move_back")
+			var want := 0
+			if held:
+				want = 3 if speed > 3.5 else (2 if speed > 1.2 else 1)
+			var throttle := signi(want - gait) if not back else -1
 			var steer := Input.get_axis(&"move_left", &"move_right")
-			ride_input(throttle, steer, Input.is_action_pressed(&"sprint"), delta)
-			if Input.is_action_just_pressed(&"interact"):
+			ride_input(throttle, steer, Input.is_action_pressed(&"sprint") and held, delta)
+			# The E that mounted is still "just pressed" this frame: ignore it for a moment.
+			if Input.is_action_just_pressed(&"interact") and _mounted_for > 0.4:
 				dismount()
 	else:
 		speed = move_toward(speed, 0.0, ACCEL * delta * 2.0)
