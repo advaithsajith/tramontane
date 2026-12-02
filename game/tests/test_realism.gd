@@ -35,6 +35,8 @@ func run(t) -> void:
 	var plate: Node = _fighter(t, "plate")
 	var glances := [0]
 	plate.glanced.connect(func(_d): glances[0] += 1)
+	var thrown := [0]
+	a.staggered.connect(func(_s): thrown[0] += 1)
 	for i in 60:
 		plate.state = "idle"
 		plate.health = plate.max_health
@@ -42,7 +44,7 @@ func run(t) -> void:
 		plate.receive("arming_sword", "left", a)
 	Fighter.glancing = false
 	t.check(glances[0] > 8 and glances[0] < 45, "against plate some cuts glance and some land (%d of 60)" % glances[0])
-	t.check(a.state == "stagger", "a glancing blow throws the attacker's blade wide")
+	t.check(thrown[0] == glances[0], "every glancing blow throws the attacker's blade wide")
 
 	# --- leg wounds ---
 	var crouched: Node = _fighter(t)
