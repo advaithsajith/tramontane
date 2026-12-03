@@ -6,6 +6,8 @@ You were a high noble until a scandal ruined you. Exiled to a salt port on the s
 
 **Trailer:** https://youtu.be/moVpbtg0p44
 
+**Support the game:** Tramontane is free, and made by one person. If you enjoy it, please consider a small donation on [itch.io](https://tsunamichess.itch.io/tramontane). It directly supports more updates.
+
 **This is an early beta.** Chapter One (the port) is playable, along with a sandbox battle arena.
 
 ## What's in it
@@ -17,7 +19,7 @@ You were a high noble until a scandal ruined you. Exiled to a salt port on the s
 - **Battle arena:** press G to fight waves of goblins, bandits and worse.
 
 ## Download
-Get the latest build (currently **epsilon**) from [Releases](../../releases): a Windows zip (unzip and run `Tramontane.exe`) or a Mac `.dmg`.
+Get the latest build (currently **epsilon**) from [Releases](../../releases) or [itch.io](https://tsunamichess.itch.io/tramontane): a Windows zip (unzip and run `Tramontane.exe`) or a Mac `.dmg`.
 
 The Mac build is unsigned and untested on a real Mac. Right-click the app, choose Open, then confirm.
 
