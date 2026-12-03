@@ -89,3 +89,11 @@ The real fix is dedicated first-person swing animations: wind-up, cut and recove
 - bot `--wave=N`;
 - bot reach scenario with a cleared yard;
 - 120 fps slow-motion capture.
+
+---
+
+# Round 4 — 2026-12-03: first-person swings built from key poses
+- Each attack has three key poses: wind-up over the shoulder at the screen edge, contact through the crosshair, and follow-through to the far side. Each pose is a hand position plus a blade direction, kept within the 0.55 m arm's reach. The wind-up eases in, the strike is fast and the recovery is controlled (research-log, 2026-12-03).
+- Checked in 120 fps slow motion: all four directions read as swings, and the overhead and thrust wind-ups were moved off the lens.
+- First-person reach: 12 of 12. First-person arena: the blade trace found 6 of 7 player blows and 7 of 7 enemy blows. But the bot only landed 4 hits and died once, so its fighting is weaker in first person; that needs a human's judgement.
+- Not done yet: turning the blade's broad side to the camera (wrist roll), swing trails, and first-person blocks (these still use the old poses).

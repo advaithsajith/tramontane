@@ -225,3 +225,14 @@ I fetched all 89 cited links again with a plain script, separately from the agen
 - **1**, the Mordhau wiki "Accels" page, refuses automated requests (HTTP 403). It's real (it came up in my 2026-12-02 web search), but I couldn't re-check it automatically, so treat it as **not independently verified**.
 
 **Result:** 88 of 89 citations confirmed independently.
+
+## 2026-12-03 — first-person swing animation (researched before building)
+| Source | What it says that we used |
+|---|---|
+| [Roblox DevForum: how Mordhau and Chivalry 2 do procedural weapon swings](https://devforum.roblox.com/t/how-do-games-like-mordhau-chivalry-2-and-criminality-achieve-their-procedural-weapon-animation-swings/3129339) | Animations plus an IK layer; the swing goes through the centre of the crosshair; the shoulders stay attached. So: contact key poses aim the blade through the crosshair, and the hand stays within the arm's reach. |
+| [80.lv: weapon attack animation tips from a God of War animator (Avery Adams)](https://80.lv/articles/tips-on-weapon-attack-animation-from-god-of-war-animator) | A blade turned to show its broad side reads better at speed (a bigger silhouette). Not done yet (wrist roll). |
+| [MoCap Online: sword melee animation guide](https://mocaponline.com/blogs/mocap-news/sword-melee-animation-guide) | Hit windows should follow the animation's events, not timers. Done: clips are steered so contact falls in the window. |
+| [Unreal Engine developer interview: Chivalry 2](https://www.unrealengine.com/en-US/developer-interviews/chivalry-2-is-designed-to-make-you-feel-like-you-re-in-a-medieval-war) and [Wccftech interview with Torn Banner](https://wccftech.com/chivalry-ii-interview-with-torn-banner-studios-steve-piggott-and-alex-hayter) | Chivalry 2 rebuilt its animation so combat is "visually understandable", with turning cascading through the body. |
+| Community feedback threads (Roblox DevForum, itch.io, Unity forum) | Wind the blade further back over the shoulder for an arc; real follow-through; speed variation (deliberate wind-up, fast strike, controlled recovery); short fading trails help readability. Done: key poses and easing. Trails not yet. |
+
+All of these URLs came from a search on 2026-12-03. I read the Roblox thread and the 80.lv article directly; the others I used only for the points quoted.

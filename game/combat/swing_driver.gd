@@ -39,6 +39,26 @@ const FP_ARCS := {
 	"overhead": [Vector3(0.16, 0.16, 0.38), Vector3(0.06, 0.06, 0.56), Vector3(0.05, -0.36, 0.5)],
 	"thrust": [Vector3(0.26, -0.2, 0.24), Vector3(0.12, -0.08, 0.74), Vector3(0.12, -0.08, 0.76)],
 }
+## First-person key poses per attack: [wind-up, contact, follow-through], each
+## [hand, blade direction] in camera space (x right, y up, z forward). From the
+## research (docs/research-log.md): wind the blade back over the shoulder at the
+## screen's edge, sweep it through the crosshair at contact, follow through off
+## to the far side; every hand position within the 0.55 m arm's reach of the
+## shoulder (probe_fp_arm.gd), so the blade, not a locked-out fist, reaches.
+const FP_KEYS := {
+	"left": [[Vector3(0.34, -0.04, 0.30), Vector3(0.55, 0.7, -0.45)],
+		[Vector3(0.02, -0.16, 0.40), Vector3(-0.2, 0.12, 1.0)],
+		[Vector3(-0.30, -0.30, 0.30), Vector3(-0.95, -0.1, 0.3)]],
+	"right": [[Vector3(-0.28, -0.06, 0.32), Vector3(-0.6, 0.65, -0.4)],
+		[Vector3(0.04, -0.16, 0.40), Vector3(0.2, 0.12, 1.0)],
+		[Vector3(0.36, -0.30, 0.30), Vector3(0.95, -0.1, 0.3)]],
+	"overhead": [[Vector3(0.22, 0.06, 0.32), Vector3(0.12, 0.65, -0.75)],
+		[Vector3(0.04, -0.02, 0.42), Vector3(0.0, 0.35, 1.0)],
+		[Vector3(0.05, -0.34, 0.32), Vector3(0.0, -0.85, 0.5)]],
+	"thrust": [[Vector3(0.2, -0.24, 0.22), Vector3(-0.05, 0.05, 1.0)],
+		[Vector3(0.05, -0.13, 0.46), Vector3(-0.04, 0.1, 1.0)],
+		[Vector3(0.05, -0.15, 0.44), Vector3(-0.03, 0.05, 1.0)]],
+}
 const FP_GUARD := Vector3(0.27, -0.27, 0.44)
 const FP_GUARD_BLADE := Vector3(-0.2, 0.75, 0.6)
 const FP_BLOCKS := {
@@ -208,6 +228,12 @@ func _first_person(sk: Skeleton3D, _delta: float) -> void:
 	var use_pivot := false
 	var b: Array = BODY.get(String(fighter.direction), BODY["right"])
 	var body := Vector2.ZERO
+	if state in ["windup", "release", "recover"] and FP_KEYS.has(String(fighter.direction)):
+		var kp: Array = _fp_key_pose(String(fighter.direction), state, p, reach)
+		hand = kp[0]
+		blade_cam = kp[1]
+		body = kp[2]
+		state = "keyed"   # the blade comes from the key poses, not the old arc logic
 	match state:
 		"windup":
 			var e: float = 1.0 - pow(1.0 - p, 2.0)
@@ -265,6 +291,34 @@ func _first_person(sk: Skeleton3D, _delta: float) -> void:
 	var blade: Vector3 = (to_sk.basis * blade_world).normalized()
 	_spine(sk, f, (body.x * 0.3) + _impact.x, body.y * 0.3 + _impact.y, _impact.z * 0.3)
 	_arm(sk, f, target, blade, _weight)
+
+
+## Hand, blade and torso for an attack phase, blended between the key poses:
+## a deliberate wind-up (eases in), a fast strike through contact, a controlled
+## recovery back to guard.
+func _fp_key_pose(dir: String, state: String, p: float, reach: float) -> Array:
+	var k: Array = FP_KEYS[dir]
+	var b: Array = BODY.get(dir, BODY["right"])
+	var guard_blade: Vector3 = FP_GUARD_BLADE.normalized()
+	match state:
+		"windup":
+			var e := 1.0 - pow(1.0 - p, 3.0)
+			return [FP_GUARD.lerp(k[0][0], e), guard_blade.slerp((k[0][1] as Vector3).normalized(), e), Vector2.ZERO.lerp(b[0], e)]
+		"release":
+			var t := pow(p, 0.8)
+			var h: Vector3
+			var bl: Vector3
+			if t < 0.5:
+				var s := smoothstep(0.0, 1.0, t / 0.5)
+				h = (k[0][0] as Vector3).lerp(k[1][0] * reach, s)
+				bl = (k[0][1] as Vector3).normalized().slerp((k[1][1] as Vector3).normalized(), s)
+			else:
+				var s2 := smoothstep(0.0, 1.0, (t - 0.5) / 0.5)
+				h = ((k[1][0] as Vector3) * reach).lerp(k[2][0], s2)
+				bl = (k[1][1] as Vector3).normalized().slerp((k[2][1] as Vector3).normalized(), s2)
+			return [h, bl, (b[0] as Vector2).lerp(b[1], smoothstep(0.0, 1.0, p))]
+	var back := smoothstep(0.3, 1.0, p)
+	return [(k[2][0] as Vector3).lerp(FP_GUARD, back), (k[2][1] as Vector3).normalized().slerp(guard_blade, back), (b[1] as Vector2).lerp(Vector2.ZERO, back)]
 
 
 func _bezier(a: Vector3, m: Vector3, e: Vector3, t: float) -> Vector3:

@@ -298,7 +298,8 @@ func _arena() -> void:
 					corpse_reports += 1
 					check("corpse %d lies on the ground" % corpse_reports, low - g < 0.25, "lowest bone %.2f m above ground" % (low - g))
 	check("enemies take turns (at most 1 swinging at once)", max_swingers <= 1, "max %d at once" % max_swingers)
-	check("camera never jammed into the knight", min_cam > 1.0, "closest %.2f m" % min_cam)
+	if _player.view != "first":
+		check("camera never jammed into the knight", min_cam > 1.0, "closest %.2f m" % min_cam)
 	check("my blows land", landed[0] >= 3, "%d hits in 45 s" % landed[0])
 	var et := 0
 	var ef := 0
