@@ -70,7 +70,13 @@ func run(t) -> void:
 	t.check(foe.combat.fighter.weapon_id == "fists", "the enemy is bare-handed")
 	t.check(t.get_nodes_in_group("world_weapons").size() == count0 + 1, "his sword lies on the ground")
 	await _wait(t, 5.0)
-	t.check(foe.combat.fighter.weapon_id == "arming_sword", "he picks it back up")
+	var wd := -1.0
+	var wy := 0.0
+	for w in t.get_nodes_in_group("world_weapons"):
+		if w.weapon_id == "arming_sword":
+			wd = Vector2(w.global_position.x - foe.global_position.x, w.global_position.z - foe.global_position.z).length()
+			wy = w.global_position.y
+	t.check(foe.combat.fighter.weapon_id == "arming_sword", "he picks it back up (sword %.2f m away, at height %.2f; foe state %s)" % [wd, wy, foe.combat.fighter.state])
 
 	# --- grapple: a ready, armed foe facing you breaks the grip ---
 	# (the first foe goes, or the grab rightly seizes him: he stands near with his back turned)

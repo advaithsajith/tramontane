@@ -248,6 +248,14 @@ func act(action: String) -> void:
 		add_coins(action.substr(6).to_int())
 	elif action == "pay_fine":
 		pay_fine()
+	elif action.begins_with("buy:"):
+		# buy:<weapon|armour|helmet>:<item>:<price>
+		var parts := action.split(":")
+		if parts.size() == 4 and spend(int(parts[3])):
+			if parts[1] != "helmet":
+				flags["gear_" + parts[1]] = parts[2]
+			event.emit("gear:%s:%s" % [parts[1], parts[2]])
+			_changed()
 	elif action.begins_with("goods:"):
 		goods = maxi(0, goods + action.substr(6).to_int())
 		_changed()

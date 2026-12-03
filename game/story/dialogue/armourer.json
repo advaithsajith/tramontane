@@ -1,0 +1,158 @@
+{
+  "speaker": "",
+  "entries": [
+    {
+      "node": "hello"
+    }
+  ],
+  "nodes": {
+    "hello": {
+      "text": "Steel, leather, plate. If it keeps you alive, I sell it. If it doesn't, you won't be back to complain.",
+      "choices": [
+        {
+          "text": "Show me your weapons.",
+          "next": "weapons"
+        },
+        {
+          "text": "Show me your armour.",
+          "next": "armour"
+        },
+        {
+          "text": "A new helmet. (50 sous)",
+          "if": [
+            "coins>=50"
+          ],
+          "do": [
+            "buy:helmet:new:50"
+          ],
+          "next": "helm"
+        },
+        {
+          "text": "Nothing today."
+        }
+      ]
+    },
+    "weapons": {
+      "text": "Take your pick. Coin first.",
+      "choices": [
+        {
+          "text": "An arming sword (60 sous)",
+          "if": [
+            "coins>=60"
+          ],
+          "do": [
+            "buy:weapon:arming_sword:60"
+          ],
+          "next": "sold"
+        },
+        {
+          "text": "A spear (60 sous)",
+          "if": [
+            "coins>=60"
+          ],
+          "do": [
+            "buy:weapon:spear:60"
+          ],
+          "next": "sold"
+        },
+        {
+          "text": "A war axe (70 sous)",
+          "if": [
+            "coins>=70"
+          ],
+          "do": [
+            "buy:weapon:axe:70"
+          ],
+          "next": "sold"
+        },
+        {
+          "text": "A flanged mace (90 sous)",
+          "if": [
+            "coins>=90"
+          ],
+          "do": [
+            "buy:weapon:mace:90"
+          ],
+          "next": "sold"
+        },
+        {
+          "text": "A longsword (140 sous)",
+          "if": [
+            "coins>=140"
+          ],
+          "do": [
+            "buy:weapon:longsword:140"
+          ],
+          "next": "sold"
+        },
+        {
+          "text": "Back.",
+          "next": "hello"
+        }
+      ]
+    },
+    "armour": {
+      "text": "Padding keeps out a cut, mail most of a cut, plate nearly everything but a good thrust. Plate is heavy and plate is dear.",
+      "choices": [
+        {
+          "text": "A padded gambeson (40 sous)",
+          "if": [
+            "coins>=40"
+          ],
+          "do": [
+            "buy:armour:padded:40"
+          ],
+          "next": "sold"
+        },
+        {
+          "text": "A mail hauberk (160 sous)",
+          "if": [
+            "coins>=160"
+          ],
+          "do": [
+            "buy:armour:mail:160"
+          ],
+          "next": "sold"
+        },
+        {
+          "text": "A harness of plate (420 sous)",
+          "if": [
+            "coins>=420"
+          ],
+          "do": [
+            "buy:armour:plate:420"
+          ],
+          "next": "sold"
+        },
+        {
+          "text": "Back.",
+          "next": "hello"
+        }
+      ]
+    },
+    "sold": {
+      "text": "It's yours. Don't let a goblin have it.",
+      "choices": [
+        {
+          "text": "Something else.",
+          "next": "hello"
+        },
+        {
+          "text": "Farewell."
+        }
+      ]
+    },
+    "helm": {
+      "text": "A good pot. It'll ring if you're struck, which beats the alternative.",
+      "choices": [
+        {
+          "text": "Something else.",
+          "next": "hello"
+        },
+        {
+          "text": "Farewell."
+        }
+      ]
+    }
+  }
+}

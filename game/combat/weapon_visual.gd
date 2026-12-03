@@ -111,6 +111,8 @@ static func _plank() -> Node3D:
 
 ## A model of the weapon as a loose object (lying on the ground).
 static func loose_model(weapon_id: String) -> Node3D:
+	if weapon_id == "helmet":
+		return _loose_helmet()
 	if weapon_id == "plank":
 		var p := _plank()
 		p.position = Vector3(0, 0, -0.55)
@@ -129,4 +131,33 @@ static func loose_model(weapon_id: String) -> Node3D:
 
 
 static func length_of(weapon_id: String) -> float:
-	return {"plank": 1.25, "longsword": 1.3, "spear": 1.9, "goblin_blade": 0.75, "mace": 0.8, "axe": 0.85}.get(weapon_id, 1.05)
+	return {"helmet": 0.3, "plank": 1.25, "longsword": 1.3, "spear": 1.9, "goblin_blade": 0.75, "mace": 0.8, "axe": 0.85}.get(weapon_id, 1.05)
+
+
+## A great helm lying on the ground: a steel pot with a dark eye slit.
+static func _loose_helmet() -> Node3D:
+	var holder := Node3D.new()
+	var pot := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.12
+	cyl.bottom_radius = 0.135
+	cyl.height = 0.3
+	pot.mesh = cyl
+	var steel := StandardMaterial3D.new()
+	steel.albedo_color = Color(0.55, 0.56, 0.58)
+	steel.metallic = 0.9
+	steel.roughness = 0.35
+	pot.material_override = steel
+	pot.rotation_degrees = Vector3(90, 0, 0)
+	holder.add_child(pot)
+	var slit := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(0.2, 0.02, 0.03)
+	slit.mesh = box
+	var dark := StandardMaterial3D.new()
+	dark.albedo_color = Color(0.02, 0.02, 0.02)
+	slit.material_override = dark
+	slit.position = Vector3(0, 0.13, 0.05)
+	holder.add_child(slit)
+	return holder
+

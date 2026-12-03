@@ -88,11 +88,23 @@ static func start(skeleton: Skeleton3D, push: Vector3) -> PhysicalBoneSimulator3
 
 ## Safety net: no ragdoll bone may move faster than a thrown man (15 m/s) for
 ## the first seconds, so a solver hiccup can never fling a body across the map.
+## (A self-disconnecting lambda here never disconnected and spammed errors every
+## frame; a small node that frees itself is reliable.)
 static func _cap_speed(sim: PhysicalBoneSimulator3D, seconds: float) -> void:
-	var tree := sim.get_tree()
-	var until := Engine.get_physics_frames() + int(seconds * Engine.physics_ticks_per_second)
-	var cap := func() -> void:
-		if not is_instance_valid(sim):
+	var cap := SpeedCap.new()
+	cap.sim = sim
+	cap.left = seconds
+	sim.add_child(cap)
+
+
+class SpeedCap extends Node:
+	var sim: PhysicalBoneSimulator3D
+	var left := 4.0
+
+	func _physics_process(delta: float) -> void:
+		left -= delta
+		if left <= 0.0 or not is_instance_valid(sim):
+			queue_free()
 			return
 		for pb in sim.get_children():
 			if pb is PhysicalBone3D:
@@ -101,14 +113,6 @@ static func _cap_speed(sim: PhysicalBoneSimulator3D, seconds: float) -> void:
 					b.linear_velocity = b.linear_velocity.normalized() * 15.0
 				if b.angular_velocity.length() > 25.0:
 					b.angular_velocity = b.angular_velocity.normalized() * 25.0
-	var tick := func() -> void:
-		pass
-	var conn := Callable()
-	conn = func() -> void:
-		cap.call()
-		if Engine.get_physics_frames() > until and tree.physics_frame.is_connected(conn):
-			tree.physics_frame.disconnect(conn)
-	tree.physics_frame.connect(conn)
 
 
 static func _build(skeleton: Skeleton3D) -> PhysicalBoneSimulator3D:

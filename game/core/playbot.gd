@@ -159,6 +159,8 @@ func _run() -> void:
 			await _brawl()
 		"grapple":
 			await _grapple()
+		"gear":
+			await _gear()
 	_watch_common()
 	_save()
 	note("END", "%d checks, %d failed" % [checks.size(), checks.values().filter(func(c): return not c.ok).size()])
@@ -170,6 +172,11 @@ func _watch_common() -> void:
 	for m in _player.find_children("*", "MeshInstance3D", true, false):
 		if String(m.name).to_lower() in ["helm", "coif"] and not m.visible:
 			helm_ok = false
+	# A bare head counts: the helmet may be off (T), then the face shows.
+	var pcw: Node = _player.get_node_or_null("Combat")
+	if pcw and pcw.helmet and not pcw.helmet.wearing:
+		var face: Node3D = pcw.helmet._face
+		helm_ok = face != null and (face.visible or _player.view == "first")
 	check("knight has his head at the end", helm_ok)
 
 
@@ -563,4 +570,37 @@ func _grapple() -> void:
 	check("X throws him down", d.combat.knocked_down)
 	await secs(2.8)
 	check("he gets up somewhere else", not d.combat.knocked_down and d.global_position.distance_to(from) > 1.0, "%.1f m away" % d.global_position.distance_to(from))
+
+
+## T takes the helm off (fury); walk to Ponç the armourer, E, buy a longsword.
+## (Setup: the bot is given 300 sous to spend; a new story starts with none.)
+func _gear() -> void:
+	var pc: Node = _player.get_node("Combat")
+	await secs(0.5)
+	await key(KEY_T)
+	await secs(0.6)
+	check("T takes the helmet off: fury", pc.helmet != null and not pc.helmet.wearing and pc.fighter.rage >= 99.0)
+	await secs(1.5)
+	Story.coins = 300
+	var ponc: Node3D = null
+	for n in get_tree().get_nodes_in_group(&"npcs"):
+		if n.get("npc_id") == "armourer":
+			ponc = n
+	if ponc == null:
+		check("Ponç the armourer is in the ward", false)
+		return
+	var reached := await walk_to(ponc.global_position, 2.0, 30.0)
+	look_toward(ponc.global_position, 300.0)
+	await frames(3)
+	await tap(&"interact")
+	await secs(1.0)
+	var ui := get_tree().get_first_node_in_group(&"dialogue_ui")
+	check("walked to Ponç and E opens his shop", reached and ui != null and ui.get("talk") != null)
+	await key(KEY_1)       # weapons
+	await secs(0.8)
+	await key(KEY_5)       # the longsword (all five shown at 300 sous)
+	await secs(0.8)
+	await key(KEY_2)       # farewell
+	await secs(0.5)
+	check("bought a longsword: in hand, 140 sous spent", pc.fighter.weapon_id == "longsword" and Story.coins == 160, "%s, %d sous left" % [pc.fighter.weapon_id, Story.coins])
 

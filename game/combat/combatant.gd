@@ -105,6 +105,7 @@ func setup(p_body: Node3D, p_anim, p_team: String, p_facing: Callable, weapon_id
 		var model: Node3D = p_body.get_node_or_null("Model")
 		gore = Gore.new()
 		add_child(gore)
+		helmet = preload("res://combat/helmet.gd").fit(self, skeleton)
 		gore.setup(model if model else skeleton, skeleton)
 
 
@@ -523,6 +524,12 @@ func _strike(direction: String, only: Node = null) -> void:
 				other.anim.freeze(hs)
 			if other.driver:
 				other.driver.impact(to.normalized(), (1.0 if result.outcome == "hit" else 0.4) * (1.5 if result.get("heavy", false) else 1.0))
+		if result.outcome in ["hit", "glanced"] and result.get("zone", "") == "head" and other.helmet:
+			if other.helmet.batter(float(result.get("damage", 0.0)) + (12.0 if result.outcome == "glanced" else 0.0)):
+				HitFx.spawn(body.get_parent(), other.helmet.global_position, "parried", -to)
+				if team == "player":
+					set("flourish", "Helm shattered!")
+					set("flourish_time", Time.get_ticks_msec() / 1000.0)
 		if result.outcome in ["hit", "glanced"]:
 			other.last_blow = to.normalized() * (1.6 if result.get("heavy", false) else 1.0)
 		if result.outcome == "blocked" and other.fighter.state == "stagger" and other.fighter.stamina <= 0.5 \
@@ -547,6 +554,8 @@ func _strike(direction: String, only: Node = null) -> void:
 ## gets up where he landed; a scaled one (goblin) plays the knockback clip.
 ## After get-up he is himself again. Research-log 2026-12-03: knock, then get-up.
 var knocked_down := false
+## This fighter's helmet (null if his model has none).
+var helmet: Node3D = null
 ## The fighter holding this one in a grapple, if any.
 var held_by: Node = null
 

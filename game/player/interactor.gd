@@ -77,6 +77,8 @@ func press() -> void:
 				ui.open(current)
 		"take":
 			current.take()
+		"steal":
+			current.steal()
 		"mount":
 			current.mount(player)
 			_say("W / S  change pace    A / D  steer    Shift  gallop    E  get down")

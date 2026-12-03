@@ -24,6 +24,8 @@ const PEOPLE := [
 		"robbed": [{"if": ["stage:two_masters=ledger"], "do": ["flag:has_roster"]}]},
 	{"id": "cook", "name": "Esclarmonda the cook", "kind": "commoner", "role": "commoner", "talk": "cook",
 		"essential": true, "purse": 6, "pos": Vector3(-8.3, 0.05, -9.6), "yaw": -PI / 2.0, "tint": Color(0.85, 0.74, 0.6)},
+	{"id": "armourer", "name": "Ponç the armourer", "kind": "commoner", "role": "commoner", "talk": "armourer",
+		"essential": true, "purse": 60, "pos": Vector3(6.0, 0.05, -3.0), "yaw": PI / 2.0, "tint": Color(0.3, 0.22, 0.16)},
 	{"id": "fenouil", "name": "Fenouil", "kind": "bandit", "role": "commoner", "talk": "fenouil",
 		"essential": true, "purse": 9, "pos": Vector3(15.6, 0.05, -2.6), "yaw": PI / 2.0},
 	{"id": "stablehand", "name": "the stable lad", "kind": "commoner", "role": "commoner", "talk": "commoner",

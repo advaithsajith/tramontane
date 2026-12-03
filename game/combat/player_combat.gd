@@ -53,6 +53,14 @@ func setup_player(player: CharacterBody3D) -> void:
 	setup(player, player.anim, "player", _facing, "arming_sword", "mail", 120.0, player.skeleton())
 	hit_landed.connect(_on_hit_landed)
 	was_hit.connect(_on_was_hit)
+	if has_node("/root/Story"):
+		var story := get_node("/root/Story")
+		story.event.connect(_on_story_event)
+		# Gear bought earlier in this story.
+		if story.flags.has("gear_armour"):
+			fighter.armour_id = String(story.flags["gear_armour"])
+		if story.flags.has("gear_weapon"):
+			equip.call_deferred(String(story.flags["gear_weapon"]), false)
 	fighter.parried.connect(_on_parried)
 	fighter.attack_started.connect(func(_d: String) -> void:
 		if fighter.riposte:
@@ -268,6 +276,8 @@ func _physics_process(delta: float) -> void:
 	# A grab follows a kick (KCD: the clinch starts from a kick at close range).
 	if Input.is_action_just_pressed(&"grab") and fighter.state in ["idle", "kick_recover"]:
 		try_grab()
+	if Input.is_action_just_pressed(&"helm_off") and fighter.state == "idle":
+		helm_off()
 	if Input.is_action_just_pressed(&"sheathe") and fighter.state == "idle":
 		toggle_fists()
 	if Input.is_action_just_pressed(&"kick"):
@@ -386,6 +396,33 @@ func _release() -> void:
 	held = null
 
 
+## Gear from a merchant: "gear:weapon:longsword", "gear:armour:plate", "gear:helmet:new".
+func _on_story_event(name: String) -> void:
+	if not name.begins_with("gear:"):
+		return
+	var parts := name.split(":")
+	match parts[1]:
+		"weapon":
+			equip(parts[2], false)
+			sheathed = ""
+		"armour":
+			fighter.armour_id = parts[2]
+		"helmet":
+			if helmet:
+				helmet.put_on()
+
+
+## T: off with the helm, onto the ground, and into a fury (the aura move).
+func helm_off() -> bool:
+	if helmet == null or not helmet.take_off(true):
+		return false
+	fighter.rage = 100.0
+	flourish = "Helm off. Fury!"
+	flourish_time = Time.get_ticks_msec() / 1000.0
+	view_kick(Vector2(0, 1), KICK_LAND)
+	return true
+
+
 ## Bare hands (H): the weapon goes to the hip, and H draws it again.
 func toggle_fists() -> void:
 	if fighter.weapon_id != "fists":
@@ -397,7 +434,7 @@ func toggle_fists() -> void:
 
 
 static func _ensure_actions() -> void:
-	for pair in [[&"dodge", KEY_ALT], [&"dodge", KEY_Q], [&"lock_on", KEY_TAB], [&"kick", KEY_F], [&"sheathe", KEY_H], [&"grab", KEY_X]]:
+	for pair in [[&"dodge", KEY_ALT], [&"dodge", KEY_Q], [&"lock_on", KEY_TAB], [&"kick", KEY_F], [&"sheathe", KEY_H], [&"grab", KEY_X], [&"helm_off", KEY_T]]:
 		if not InputMap.has_action(pair[0]):
 			InputMap.add_action(pair[0])
 		var key := InputEventKey.new()
