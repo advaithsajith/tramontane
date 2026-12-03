@@ -248,6 +248,11 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var wish := Vector3.ZERO
+	if combat.knocked_down or combat.held_by != null:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		move_and_slide()
+		return
 	# Disarmed: make for the nearest weapon on the ground and take it up.
 	if combat.fighter.weapon_id == "fists" and String(_cfg.weapon) != "fists" and f.state == "idle":
 		var w := _nearest_loose_weapon(8.0)

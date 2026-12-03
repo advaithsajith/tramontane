@@ -91,6 +91,10 @@ var _lift := 0.0  # visual height offset that eases the body over steps
 
 func _ready() -> void:
 	# Bump into people (layer 2) as well as the world (layer 1).
+	# The player is one of the people (layer 2), like everyone else. On the world
+	# layer, a thrown man's ragdoll started inside the player's body and was fired
+	# 20-80 m away.
+	collision_layer = 2
 	collision_mask = 7  # world, people, props
 	add_to_group(&"player")
 	_gravity = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)

@@ -66,7 +66,7 @@ const KICK_RECOVER := 0.38
 const KICK_STAMINA := 12.0
 const KICK_REACH := 1.4
 const KICK_GUARD_BREAK := 0.9  ## stagger for a kicked blocker
-const KICK_STAGGER := 0.4
+const KICK_STAGGER := 0.65   ## long enough to follow a kick with a grab
 const HITSTOP := 0.07          ## both fighters pause this long when a blow lands
 ## Hit-stop by weapon weight, seconds (research-log: light 2-3 frames, medium
 ## 4-6, heavy 6-10 at 60 fps; both fighters freeze). Heavy blows x1.5.

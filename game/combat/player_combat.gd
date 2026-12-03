@@ -18,6 +18,16 @@ var lock_target: Node = null
 var _shake := 0.0
 ## The weapon put away when fighting with bare hands (H), drawn again with H.
 var sheathed := ""
+## Grappling (research-log 2026-12-03: KCD clinch from close range, For Honor
+## guard-break throw, Sifu directional throw, Muay Thai clinch knees).
+var held: Node = null           ## the combatant in your grip
+var _held_for := 0.0
+var _knees := 0
+const GRAB_REACH := 1.6           ## arm plus a lunge
+const HOLD_MAX := 2.6           ## he breaks free after this long
+const KNEE_DAMAGE := 12.0
+const MAX_KNEES := 3
+const THROW_SPEED := 7.5
 ## Camera kick on contact: a small rotation that snaps in and settles.
 var _view_kick := Vector2.ZERO
 var _view_kick_applied := Vector2.ZERO
@@ -244,6 +254,10 @@ func _physics_process(delta: float) -> void:
 		_player.velocity.z = roll.normalized().z * 7.5
 	var dir := Rules.direction_from_motion(_motion if _motion_age <= MOTION_MEMORY else Vector2.ZERO, _last_direction)
 	aim_direction = dir
+	# Holding a man: the buttons are knees and the throw, not sword blows.
+	if held != null:
+		_hold(get_physics_process_delta_time())
+		return
 	# Tap to strike; keep holding through the wind-up for a charged heavy;
 	# strike again during the recovery to chain a combo.
 	if Input.is_action_just_pressed(&"attack"):
@@ -251,6 +265,9 @@ func _physics_process(delta: float) -> void:
 			_last_direction = dir
 	elif Input.is_action_pressed(&"attack") and fighter.state == "windup" and fighter.phase_progress() > 0.7:
 		fighter.charge()
+	# A grab follows a kick (KCD: the clinch starts from a kick at close range).
+	if Input.is_action_just_pressed(&"grab") and fighter.state in ["idle", "kick_recover"]:
+		try_grab()
 	if Input.is_action_just_pressed(&"sheathe") and fighter.state == "idle":
 		toggle_fists()
 	if Input.is_action_just_pressed(&"kick"):
@@ -271,6 +288,104 @@ func _physics_process(delta: float) -> void:
 		_player.face_look()
 
 
+## X: seize the nearest foe in front. It takes when he is staggered, bare-handed,
+## out of breath or turned away; a ready fighter breaks the grip and you reel.
+func try_grab() -> bool:
+	var best: Node = null
+	var best_d := GRAB_REACH
+	var fwd: Vector3 = facing.call()
+	for c in get_tree().get_nodes_in_group(&"combatants"):
+		if c == self or c.team == team or not c.fighter.is_alive() or not is_instance_valid(c.body) or c.knocked_down:
+			continue
+		var to: Vector3 = c.body.global_position - body.global_position
+		to.y = 0.0
+		if to.length() < best_d and fwd.dot(to.normalized()) > 0.5:
+			best_d = to.length()
+			best = c
+	if best == null:
+		return false
+	var f: Node = best.fighter
+	var away: bool = (best.facing.call() as Vector3).dot((body.global_position - best.body.global_position).normalized()) < -0.2
+	var open: bool = f.state == "stagger" or f.weapon_id == "fists" or f.stamina < 20.0 or away
+	if not open:
+		fighter.stagger(0.35)
+		flourish = "He breaks your grip"
+		flourish_time = Time.get_ticks_msec() / 1000.0
+		return false
+	held = best
+	best.held_by = self
+	_held_for = 0.0
+	_knees = 0
+	flourish = "Seized"
+	flourish_time = Time.get_ticks_msec() / 1000.0
+	return true
+
+
+## While holding: pin him in front, knees with the attack button, X throws.
+func _hold(delta: float) -> void:
+	if not is_instance_valid(held) or not held.fighter.is_alive():
+		_release()
+		return
+	_held_for += delta
+	var fwd: Vector3 = facing.call()
+	var spot: Vector3 = body.global_position + fwd * 0.72
+	held.body.global_position = held.body.global_position.lerp(Vector3(spot.x, held.body.global_position.y, spot.z), minf(1.0, delta * 14.0))
+	held.body.look_at(Vector3(body.global_position.x, held.body.global_position.y, body.global_position.z), Vector3.UP)
+	if held.fighter.state != "stagger" or held.fighter.phase_left() < 0.2:
+		held.fighter.stagger(0.4)
+	if Input.is_action_just_pressed(&"attack") and _knees < MAX_KNEES:
+		_knee()
+	elif Input.is_action_just_pressed(&"grab"):
+		throw_held(fwd)
+	elif _held_for > HOLD_MAX:
+		flourish = "He breaks free"
+		flourish_time = Time.get_ticks_msec() / 1000.0
+		_release()
+
+
+## A clinch knee into the body (Muay Thai).
+func _knee() -> void:
+	_knees += 1
+	var f: Node = held.fighter
+	f.health = maxf(0.0, f.health - KNEE_DAMAGE)
+	f.damaged.emit(KNEE_DAMAGE, "thrust")
+	var hs: float = fighter.Rules.hitstop_for("fists", false, "hit")
+	fighter.hitstop = hs
+	f.hitstop = hs
+	if anim:
+		anim.play_action(&"punch", 0.35)
+		anim.freeze(hs)
+	if held.gore:
+		held.gore.splat(held.body.global_position + Vector3(0, 1.1, 0), 0.07)
+	view_kick(Vector2(0, -1), KICK_LAND)
+	hit_landed.emit(held, {"outcome": "hit", "damage": KNEE_DAMAGE, "zone": "torso"})
+	held.was_hit.emit({"outcome": "hit", "damage": KNEE_DAMAGE, "attacker_team": team, "from": -(facing.call() as Vector3)})
+	if f.health <= 0.0:
+		f.state = "dead"
+		f.died.emit()
+		_release()
+
+
+## Hurl him away: he is knocked down and gets up where he lands.
+func throw_held(dir: Vector3) -> void:
+	if held == null:
+		return
+	var victim := held
+	_release()
+	var push := dir.normalized() * THROW_SPEED * 6.0 + Vector3(0, 16.0, 0)
+	victim.knockdown(push, 1.8)
+	view_kick(Vector2(0, 1), KICK_LAND * 1.5)
+	flourish = "Thrown!"
+	flourish_time = Time.get_ticks_msec() / 1000.0
+	hit_landed.emit(victim, {"outcome": "thrown", "damage": 0.0})
+
+
+func _release() -> void:
+	if held and is_instance_valid(held):
+		held.held_by = null
+	held = null
+
+
 ## Bare hands (H): the weapon goes to the hip, and H draws it again.
 func toggle_fists() -> void:
 	if fighter.weapon_id != "fists":
@@ -282,7 +397,7 @@ func toggle_fists() -> void:
 
 
 static func _ensure_actions() -> void:
-	for pair in [[&"dodge", KEY_ALT], [&"dodge", KEY_Q], [&"lock_on", KEY_TAB], [&"kick", KEY_F], [&"sheathe", KEY_H]]:
+	for pair in [[&"dodge", KEY_ALT], [&"dodge", KEY_Q], [&"lock_on", KEY_TAB], [&"kick", KEY_F], [&"sheathe", KEY_H], [&"grab", KEY_X]]:
 		if not InputMap.has_action(pair[0]):
 			InputMap.add_action(pair[0])
 		var key := InputEventKey.new()

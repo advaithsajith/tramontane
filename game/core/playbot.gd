@@ -157,6 +157,8 @@ func _run() -> void:
 			await _reach()
 		"brawl":
 			await _brawl()
+		"grapple":
+			await _grapple()
 	_watch_common()
 	_save()
 	note("END", "%d checks, %d failed" % [checks.size(), checks.values().filter(func(c): return not c.ok).size()])
@@ -531,4 +533,34 @@ func _brawl() -> void:
 			disarmed = true
 	note("INFO", "kick results: %s; my state %s; foe state %s, dist %.2f" % [str(kicks), pc.fighter.state, d2.combat.fighter.state, d2.global_position.distance_to(_player.global_position)])
 	check("kicking a staggered foe can knock his weapon away", disarmed)
+
+
+## Kick to stagger (F), seize (X), two clinch knees (attack), throw (X).
+func _grapple() -> void:
+	var arena := get_tree().get_first_node_in_group(&"arena")
+	if arena:
+		arena._clear_yard()
+	var pc: Node = _player.get_node("Combat")
+	await secs(0.5)
+	var d := _dummy(1.0)
+	await secs(0.6)
+	var from: Vector3 = d.global_position
+	var h0: float = d.combat.fighter.health
+	await tap(&"kick")
+	await secs(0.3)
+	await tap(&"grab")
+	await secs(0.3)
+	check("kick, then X seizes him", pc.held == d.combat, "held=%s, his state %s" % [str(pc.held != null), d.combat.fighter.state])
+	if pc.held == null:
+		return
+	await tap(&"attack")
+	await secs(0.5)
+	await tap(&"attack")
+	await secs(0.5)
+	check("clinch knees hurt", d.combat.fighter.health < h0, "%.0f damage" % (h0 - d.combat.fighter.health))
+	await tap(&"grab")
+	await secs(0.2)
+	check("X throws him down", d.combat.knocked_down)
+	await secs(2.8)
+	check("he gets up somewhere else", not d.combat.knocked_down and d.global_position.distance_to(from) > 1.0, "%.1f m away" % d.global_position.distance_to(from))
 

@@ -29,6 +29,16 @@ WHO = {
         "eyes": "brownlight", "brows": "eyebrow010", "lashes": "eyelashes02", "tint": (0.93, 0.80, 0.72),
         "hair": "long01", "hair_tint": (0.55, 0.32, 0.2),
     },
+    # The player's knight, bareheaded once his helm comes off. His rig is the same as
+    # the royals', so his face is fitted to the King's old head.
+    "knight": {
+        "macro": {"gender": 1.0, "age": 0.55, "muscle": 0.7, "weight": 0.5, "proportions": 0.6, "height": 0.55,
+                  "cupsize": 0.5, "firmness": 0.5, "race": {"caucasian": 0.85, "african": 0.05, "asian": 0.1}},
+        "skin": "middleage_caucasian_male/middleage_caucasian_male.mhmat",
+        "eyes": "brown", "brows": "eyebrow002", "lashes": "eyelashes01", "tint": (0.9, 0.76, 0.66),
+        "hair": "short02", "hair_tint": (0.45, 0.32, 0.22),
+        "measure": "king",
+    },
     "king": {
         "macro": {"gender": 1.0, "age": 0.88, "muscle": 0.5, "weight": 0.62, "proportions": 0.5, "height": 0.55,
                   "cupsize": 0.5, "firmness": 0.4, "race": {"caucasian": 0.92, "african": 0.02, "asian": 0.06}},
@@ -130,7 +140,7 @@ def main():
         bpy.data.objects.remove(o)
 
     # --- measure the old scripted head ---
-    bpy.ops.import_scene.gltf(filepath=os.path.join(CHAR, who + ".glb"))
+    bpy.ops.import_scene.gltf(filepath=os.path.join(CHAR, cfg.get("measure", who) + ".glb"))
     old = bpy.data.objects.get("head")
     ov = world_verts(old)
     o_top = max(v.z for v in ov)

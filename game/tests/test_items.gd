@@ -72,7 +72,39 @@ func run(t) -> void:
 	await _wait(t, 5.0)
 	t.check(foe.combat.fighter.weapon_id == "arming_sword", "he picks it back up")
 
+	# --- grapple: a ready, armed foe facing you breaks the grip ---
+	# (the first foe goes, or the grab rightly seizes him: he stands near with his back turned)
 	foe.queue_free()
+	await t.process_frame
+	pc.fighter.revive()
+	var g: CharacterBody3D = Enemy.new()
+	g.kind = "bandit"
+	g.passive = true
+	t.root.add_child(g)
+	g.global_position = player.global_position + Vector3(0, 0, -0.9)
+	player.set_look(0.0, 0.0)
+	player.face_look()
+	await _wait(t, 0.3)
+	g.look_at(player.global_position, Vector3.UP)
+	g.rotation.x = 0.0
+	await t.physics_frame
+	t.check(not pc.try_grab() and pc.fighter.state == "stagger", "grabbing a ready swordsman fails: you reel")
+	await _wait(t, 0.6)
+	# --- staggered: the grab takes; knees hurt; X throws ---
+	g.combat.fighter.stagger(1.0)
+	t.check(pc.try_grab() and pc.held == g.combat, "a staggered foe is seized")
+	var hp: float = g.combat.fighter.health
+	pc._knee()
+	pc._knee()
+	t.check(g.combat.fighter.health <= hp - 2 * pc.KNEE_DAMAGE + 0.01, "clinch knees hurt him")
+	var from: Vector3 = g.global_position
+	pc.throw_held(Vector3(0, 0, -1))
+	t.check(pc.held == null and g.combat.knocked_down, "thrown: knocked down")
+	await _wait(t, 2.6)
+	t.check(not g.combat.knocked_down and g.combat.fighter.is_alive(), "he gets back up")
+	t.check(g.global_position.distance_to(from) > 0.8, "somewhere else (%.1f m from where he was)" % g.global_position.distance_to(from))
+	g.queue_free()
+
 	player.queue_free()
 	floor_body.queue_free()
 	for w in t.get_nodes_in_group("world_weapons"):

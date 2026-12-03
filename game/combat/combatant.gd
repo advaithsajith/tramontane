@@ -541,3 +541,52 @@ func _strike(direction: String, only: Node = null) -> void:
 			hits_shown += 1
 		if result.outcome == "hit" and other.body.has_method("push"):
 			other.body.push(to.normalized() * 1.3)
+
+
+## Knocked off his feet (thrown): a full-size fighter goes limp as a ragdoll and
+## gets up where he landed; a scaled one (goblin) plays the knockback clip.
+## After get-up he is himself again. Research-log 2026-12-03: knock, then get-up.
+var knocked_down := false
+## The fighter holding this one in a grapple, if any.
+var held_by: Node = null
+
+
+func knockdown(push: Vector3, seconds := 1.8) -> void:
+	if knocked_down or not fighter.is_alive():
+		return
+	knocked_down = true
+	fighter.stagger(seconds + 0.7)
+	var sim: PhysicalBoneSimulator3D = null
+	if _skeleton_ref and body.get("essential") != true:
+		sim = DeathRagdoll.start(_skeleton_ref, push * 0.9)
+	if sim:
+		if anim:
+			anim.go_limp()
+	elif anim:
+		anim.play_full(&"knockback", seconds)
+		if body.has_method("push"):
+			body.push(push.normalized() * 3.0)
+	get_tree().create_timer(seconds).timeout.connect(_get_up.bind(sim))
+
+
+func _get_up(sim: PhysicalBoneSimulator3D) -> void:
+	if not is_instance_valid(body):
+		return
+	if sim and is_instance_valid(sim) and fighter.is_alive():
+		# Stand up where the body came to rest, not where it was thrown from.
+		# Read the physical hip body itself: the skeleton's pose read here is the
+		# one from before the ragdoll took over (so he used to stand up where he
+		# was thrown from).
+		var pb_hips: Node3D = sim.get_node_or_null("PB_DEF-hips")
+		if pb_hips:
+			var at: Vector3 = pb_hips.global_position
+			if OS.get_cmdline_user_args().has("--trace-ragdoll"):
+				print("RAGDOLL getup body %s pb_hips %s pb_local %s skel_scale %s" % [body.global_position, at, pb_hips.position, _skeleton_ref.global_transform.basis.get_scale()])
+			body.global_position = Vector3(at.x, body.global_position.y, at.z)
+		sim.physical_bones_stop_simulation()
+		sim.active = false
+		if anim:
+			anim.revive()
+			anim.play_full(&"Sitting_Exit", 0.7)
+	knocked_down = false
+
