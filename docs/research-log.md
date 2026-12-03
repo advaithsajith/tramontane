@@ -236,3 +236,14 @@ I fetched all 89 cited links again with a plain script, separately from the agen
 | Community feedback threads (Roblox DevForum, itch.io, Unity forum) | Wind the blade further back over the shoulder for an arc; real follow-through; speed variation (deliberate wind-up, fast strike, controlled recovery); short fading trails help readability. Done: key poses and easing. Trails not yet. |
 
 All of these URLs came from a search on 2026-12-03. I read the Roblox thread and the 80.lv article directly; the others I used only for the points quoted.
+
+## 2026-12-03 — contact feel (researched before building round 5)
+Taken from search summaries on 2026-12-03. I did **not** open these pages in full, so treat the specific numbers as starting points.
+| Source | Point used |
+|---|---|
+| [Lin et al., "features of impact" (University of Washington, PDF)](https://faculty.washington.edu/zkwen/articles/lin22features.pdf) | Hit-stop, coherent sound and camera control shape how heavy a hit feels more than anything else. |
+| [Uhiyama Lab: game-feel primer (Unity)](https://uhiyama-lab.com/en/notes/unity/unity-game-feel-hit-feedback/) and [UE5 hit feedback](https://uhiyama-lab.com/en/notes/ue/game-feel-hit-feedback/) | A few frames of hit-stop on the impact frame; flash says "it landed", particles and sound say "where", shake says "how hard". |
+| [DEV: Godot 4 screen shake and hit-stop in one script](https://dev.to/saltmire/godot-4-screen-shake-and-hit-stop-in-one-script-11eh) | Shake as decaying "trauma", squared so light hits barely move the view. |
+| [PC Gamer: Avowed's combat designer on hit-stop](https://www.pcgamer.com/games/rpg/if-youve-been-worried-about-avowed-not-looking-punchy-enough-obsidians-combat-designer-has-a-hitstop-animation-superpower-that-might-reassure-you) | Hit-stop tuned per animation; in first person, heavy camera shake disorients. |
+| Blog post quoted in search (weapon-class frame counts; not verified) | Light weapons 2-3 frames, medium 4-6, heavy 6-10; freeze both attacker and target. |
+| [Magic Game World: Mordhau weapons guide](https://www.magicgameworld.com/mordhau-short-guide-to-weapons/), [Mordhau combat changes](https://allpatchnotes.com/g/mordhau/combat-changes-optimizations) | Blunt weapons stop on hit and blades carry on; blunt hits got more camera shake and stun. |
