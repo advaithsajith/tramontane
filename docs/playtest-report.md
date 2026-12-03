@@ -117,3 +117,20 @@ Researched first (research-log): hit-stop, matching sound and camera response sh
 - **120 fps check:** the blade holds at the dummy's chest for about 8 frames (66 ms), blood bursts at the cut, the dummy recoils, and the killing blow throws it into the ragdoll fall.
 - **Concern:** blood droplets read as dark, almost black specks against the sky.
 - **Needs the owner:** whether it *feels* heavy enough can only be judged by playing.
+
+---
+
+# Epsilon bug test — 2026-12-03
+Full suite: **854 / 854**. Play-throughs with real input, every one recorded in `build/playtest/epsilon/`:
+- horse 8/8;
+- arena (third person) 8/9;
+- arena (first person) 6/6;
+- traverse 6/6;
+- quest 4/4;
+- town 2/2;
+- reach: third person 9/12 (the misses are honest out-of-reach swings), first person 12/12;
+- brawl 6/6;
+- grapple 5/5 in both views;
+- gear 4/4.
+
+**Known issue shipped:** the camera can close in on the knight when he's pressed against the well (about (-5, -3.5)). The well's collision is in the castle model, not a movable prop. The knight hides when the camera is that close, so the view isn't blocked.

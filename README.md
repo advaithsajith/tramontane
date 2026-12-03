@@ -17,7 +17,7 @@ You were a high noble until a scandal ruined you. Exiled to a salt port on the s
 - **Battle arena:** press G to fight waves of goblins, bandits and worse.
 
 ## Download
-Get the latest build (currently **gamma**) from [Releases](../../releases): a Windows zip (unzip and run `Tramontane.exe`) or a Mac `.dmg`.
+Get the latest build (currently **epsilon**) from [Releases](../../releases): a Windows zip (unzip and run `Tramontane.exe`) or a Mac `.dmg`.
 
 The Mac build is unsigned and untested on a real Mac. Right-click the app, choose Open, then confirm.
 
