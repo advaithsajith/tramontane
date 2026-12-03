@@ -105,3 +105,6 @@ Every asset in the game, where it came from and its licence. Added to as assets 
 - Farm Animals Animated (horse rig and animations) by Quaternius — https://quaternius.itch.io/lowpoly-animated-animals — CC0
 - Horse Rigged (Game Ready) (model, rig and animations) by abhayexe — https://sketchfab.com/3d-models/horse-riggedgame-ready-bc64f4ff7966474ca9bacd42fa73a754 — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), used unchanged apart from splitting the animation take
 - Faces, hair, eyes, eyebrows and eyelashes of Princess Elisenda and King Aimeric: built with MPFB 2 (MakeHuman for Blender) from the MakeHuman system assets — https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html — CC0. Only the CC0 meshes and textures ship; MPFB's own code (GPL) was used as a tool and is not included.
+
+## Code adapted from open-source projects
+- **Death ragdoll builder** (`game/combat/death_ragdoll.gd`): adapted from RagdollBuilder and RagdollProfile in [DanilKhmyrov/godot-active-ragdoll](https://github.com/DanilKhmyrov/godot-active-ragdoll). MIT License, Copyright (c) 2026 Danil Khmyrov. Permission is hereby granted, free of charge, to any person obtaining a copy of this software... (full MIT text in that repository's LICENSE).
