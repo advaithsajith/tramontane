@@ -21,6 +21,21 @@ static func attach(skeleton: Skeleton3D, weapon_id: String) -> Node3D:
 	var old := skeleton.get_node_or_null(NODE_NAME)
 	if old:
 		old.free()
+	if weapon_id == "fists":
+		return null
+	if weapon_id == "plank":
+		var h := BoneAttachment3D.new()
+		h.name = NODE_NAME
+		skeleton.add_child(h)
+		h.bone_name = HAND_BONE
+		var plank := _plank()
+		plank.position = Vector3(0.0, 0.05, 0.02)
+		plank.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+		h.add_child(plank)
+		_measure_blade(h, plank)
+		for mesh in skeleton.find_children("sword", "MeshInstance3D", true, false):
+			mesh.visible = false
+		return h
 	var id: String = FALLBACK.get(weapon_id, weapon_id)
 	if not MODELS.has(id) or skeleton.find_bone(HAND_BONE) < 0:
 		return null
@@ -77,3 +92,41 @@ static func _measure_blade(hold: Node3D, model: Node3D) -> void:
 		z = t
 	hold.set_meta(&"blade", [a, z])
 
+
+## A rough board for the plank weapon: about 1.2 m, nailed-together look.
+static func _plank() -> Node3D:
+	var holder := Node3D.new()
+	var mi := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(0.09, 0.035, 1.25)
+	mi.mesh = box
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.42, 0.3, 0.19)
+	m.roughness = 0.9
+	mi.material_override = m
+	mi.position = Vector3(0, 0, 0.55)
+	holder.add_child(mi)
+	return holder
+
+
+## A model of the weapon as a loose object (lying on the ground).
+static func loose_model(weapon_id: String) -> Node3D:
+	if weapon_id == "plank":
+		var p := _plank()
+		p.position = Vector3(0, 0, -0.55)
+		return p
+	var id: String = FALLBACK.get(weapon_id, weapon_id)
+	if not MODELS.has(id) or not ResourceLoader.exists(MODELS[id].file):
+		return null
+	var cfg: Dictionary = MODELS[id]
+	var holder := Node3D.new()
+	var model: Node3D = (load(cfg.file) as PackedScene).instantiate()
+	model.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+	model.position = Vector3(0, 0, -0.4)
+	model.scale = Vector3.ONE * float(cfg.scale) * (0.7 if weapon_id == "goblin_blade" else 1.0)
+	holder.add_child(model)
+	return holder
+
+
+static func length_of(weapon_id: String) -> float:
+	return {"plank": 1.25, "longsword": 1.3, "spear": 1.9, "goblin_blade": 0.75, "mace": 0.8, "axe": 0.85}.get(weapon_id, 1.05)

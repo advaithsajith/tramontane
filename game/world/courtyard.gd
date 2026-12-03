@@ -55,6 +55,7 @@ func _ready() -> void:
 	add_child(preload("res://world/village.gd").new())
 	add_child(preload("res://world/quest_world.gd").new())
 	add_child(preload("res://world/outlaw.gd").new())
+	_scatter_planks.call_deferred()
 
 
 func _read_json(path: String) -> Dictionary:
@@ -186,3 +187,20 @@ func _on_graphics_changed() -> void:
 		_voxel_baked = true
 		_voxel.visible = true
 		_voxel.bake($Pieces)
+
+
+## Loose boards about the yard and the village: anyone can fight with them.
+const PLANKS := [Vector3(6.5, 0.4, 3.5), Vector3(-3.0, 0.4, 8.5), Vector3(9.5, 0.4, -5.5), Vector3(-11.0, 0.4, 2.0)]
+const VILLAGE_PLANK_Z := [48.0, 76.0, 104.0]
+
+
+func _scatter_planks() -> void:
+	var WW := preload("res://world/world_weapon.gd")
+	for at in PLANKS:
+		WW.spawn(self, "plank", at, Vector3.ZERO)
+	if find_child("Terrain", true, false):
+		var T = load("res://world/terrain.gd")
+		for z in VILLAGE_PLANK_Z:
+			var x: float = T.road_x(z) + 4.5
+			WW.spawn(self, "plank", Vector3(x, T.height_at(x, z) + 0.4, z), Vector3.ZERO)
+

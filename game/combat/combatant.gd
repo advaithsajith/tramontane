@@ -16,6 +16,10 @@ signal hit_landed(target: Node, result: Dictionary)
 signal was_hit(result: Dictionary)
 
 const ATTACK_CLIPS := {"left": &"atk_left", "right": &"atk_right", "overhead": &"atk_overhead", "thrust": &"atk_thrust"}
+## Bare hands: hooks and elbows on the sides, a jab straight, a cross from above
+## (Muay Thai flavour; research-log 2026-12-03).
+const FIST_CLIPS := {"left": &"punch", "right": &"Punch_Cross", "overhead": &"Punch_Cross", "thrust": &"Punch_Jab"}
+const WorldWeapon := preload("res://world/world_weapon.gd")
 ## Width of a swing: the target must be within this angle of straight ahead.
 const ARC_COS := 0.62
 const EXTRA_REACH := 0.1
@@ -28,6 +32,8 @@ var team := "enemy"
 var facing: Callable
 ## How many impact effects this combatant's blows have thrown up.
 var hits_shown := 0
+signal weapon_changed(weapon_id: String)
+signal disarmed
 ## The last blow that landed on this fighter: direction times weight (for the death fall).
 var last_blow := Vector3.ZERO
 const DeathRagdoll := preload("res://combat/death_ragdoll.gd")
@@ -127,6 +133,8 @@ func _on_attack_started(direction: String) -> void:
 	# With a swing driver the arm is moved by code, every blow its own arc.
 	if anim and (driver == null or not driver.active):
 		var clip: StringName = ATTACK_CLIPS.get(direction, &"atk_right")
+		if fighter.weapon_id == "fists":
+			clip = FIST_CLIPS.get(direction, &"punch")
 		_clip_len = anim.clip_length(clip)
 		_clip_contact = _clip_len * float(CLIP_CONTACT.get(direction, 0.2))
 		_clip_t = 0.0
@@ -164,10 +172,19 @@ func _kick(_dir: Vector3) -> void:
 		to.y = 0.0
 		if to.length() > fighter.Rules.KICK_REACH or forward.dot(to.normalized()) < ARC_COS:
 			continue
+		var was_staggered: bool = other.fighter.state == "stagger"
 		var what: String = other.fighter.receive_kick(fighter)
 		if what != "ignored" and what != "dodged" and other.body.has_method("push"):
 			other.body.push(to.normalized() * (2.6 if what == "guard_broken" else 1.8))
+		if what == "guard_broken" or (was_staggered and what == "shoved"):
+			other.try_disarm(fighter.Rules.DISARM_ON_KICKED_STAGGER, to.normalized() * 3.0)
 		hit_landed.emit(other, {"outcome": "kicked", "damage": 0.0, "kick": what})
+	# A boot also sends a weapon lying on the ground skidding (Chivalry 2).
+	for w in get_tree().get_nodes_in_group(&"world_weapons"):
+		var tw: Vector3 = w.global_position - body.global_position
+		tw.y = 0.0
+		if tw.length() < fighter.Rules.KICK_REACH + 0.3 and forward.dot(tw.normalized()) > ARC_COS:
+			(w as RigidBody3D).apply_central_impulse(tw.normalized() * 5.0 + Vector3(0, 1.5, 0))
 
 
 ## A wound: blood on the victim where it struck, spatter on the attacker,
@@ -260,6 +277,42 @@ func _blade_points() -> Array:
 		return []
 	var pts: Array = hold.get_meta(&"blade")
 	return [hold.global_transform * (pts[0] as Vector3), hold.global_transform * (pts[1] as Vector3)]
+
+
+## Takes a weapon into the hand ("fists" for none). The one held before, if any,
+## drops at the hand (the player swapping weapons, an enemy picking one up).
+func equip(weapon_id: String, drop_old := true) -> void:
+	if drop_old and fighter.weapon_id != "fists" and fighter.weapon_id != weapon_id:
+		drop_weapon(Vector3.ZERO)
+	fighter.weapon_id = weapon_id
+	if _skeleton_ref:
+		WeaponVisual.attach(_skeleton_ref, weapon_id)
+	weapon_changed.emit(weapon_id)
+
+
+## The weapon leaves the hand and lands in the world, pushed by `push`.
+## Afterwards the fighter has only fists.
+func drop_weapon(push: Vector3) -> void:
+	if fighter.weapon_id == "fists" or not is_instance_valid(body) or not body.is_inside_tree():
+		return
+	var at: Vector3 = body.global_position + Vector3(0, 1.1, 0)
+	var hold: Node3D = _skeleton_ref.get_node_or_null("WeaponInHand") if _skeleton_ref else null
+	if hold and hold.is_inside_tree():
+		at = hold.global_position
+	WorldWeapon.spawn(body.get_parent(), fighter.weapon_id, at, push + Vector3(0, 2.0, 0))
+	fighter.weapon_id = "fists"
+	if _skeleton_ref:
+		WeaponVisual.attach(_skeleton_ref, "fists")
+	weapon_changed.emit("fists")
+
+
+## Knocked out of the hand: when a guard breaks under a heavy blow or a kick.
+func try_disarm(odds: float, push: Vector3) -> bool:
+	if fighter.weapon_id == "fists" or randf() > odds:
+		return false
+	drop_weapon(push)
+	disarmed.emit()
+	return true
 
 
 ## How far this fighter's steel really reaches from its body: arm plus blade.
@@ -472,6 +525,9 @@ func _strike(direction: String, only: Node = null) -> void:
 				other.driver.impact(to.normalized(), (1.0 if result.outcome == "hit" else 0.4) * (1.5 if result.get("heavy", false) else 1.0))
 		if result.outcome in ["hit", "glanced"]:
 			other.last_blow = to.normalized() * (1.6 if result.get("heavy", false) else 1.0)
+		if result.outcome == "blocked" and other.fighter.state == "stagger" and other.fighter.stamina <= 0.5 \
+				and (result.get("heavy", false) or fighter.weapon_id in ["mace", "axe", "plank", "longsword"]):
+			other.try_disarm(fighter.Rules.DISARM_ON_GUARD_BREAK, to.normalized() * 4.0)
 		other.was_hit.emit(result)
 		hit_landed.emit(other, result)
 		if result.outcome == "hit":

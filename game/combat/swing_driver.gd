@@ -59,6 +59,22 @@ const FP_KEYS := {
 		[Vector3(0.05, -0.13, 0.46), Vector3(-0.04, 0.1, 1.0)],
 		[Vector3(0.05, -0.15, 0.44), Vector3(-0.03, 0.05, 1.0)]],
 }
+## Bare-hand key poses (Muay Thai flavour, research-log 2026-12-03): thrust = jab,
+## right = cross, left = hook, overhead = elbow. [hand, knuckles direction].
+const FP_FIST_KEYS := {
+	"thrust": [[Vector3(0.16, -0.2, 0.24), Vector3(0.0, 0.1, 1.0)],
+		[Vector3(0.06, -0.1, 0.46), Vector3(0.0, 0.05, 1.0)],
+		[Vector3(0.08, -0.12, 0.42), Vector3(0.0, 0.05, 1.0)]],
+	"right": [[Vector3(0.24, -0.22, 0.2), Vector3(-0.1, 0.1, 1.0)],
+		[Vector3(0.0, -0.1, 0.46), Vector3(-0.15, 0.05, 1.0)],
+		[Vector3(-0.06, -0.14, 0.4), Vector3(-0.2, 0.0, 1.0)]],
+	"left": [[Vector3(0.3, -0.12, 0.28), Vector3(-0.6, 0.0, 0.6)],
+		[Vector3(0.0, -0.08, 0.42), Vector3(-0.9, 0.0, 0.3)],
+		[Vector3(-0.22, -0.12, 0.32), Vector3(-0.9, 0.0, -0.1)]],
+	"overhead": [[Vector3(0.26, 0.05, 0.2), Vector3(0.0, 1.0, 0.2)],
+		[Vector3(0.04, -0.05, 0.36), Vector3(-0.3, -0.4, 0.9)],
+		[Vector3(-0.06, -0.25, 0.3), Vector3(-0.3, -0.8, 0.4)]],
+}
 const FP_GUARD := Vector3(0.27, -0.27, 0.44)
 const FP_GUARD_BLADE := Vector3(-0.2, 0.75, 0.6)
 const FP_BLOCKS := {
@@ -229,6 +245,7 @@ func _first_person(sk: Skeleton3D, _delta: float) -> void:
 	var b: Array = BODY.get(String(fighter.direction), BODY["right"])
 	var body := Vector2.ZERO
 	if state in ["windup", "release", "recover"] and FP_KEYS.has(String(fighter.direction)):
+		_keys = FP_FIST_KEYS if String(fighter.weapon_id) == "fists" else FP_KEYS
 		var kp: Array = _fp_key_pose(String(fighter.direction), state, p, reach)
 		hand = kp[0]
 		blade_cam = kp[1]
@@ -296,8 +313,11 @@ func _first_person(sk: Skeleton3D, _delta: float) -> void:
 ## Hand, blade and torso for an attack phase, blended between the key poses:
 ## a deliberate wind-up (eases in), a fast strike through contact, a controlled
 ## recovery back to guard.
+var _keys: Dictionary = FP_KEYS
+
+
 func _fp_key_pose(dir: String, state: String, p: float, reach: float) -> Array:
-	var k: Array = FP_KEYS[dir]
+	var k: Array = _keys[dir]
 	var b: Array = BODY.get(dir, BODY["right"])
 	var guard_blade: Vector3 = FP_GUARD_BLADE.normalized()
 	match state:

@@ -16,6 +16,8 @@ var _last_direction := "right"
 ## The enemy the camera is locked to, or null.
 var lock_target: Node = null
 var _shake := 0.0
+## The weapon put away when fighting with bare hands (H), drawn again with H.
+var sheathed := ""
 ## Camera kick on contact: a small rotation that snaps in and settles.
 var _view_kick := Vector2.ZERO
 var _view_kick_applied := Vector2.ZERO
@@ -249,6 +251,8 @@ func _physics_process(delta: float) -> void:
 			_last_direction = dir
 	elif Input.is_action_pressed(&"attack") and fighter.state == "windup" and fighter.phase_progress() > 0.7:
 		fighter.charge()
+	if Input.is_action_just_pressed(&"sheathe") and fighter.state == "idle":
+		toggle_fists()
 	if Input.is_action_just_pressed(&"kick"):
 		fighter.start_kick()
 	# Guarding during your own wind-up feints the blow.
@@ -267,8 +271,18 @@ func _physics_process(delta: float) -> void:
 		_player.face_look()
 
 
+## Bare hands (H): the weapon goes to the hip, and H draws it again.
+func toggle_fists() -> void:
+	if fighter.weapon_id != "fists":
+		sheathed = fighter.weapon_id
+		equip("fists", false)
+	elif sheathed != "":
+		equip(sheathed, false)
+		sheathed = ""
+
+
 static func _ensure_actions() -> void:
-	for pair in [[&"dodge", KEY_ALT], [&"dodge", KEY_Q], [&"lock_on", KEY_TAB], [&"kick", KEY_F]]:
+	for pair in [[&"dodge", KEY_ALT], [&"dodge", KEY_Q], [&"lock_on", KEY_TAB], [&"kick", KEY_F], [&"sheathe", KEY_H]]:
 		if not InputMap.has_action(pair[0]):
 			InputMap.add_action(pair[0])
 		var key := InputEventKey.new()

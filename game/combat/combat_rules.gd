@@ -20,6 +20,9 @@ const WEAPONS := {
 		"kinds": {"left": "crush", "right": "crush", "overhead": "crush", "thrust": "pierce"}},
 	"goblin_blade": {"damage": 14.0, "reach": 1.1, "windup": 0.3, "release": 0.18, "recover": 0.4, "stamina": 12.0,
 		"kinds": {"left": "cut", "right": "cut", "overhead": "cut", "thrust": "pierce"}},
+	# Junk off the floor: a heavy board, all crush, slow (Chivalry 2: everything is a weapon).
+	"plank": {"damage": 15.0, "reach": 1.45, "windup": 0.38, "release": 0.2, "recover": 0.5, "stamina": 14.0,
+		"kinds": {"left": "crush", "right": "crush", "overhead": "crush", "thrust": "crush"}},
 	# Bare hands. Before this entry existed, "fists" silently fell back to the
 	# arming sword, so townsfolk hit like armed knights.
 	"fists": {"damage": 9.0, "reach": 0.8, "windup": 0.2, "release": 0.12, "recover": 0.28, "stamina": 8.0,
@@ -70,6 +73,10 @@ const HITSTOP := 0.07          ## both fighters pause this long when a blow land
 const HITSTOP_BY_WEAPON := {"goblin_blade": 0.05, "arming_sword": 0.075, "spear": 0.08,
 	"longsword": 0.105, "axe": 0.11, "mace": 0.115}
 const HITSTOP_GLANCE := 0.04
+## Disarming: a blocker whose guard breaks (out of stamina) loses the weapon to a
+## heavy blow or a kick, at these odds. Fists can't block a blade (Mordhau).
+const DISARM_ON_GUARD_BREAK := 0.6
+const DISARM_ON_KICKED_STAGGER := 0.35
 
 
 static func hitstop_for(weapon_id: String, heavy: bool, outcome: String) -> float:

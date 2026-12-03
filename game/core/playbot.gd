@@ -155,6 +155,8 @@ func _run() -> void:
 			await _town()
 		"reach":
 			await _reach()
+		"brawl":
+			await _brawl()
 	_watch_common()
 	_save()
 	note("END", "%d checks, %d failed" % [checks.size(), checks.values().filter(func(c): return not c.ok).size()])
@@ -447,3 +449,86 @@ func _reach() -> void:
 			mouse_move(-flicks[dir])
 			await secs(0.3)
 	check("swings land on a dummy within reach", hits >= 8, "%d of %d" % [hits, tries])
+
+
+func _dummy(dist: float, armed := true) -> CharacterBody3D:
+	var d: CharacterBody3D = load("res://combat/enemy.gd").new()
+	d.kind = "bandit"
+	d.passive = true
+	var fwd := Vector3(-sin(float(_player.look_yaw)), 0, -cos(float(_player.look_yaw)))
+	_player.get_parent().add_child(d)
+	d.global_position = _player.global_position + fwd * dist
+	d.look_at(_player.global_position, Vector3.UP)
+	if not armed:
+		d.combat.equip("fists", false)
+	return d
+
+
+## Bare hands (H), a plank off the floor (E), and a kick that disarms.
+func _brawl() -> void:
+	var arena := get_tree().get_first_node_in_group(&"arena")
+	if arena:
+		arena._clear_yard()
+	var pc: Node = _player.get_node("Combat")
+	await secs(0.5)
+	await key(KEY_H)
+	await secs(0.3)
+	check("H puts the sword away: bare hands", pc.fighter.weapon_id == "fists", pc.fighter.weapon_id)
+	var dummy := _dummy(0.75)
+	await secs(0.5)
+	var h0: float = dummy.combat.fighter.health
+	for dir in [Vector2(0, 60), Vector2(70, 0), Vector2(-70, 0), Vector2(0, -60)]:
+		pc.fighter.stamina = pc.fighter.max_stamina
+		mouse_move(dir)
+		await frames(1)
+		await tap(&"attack")
+		await secs(0.8)
+		mouse_move(-dir)
+		await secs(0.2)
+	check("fists land: jab, cross, hook, elbow", dummy.combat.fighter.health < h0, "%.0f damage" % (h0 - dummy.combat.fighter.health))
+	dummy.queue_free()
+	# A plank on the floor: walk to it, E.
+	var plank: Node3D = null
+	for w in get_tree().get_nodes_in_group(&"world_weapons"):
+		if w.weapon_id == "plank" and (plank == null or w.global_position.distance_to(_player.global_position) < plank.global_position.distance_to(_player.global_position)):
+			plank = w
+	if plank == null:
+		check("a plank lies about", false)
+		return
+	var reached := await walk_to(plank.global_position, 1.2, 25.0)
+	look_toward(plank.global_position, 300.0)
+	await frames(2)
+	await tap(&"interact")
+	await secs(0.4)
+	check("walked to a plank and took it with E", reached and pc.fighter.weapon_id == "plank", pc.fighter.weapon_id)
+	var d2 := _dummy(1.1)
+	await secs(0.5)
+	var h1: float = d2.combat.fighter.health
+	for i in 3:
+		pc.fighter.stamina = pc.fighter.max_stamina
+		mouse_move(Vector2(70, 0))
+		await frames(1)
+		await tap(&"attack")
+		await secs(1.3)
+		mouse_move(Vector2(-70, 0))
+		await secs(0.2)
+	check("the plank clubs him", d2.combat.fighter.health < h1, "%.0f damage" % (h1 - d2.combat.fighter.health))
+	# Stagger him, then kick: a chance to disarm.
+	var kicks: Array = []
+	pc.hit_landed.connect(func(o, r): if r.outcome == "kicked": kicks.append(r.kick))
+	var disarmed := false
+	for i in 8:
+		if not d2.combat.fighter.is_alive() or d2.combat.fighter.weapon_id == "fists":
+			break
+		# Close in again like a player would: a kick shoves him out of reach.
+		look_toward(d2.global_position, 300.0)
+		if d2.global_position.distance_to(_player.global_position) > 1.1:
+			await walk_to(d2.global_position, 1.0, 3.0)
+		d2.combat.fighter.stagger(0.6)
+		await tap(&"kick")
+		await secs(0.9)
+		if d2.combat.fighter.weapon_id == "fists":
+			disarmed = true
+	note("INFO", "kick results: %s; my state %s; foe state %s, dist %.2f" % [str(kicks), pc.fighter.state, d2.combat.fighter.state, d2.global_position.distance_to(_player.global_position)])
+	check("kicking a staggered foe can knock his weapon away", disarmed)
+

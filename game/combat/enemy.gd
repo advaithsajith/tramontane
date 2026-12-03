@@ -248,6 +248,24 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var wish := Vector3.ZERO
+	# Disarmed: make for the nearest weapon on the ground and take it up.
+	if combat.fighter.weapon_id == "fists" and String(_cfg.weapon) != "fists" and f.state == "idle":
+		var w := _nearest_loose_weapon(8.0)
+		if w:
+			var tw: Vector3 = w.global_position - global_position
+			tw.y = 0.0
+			if tw.length() < 1.1:
+				combat.equip(w.weapon_id, false)
+				w.queue_free()
+			else:
+				rotation.y = lerp_angle(rotation.y, atan2(-tw.x, -tw.z), minf(1.0, delta * 9.0))
+				_walk = _walk.move_toward(tw.normalized() * _cfg.speed * f.gait(), 16.0 * delta)
+				velocity.x = _walk.x
+				velocity.z = _walk.z
+				move_and_slide()
+				if anim:
+					anim.update(delta, _walk.length() / _cfg.scale, true, false)
+				return
 	var target := _target() if not passive else null
 	if combat.driver:
 		combat.driver.ready_stance = target != null
@@ -455,4 +473,17 @@ func _settle_corpse(delta: float) -> void:
 	var gap := low - global_position.y - 0.07
 	if gap > 0.02:
 		_model.position.y -= minf(gap, 2.5 * delta)
+
+
+func _nearest_loose_weapon(radius: float) -> Node3D:
+	var best: Node3D = null
+	var best_d := radius
+	for w in get_tree().get_nodes_in_group(&"world_weapons"):
+		if w.get("cooldown") != null and w.cooldown > 0.0:
+			continue
+		var d: float = w.global_position.distance_to(global_position)
+		if d < best_d:
+			best_d = d
+			best = w
+	return best
 
