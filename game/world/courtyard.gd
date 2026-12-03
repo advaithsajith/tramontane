@@ -133,6 +133,10 @@ func place_props(entries: Array) -> int:
 			"convex":
 				for m in _meshes(node):
 					m.create_convex_collision(true, true)
+					# Small props (barrels, the well, carts) live on layer 4: people
+					# bump into them, the camera passes through (walls stop it).
+					for b in m.find_children("*", "StaticBody3D", true, false):
+						(b as StaticBody3D).collision_layer = 4
 			"trimesh":
 				_add_collision(node)
 		placed += 1

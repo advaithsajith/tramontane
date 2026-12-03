@@ -91,7 +91,7 @@ var _lift := 0.0  # visual height offset that eases the body over steps
 
 func _ready() -> void:
 	# Bump into people (layer 2) as well as the world (layer 1).
-	collision_mask = 3
+	collision_mask = 7  # world, people, props
 	add_to_group(&"player")
 	_gravity = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
 	_capsule = _collision.shape
@@ -311,7 +311,7 @@ func _can_stand() -> bool:
 	var q := PhysicsShapeQueryParameters3D.new()
 	q.shape = probe
 	q.transform = Transform3D(Basis.IDENTITY, global_position + Vector3(0.0, 0.1 + probe.height * 0.5, 0.0))
-	q.collision_mask = 1
+	q.collision_mask = 5
 	q.exclude = [get_rid()]
 	return get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty()
 
@@ -353,7 +353,7 @@ func _step_up(delta: float) -> bool:
 ## True if there is level, walkable ground just under `point`.
 func _is_tread(point: Vector3) -> bool:
 	var q := PhysicsRayQueryParameters3D.create(
-		point + Vector3.UP * step_height, point + Vector3.DOWN * 0.1, 1)
+		point + Vector3.UP * step_height, point + Vector3.DOWN * 0.1, 5)
 	q.exclude = [get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
 	return not hit.is_empty() and (hit.normal as Vector3).angle_to(Vector3.UP) <= floor_max_angle

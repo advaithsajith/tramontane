@@ -28,6 +28,9 @@ var team := "enemy"
 var facing: Callable
 ## How many impact effects this combatant's blows have thrown up.
 var hits_shown := 0
+## The last blow that landed on this fighter: direction times weight (for the death fall).
+var last_blow := Vector3.ZERO
+const DeathRagdoll := preload("res://combat/death_ragdoll.gd")
 ## Blade trace (Mordhau/Chivalry style, after the UE5 socket-to-socket trace and
 ## Godot's ShapeCast3D docs; see docs/research-log.md): while a blow is live the
 ## blade's hilt-to-tip line is swept each physics frame, sub-stepped, against
@@ -235,7 +238,20 @@ func _on_died() -> void:
 		body.frozen = true
 	if anim:
 		anim.set_guard(false)
+	# Those who die for good go limp and fall where the blow sends them. The
+	# player and story people who get up again keep the death clip.
+	var stays_dead: bool = team != "player" and body.get("essential") != true
+	if stays_dead and _skeleton_ref and DeathRagdoll.start(_skeleton_ref, _fall_push()) != null:
+		if anim:
+			anim.go_limp()
+		return
+	if anim:
 		anim.play_death()
+
+
+func _fall_push() -> Vector3:
+	var dir := last_blow if last_blow.length() > 0.01 else -(facing.call() as Vector3)
+	return (dir.normalized() * 55.0 + Vector3(0, 12.0, 0)) * maxf(1.0, last_blow.length())
 
 
 func _blade_points() -> Array:
@@ -443,6 +459,8 @@ func _strike(direction: String, only: Node = null) -> void:
 			other.fighter.hitstop = fighter.hitstop
 			if other.driver:
 				other.driver.impact(to.normalized(), (1.0 if result.outcome == "hit" else 0.4) * (1.5 if result.get("heavy", false) else 1.0))
+		if result.outcome in ["hit", "glanced"]:
+			other.last_blow = to.normalized() * (1.6 if result.get("heavy", false) else 1.0)
 		other.was_hit.emit(result)
 		hit_landed.emit(other, result)
 		if result.outcome == "hit":

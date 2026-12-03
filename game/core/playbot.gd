@@ -11,6 +11,7 @@ extends Node
 
 var scenario := "arena"
 var out_path := ""
+var start_wave := 1
 var log: Array = []          ## [{t, kind, text}] in order
 var checks: Dictionary = {}  ## name -> {ok, detail}
 var _t0 := 0.0
@@ -219,6 +220,12 @@ func _arena() -> void:
 	await tap(&"arena_start")
 	await secs(2.0)
 	var arena := get_tree().get_first_node_in_group(&"arena")
+	if start_wave > 1 and arena:
+		arena.wave = start_wave - 1
+		for e in arena.enemies():
+			e.queue_free()
+		arena._enemies.clear()
+		arena._next_wave()
 	check("G starts the arena", arena != null and arena.running)
 	var pc: Node = _player.get_node("Combat")
 	var landed := [0]
@@ -275,6 +282,9 @@ func _arena() -> void:
 			await frames(1)
 			await tap(&"attack")
 			await secs(0.5)
+			# Undo the flick's vertical part so the view doesn't drift to the sky.
+			# Pitch grows looking up; moving the mouse down (+y) lowers it.
+			mouse_move(Vector2(0, clampf(float(_player.look_pitch) / 0.0025, -200.0, 200.0)))
 		# Corpses: anything dead for 2 s should be lying on the ground.
 		for e in get_tree().get_nodes_in_group(&"enemies"):
 			if not e.combat.fighter.is_alive() and e.get("_dead_time") != null and e._dead_time > 2.5 and corpse_reports < 6 and not e.has_meta(&"checked"):

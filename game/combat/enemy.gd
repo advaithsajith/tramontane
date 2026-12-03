@@ -93,7 +93,7 @@ var _leap_cooldown := 0.0
 func _ready() -> void:
 	# People live on layer 2: they block each other and the player, but not the camera.
 	collision_layer = 2
-	collision_mask = 3
+	collision_mask = 7  # world, people, props
 	_cfg = KINDS.get(kind, KINDS["bandit"])
 	_gravity = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
 	_rng.randomize()
@@ -447,7 +447,7 @@ func _put_face(root: Node3D) -> void:
 ## end up lying at standing height. Lower the model until its lowest bone rests
 ## on the ground under it.
 func _settle_corpse(delta: float) -> void:
-	if _dead_time > 3.0 or _skeleton == null or _dead_time < 0.35:
+	if _dead_time > 3.0 or _skeleton == null or _dead_time < 0.35 or _skeleton.get_node_or_null("DeathRagdoll") != null:
 		return
 	var low := INF
 	for b in _skeleton.get_bone_count():

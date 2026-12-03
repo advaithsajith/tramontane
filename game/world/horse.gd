@@ -34,7 +34,7 @@ var _mounted_for := 0.0
 
 func _ready() -> void:
 	collision_layer = 2
-	collision_mask = 3
+	collision_mask = 7
 	add_to_group(&"interactable")
 	add_to_group(&"horses")
 	_gravity = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)

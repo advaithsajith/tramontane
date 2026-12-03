@@ -125,6 +125,7 @@ func _run_script() -> void:
 		var bot: Node = load("res://core/playbot.gd").new()
 		bot.scenario = todo.get_slice(":", 1)
 		bot.out_path = String(args.get("out", ""))
+		bot.start_wave = int(args.get("wave", 1))
 		get_tree().current_scene.add_child(bot)
 		return
 	if todo == "trailer":

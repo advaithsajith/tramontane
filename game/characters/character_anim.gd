@@ -212,6 +212,13 @@ func set_guard(on: bool) -> void:
 
 
 ## The tree is switched off and the death clip plays once and holds.
+## Dead and handed over to a ragdoll: the clips stop driving the bones.
+func go_limp() -> void:
+	_dead = true
+	tree.active = false
+	_ap.pause()
+
+
 func play_death() -> void:
 	if _dead:
 		return
