@@ -304,6 +304,8 @@ var _clip_driving := false
 func _clip_tick(delta: float) -> void:
 	if not _clip_driving or anim == null:
 		return
+	if fighter.hitstop > 0.0:
+		return   # frozen on contact: the clip's own clock waits too
 	var target := 0.0
 	match fighter.state:
 		"windup":
@@ -452,11 +454,20 @@ func _strike(direction: String, only: Node = null) -> void:
 		if result.outcome == "glanced":
 			var skid: Vector3 = other.body.global_position + Vector3(0, 1.3, 0) - to.normalized() * 0.3
 			HitFx.spawn(body.get_parent(), skid, "blocked", -to)
-			fighter.hitstop = fighter.Rules.HITSTOP * 0.6
+			fighter.hitstop = fighter.Rules.HITSTOP_GLANCE
+			other.fighter.hitstop = fighter.Rules.HITSTOP_GLANCE
+			if anim:
+				anim.freeze(fighter.Rules.HITSTOP_GLANCE)
 		if result.outcome in ["hit", "blocked", "parried"]:
 			# Steel meets: both swings hang for an instant, and the struck body recoils.
-			fighter.hitstop = fighter.Rules.HITSTOP * (1.6 if result.get("heavy", false) else 1.0)
-			other.fighter.hitstop = fighter.hitstop
+			var hs: float = fighter.Rules.hitstop_for(fighter.weapon_id, result.get("heavy", false), result.outcome)
+			fighter.hitstop = hs
+			other.fighter.hitstop = hs
+			# The bodies freeze too, so the blade visibly stops in the target.
+			if anim:
+				anim.freeze(hs)
+			if other.anim:
+				other.anim.freeze(hs)
 			if other.driver:
 				other.driver.impact(to.normalized(), (1.0 if result.outcome == "hit" else 0.4) * (1.5 if result.get("heavy", false) else 1.0))
 		if result.outcome in ["hit", "glanced"]:

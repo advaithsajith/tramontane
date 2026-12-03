@@ -61,6 +61,22 @@ const KICK_REACH := 1.4
 const KICK_GUARD_BREAK := 0.9  ## stagger for a kicked blocker
 const KICK_STAGGER := 0.4
 const HITSTOP := 0.07          ## both fighters pause this long when a blow lands
+## Hit-stop by weapon weight, seconds (research-log: light 2-3 frames, medium
+## 4-6, heavy 6-10 at 60 fps; both fighters freeze). Heavy blows x1.5.
+const HITSTOP_BY_WEAPON := {"goblin_blade": 0.05, "arming_sword": 0.075, "spear": 0.08,
+	"longsword": 0.105, "axe": 0.11, "mace": 0.115}
+const HITSTOP_GLANCE := 0.04
+
+
+static func hitstop_for(weapon_id: String, heavy: bool, outcome: String) -> float:
+	if outcome == "glanced":
+		return HITSTOP_GLANCE
+	var h: float = HITSTOP_BY_WEAPON.get(weapon_id, HITSTOP)
+	if heavy:
+		h *= 1.5
+	if outcome != "hit":
+		h *= 0.6
+	return h
 
 ## Where a blow lands. An overhead finds the head; a cut or thrust from a crouch
 ## goes for the legs; everything else the body.

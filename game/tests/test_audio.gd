@@ -550,6 +550,7 @@ func _jump_and_landing() -> void:
 
 const FAKE_FIGHTER := "extends Node
 signal attack_started(direction: String)
+signal released(direction: String)
 signal died
 "
 const FAKE_COMBATANT := "extends Node
@@ -592,7 +593,7 @@ func _combat() -> void:
 	await _frames(2)
 
 	var cases := [
-		["swish", func() -> void: combatant.fighter.attack_started.emit("left")],
+		["swish", func() -> void: combatant.fighter.released.emit("left")],
 		["hit", func() -> void: combatant.was_hit.emit({"outcome": "hit"})],
 		["block", func() -> void: combatant.was_hit.emit({"outcome": "blocked"})],
 		["parry", func() -> void: combatant.was_hit.emit({"outcome": "parried"})],

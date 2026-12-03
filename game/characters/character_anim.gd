@@ -212,6 +212,30 @@ func set_guard(on: bool) -> void:
 
 
 ## The tree is switched off and the death clip plays once and holds.
+## Holds the current pose for `seconds` (hit-stop on contact).
+func freeze(seconds: float) -> void:
+	if tree == null or seconds <= 0.0 or _dead:
+		return
+	_freeze_token += 1
+	var token := _freeze_token
+	if tree.callback_mode_process != AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
+		_resume_mode = tree.callback_mode_process
+		tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	var t := tree.get_tree().create_timer(seconds, true, true, true)
+	t.timeout.connect(_unfreeze.bind(token))
+
+
+## Only the latest freeze's timer thaws the pose (game time, not the wall clock).
+func _unfreeze(token: int) -> void:
+	if tree == null or token != _freeze_token:
+		return
+	tree.callback_mode_process = _resume_mode
+
+
+var _freeze_token := 0
+var _resume_mode := AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+
+
 ## Dead and handed over to a ragdoll: the clips stop driving the bones.
 func go_limp() -> void:
 	_dead = true

@@ -47,8 +47,9 @@ func attach(combatant: Node) -> void:
 	if not (fighter is Node):
 		return
 	combatant.set_meta(&"combat_sfx", true)
-	if fighter.has_signal(&"attack_started"):
-		fighter.attack_started.connect(_on_attack_started.bind(combatant))
+	# The swish belongs to the cut itself, not the start of the wind-up.
+	if fighter.has_signal(&"released"):
+		fighter.released.connect(_on_attack_started.bind(combatant))
 	if fighter.has_signal(&"died"):
 		fighter.died.connect(_on_died.bind(combatant))
 	if combatant.has_signal(&"was_hit"):
@@ -57,15 +58,15 @@ func attach(combatant: Node) -> void:
 
 ## Plays one sound of a kind ("swish", "hit", "block", "parry", "fall").
 ## Returns the path chosen, relative to the audio folder, or "" for an unknown kind.
-func play(kind: String, position: Vector3) -> String:
+func play(kind: String, position: Vector3, extra_db := 0.0, pitch := 1.0) -> String:
 	if not _pickers.has(kind):
 		return ""
 	var list: Array = Sounds.COMBAT[kind]
 	var path: String = list[(_pickers[kind] as NoRepeat).next()]
 	var mix: Array = MIX[kind]
-	var p: AudioStreamPlayer3D = get_parent().play_at(Sounds.stream(path), position, &"SFX", mix[0], mix[2], 5.0, 70.0)
+	var p: AudioStreamPlayer3D = get_parent().play_at(Sounds.stream(path), position, &"SFX", mix[0] + extra_db, mix[2], 5.0, 70.0)
 	if p != null:
-		p.pitch_scale *= float(mix[1])
+		p.pitch_scale *= float(mix[1]) * pitch
 	played.emit(kind, path, position)
 	return path
 
@@ -86,11 +87,14 @@ func _on_was_hit(result: Variant, combatant: Node) -> void:
 	if result is Dictionary:
 		outcome = str((result as Dictionary).get("outcome", "hit"))
 	var kind := "hit"
-	if outcome == "blocked":
-		kind = "block"
-	elif outcome == "parried":
+	if outcome in ["blocked", "glanced"]:
+		kind = "block"       # steel on steel: a guard, or a cut skidding off armour
+	elif outcome in ["parried", "clash"]:
 		kind = "parry"
-	play(kind, _where(combatant))
+	elif outcome in ["dodged", "ignored"]:
+		return
+	var heavy: bool = result is Dictionary and bool((result as Dictionary).get("heavy", false))
+	play(kind, _where(combatant), 3.0 if heavy else 0.0, 0.85 if heavy else 1.0)
 
 
 func _on_died(combatant: Node) -> void:

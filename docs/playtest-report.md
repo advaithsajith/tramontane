@@ -97,3 +97,23 @@ The real fix is dedicated first-person swing animations: wind-up, cut and recove
 - Checked in 120 fps slow motion: all four directions read as swings, and the overhead and thrust wind-ups were moved off the lens.
 - First-person reach: 12 of 12. First-person arena: the blade trace found 6 of 7 player blows and 7 of 7 enemy blows. But the bot only landed 4 hits and died once, so its fighting is weaker in first person; that needs a human's judgement.
 - Not done yet: turning the blade's broad side to the camera (wrist roll), swing trails, and first-person blocks (these still use the old poses).
+
+---
+
+# Round 5 — 2026-12-03: contact feel (owner: "I need to feel that contact")
+Researched first (research-log): hit-stop, matching sound and camera response shape how heavy a hit feels more than anything else (Lin et al., UW); scale hit-stop by weapon weight and freeze both fighters; in first person use a short directional kick, not a random shake; blades cut on through flesh, while armour and blunt weapons stop the swing.
+- **Hit-stop by weapon:**
+  - goblin blade 50 ms;
+  - sword 75 ms;
+  - spear 80 ms;
+  - longsword, axe and mace 105–115 ms;
+  - heavy blows ×1.5;
+  - blocks and parries ×0.6;
+  - glances 40 ms.
+  
+  Both fighters freeze, and so do their animations, through a frozen animation clock.
+- **Camera kick:** when your blow lands, the view jolts against the swing (22 mrad, ×1.5 for heavies); when you're hit, a 45 mrad jolt. It settles within about 0.15 s.
+- **Sound:** the swish now plays on the cut, not at the start of the wind-up. Clashes and glances ring as steel; heavy hits are 3 dB louder and pitched lower.
+- **120 fps check:** the blade holds at the dummy's chest for about 8 frames (66 ms), blood bursts at the cut, the dummy recoils, and the killing blow throws it into the ragdoll fall.
+- **Concern:** blood droplets read as dark, almost black specks against the sky.
+- **Needs the owner:** whether it *feels* heavy enough can only be judged by playing.

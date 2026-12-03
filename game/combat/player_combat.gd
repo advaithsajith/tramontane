@@ -16,6 +16,11 @@ var _last_direction := "right"
 ## The enemy the camera is locked to, or null.
 var lock_target: Node = null
 var _shake := 0.0
+## Camera kick on contact: a small rotation that snaps in and settles.
+var _view_kick := Vector2.ZERO
+var _view_kick_applied := Vector2.ZERO
+const KICK_LAND := 0.022     ## radians, when your blow lands (x yaw, y pitch)
+const KICK_TAKEN := 0.045    ## when you are hit
 ## The way the next blow (or guard) will go, from the mouse; the HUD shows it.
 var aim_direction := "right"
 ## The blow coming at you right now ("" if none), whether it is a red glint,
@@ -78,6 +83,12 @@ func _is_threat(c: Node) -> bool:
 
 
 func _on_hit_landed(_target: Node, result: Dictionary) -> void:
+	if result.outcome in ["hit", "glanced", "blocked", "parried", "clash"]:
+		# The view jolts against the swing: a cut from the right kicks it left.
+		var side := {"right": Vector2(-1, -0.3), "left": Vector2(1, -0.3), "overhead": Vector2(0, -1), "thrust": Vector2(0, 0.6)}
+		var heavy: float = 1.5 if result.get("heavy", false) else 1.0
+		var soft: float = 1.0 if result.outcome == "hit" else 0.6
+		view_kick(side.get(fighter.direction, Vector2(0, -1)), KICK_LAND * heavy * soft)
 	var said := ""
 	match result.outcome:
 		"glanced":
@@ -121,6 +132,8 @@ func _on_parried(_dir: String) -> void:
 
 
 func _on_was_hit(result: Dictionary) -> void:
+	if result.outcome in ["hit", "glanced"]:
+		view_kick(Vector2(randf_range(-1.0, 1.0), 0.7), KICK_TAKEN * (1.4 if result.get("heavy", false) else 1.0))
 	if result.outcome == "hit":
 		last_hit_time = Time.get_ticks_msec() / 1000.0
 		last_hit_from = result.get("from", Vector3.ZERO)
@@ -129,6 +142,23 @@ func _on_was_hit(result: Dictionary) -> void:
 
 
 ## Camera shake and, for telling blows, a few frames of frozen time.
+## A kick of the view: `dir` in screen terms (x right, y up).
+func view_kick(dir: Vector2, strength: float) -> void:
+	_view_kick += dir.normalized() * strength
+
+
+func _apply_kick(delta: float) -> void:
+	if _player.camera == null:
+		return
+	var cam: Camera3D = _player.camera
+	cam.rotation.y -= _view_kick_applied.x
+	cam.rotation.x -= _view_kick_applied.y
+	_view_kick = _view_kick.lerp(Vector2.ZERO, minf(1.0, delta * 14.0))
+	_view_kick_applied = _view_kick
+	cam.rotation.y += _view_kick_applied.x
+	cam.rotation.x += _view_kick_applied.y
+
+
 func _impact(shake: float, freeze: bool) -> void:
 	# A light shake only. The frozen-time effect was removed: it read as a stutter.
 	_shake = maxf(_shake, shake * 0.35)
@@ -173,6 +203,7 @@ func _physics_process(delta: float) -> void:
 	fighter.low = _player.is_crouching
 	if _player.camera:
 		_shake = move_toward(_shake, 0.0, delta * 3.0)
+		_apply_kick(delta)
 		_player.camera.h_offset = randf_range(-1.0, 1.0) * _shake * 0.05
 		_player.camera.v_offset = randf_range(-1.0, 1.0) * _shake * 0.05
 	# In a fight the camera backs off, rises and moves aside so the knight's
