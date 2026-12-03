@@ -28,6 +28,28 @@ var team := "enemy"
 var facing: Callable
 ## How many impact effects this combatant's blows have thrown up.
 var hits_shown := 0
+## Blade trace (Mordhau/Chivalry style, after the UE5 socket-to-socket trace and
+## Godot's ShapeCast3D docs; see docs/research-log.md): while a blow is live the
+## blade's hilt-to-tip line is swept each physics frame, sub-stepped, against
+## each opponent's body capsule. The first body the steel passes through is hit,
+## where it touched. If the animation never brings the blade through anyone who
+## stood in reach, the old reach check lands the blow so play never gets worse.
+var trace_hits := 0
+## For tuning: how close (m) the blade came to the body on swings that traced nobody.
+var miss_gaps: Array = []
+var _closest := INF
+var fallback_hits := 0
+var _tracing := false
+var _trace_dir := ""
+var _trace_prev: Array = []
+var _trace_hit: Dictionary = {}
+const TRACE_SUBSTEPS := 3
+const TRACE_SAMPLES := 6
+const BODY_RADIUS := 0.3
+const TRACE_INTO_RECOVER := 0.5
+## A swing that traced nobody still lands only if the blade came this close (a
+## contact the frame sampling may have stepped over). Further off it is a miss.
+const NEAR_MISS := 0.35
 ## Moves the sword arm and torso through each blow; null on bodies without the bones.
 var driver: SkeletonModifier3D
 ## Blood on this body, and the finishers.
@@ -52,13 +74,14 @@ func setup(p_body: Node3D, p_anim, p_team: String, p_facing: Callable, weapon_id
 	add_to_group(&"combatants")
 	body.add_to_group(&"combatants_alive")
 	fighter.attack_started.connect(_on_attack_started)
-	fighter.released.connect(_strike)
+	fighter.released.connect(_begin_swing)
 	fighter.block_changed.connect(_on_block_changed)
 	fighter.damaged.connect(_on_damaged)
 	fighter.staggered.connect(_on_staggered)
 	fighter.died.connect(_on_died)
 	fighter.dodge_started.connect(_on_dodge)
 	fighter.kicked.connect(_kick)
+	_skeleton_ref = skeleton
 	if skeleton:
 		WeaponVisual.attach(skeleton, weapon_id)
 		var drv: SkeletonModifier3D = SwingDriver.new()
@@ -100,7 +123,13 @@ func _on_attack_started(direction: String) -> void:
 	var w := fighter.weapon()
 	# With a swing driver the arm is moved by code, every blow its own arc.
 	if anim and (driver == null or not driver.active):
-		anim.play_action(ATTACK_CLIPS.get(direction, &"atk_right"), (w.windup + w.release + w.recover) * 1.15)
+		var clip: StringName = ATTACK_CLIPS.get(direction, &"atk_right")
+		_clip_len = anim.clip_length(clip)
+		_clip_contact = _clip_len * float(CLIP_CONTACT.get(direction, 0.2))
+		_clip_t = 0.0
+		_clip_driving = _clip_len > 0.0
+		anim.play_action(clip, (w.windup + w.release + w.recover) * 1.15)
+		_clip_tick(0.0)
 
 
 func _on_block_changed(blocking: bool, _direction: String) -> void:
@@ -209,8 +238,161 @@ func _on_died() -> void:
 		anim.play_death()
 
 
+func _blade_points() -> Array:
+	var hold: Node3D = _skeleton_ref.get_node_or_null("WeaponInHand") if _skeleton_ref else null
+	if hold == null or not hold.has_meta(&"blade") or not hold.is_inside_tree():
+		return []
+	var pts: Array = hold.get_meta(&"blade")
+	return [hold.global_transform * (pts[0] as Vector3), hold.global_transform * (pts[1] as Vector3)]
+
+
+## How far this fighter's steel really reaches from its body: arm plus blade.
+## Falls back to the weapon table when there is no traced blade.
+func blade_reach() -> float:
+	var hold: Node3D = _skeleton_ref.get_node_or_null("WeaponInHand") if _skeleton_ref else null
+	if hold == null or not hold.has_meta(&"blade"):
+		return fighter.weapon().reach
+	var pts: Array = hold.get_meta(&"blade")
+	var scale: float = hold.global_transform.basis.get_scale().x
+	var blade_len: float = (pts[1] as Vector3).length() * scale
+	var arm: float = 0.55 * (body.get("_cfg").scale if body.get("_cfg") != null else 1.0)
+	return arm + blade_len
+
+
+func _begin_swing(direction: String) -> void:
+	var pts := _blade_points()
+	if pts.is_empty():
+		_strike(direction)
+		return
+	_tracing = true
+	_closest = INF
+	_trace_dir = direction
+	_trace_prev = pts
+	_trace_hit = {}
+
+
+## When each attack clip's blade is furthest forward, as a share of the clip
+## (measured with tests/probe_swing_paths.gd). The clip is driven in three
+## stretches so that moment falls inside the game's strike window: the lead-in
+## fills the wind-up (a slow, readable tell), the cut plays inside the release,
+## and the follow-through fills the recovery. Like an animation notify window.
+const CLIP_CONTACT := {"right": 0.11, "left": 0.17, "overhead": 0.32, "thrust": 0.14}
+const CUT_BEFORE := 0.06   ## clip seconds of the cut played before the window opens
+const CUT_AFTER := 0.16    ## and after it closes
+var _clip_len := 0.0
+var _clip_contact := 0.0
+var _clip_t := 0.0
+var _clip_driving := false
+
+
+func _clip_tick(delta: float) -> void:
+	if not _clip_driving or anim == null:
+		return
+	var target := 0.0
+	match fighter.state:
+		"windup":
+			target = maxf(0.0, _clip_contact - CUT_BEFORE)
+		"release":
+			target = minf(_clip_len, _clip_contact + CUT_AFTER)
+		"recover":
+			target = _clip_len
+		_:
+			_clip_driving = false
+			return
+	var left: float = maxf(fighter.phase_left(), 0.02)
+	var rate := clampf((target - _clip_t) / left, 0.03, 4.0)
+	anim.set_action_rate(rate)
+	_clip_t += rate * delta
+
+
+## Runs on the internal physics tick, so a subclass's own _physics_process
+## (the player's) can't switch the trace off by overriding it.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_READY:
+		set_physics_process_internal(true)
+	elif what == NOTIFICATION_INTERNAL_PHYSICS_PROCESS:
+		_clip_tick(get_physics_process_delta_time())
+		_trace_tick()
+
+
+func _trace_tick() -> void:
+	if not _tracing:
+		return
+	if not is_instance_valid(body) or not body.is_inside_tree():
+		_tracing = false
+		return
+	var pts := _blade_points()
+	# The authored swing's cut runs a little later than the game's release window,
+	# so the blade stays live into the first part of the recovery (measured by the
+	# play-test bot: release-only traced 5 of 8 player blows, 3 of 8 enemy blows).
+	var live: bool = fighter.state == "release" or (fighter.state == "recover" and fighter.phase_progress() < TRACE_INTO_RECOVER)
+	if live and not pts.is_empty():
+		_sweep(_trace_prev, pts)
+		_trace_prev = pts
+		return
+	# The blow is over (or broken off). A completed swing that traced nobody, with
+	# someone standing in reach, still lands the old way.
+	_tracing = false
+	if _trace_hit.is_empty() and _closest < INF:
+		miss_gaps.append(snappedf(_closest, 0.01))
+	if fighter.state in ["recover", "idle"] and _trace_hit.is_empty() and _closest <= NEAR_MISS:
+		var before := hits_shown
+		_strike(_trace_dir)
+		if hits_shown > before:
+			fallback_hits += 1
+
+
+func _sweep(a: Array, b: Array) -> void:
+	for other in get_tree().get_nodes_in_group(&"combatants"):
+		if other == self or other.team == team or not other.fighter.is_alive() or _trace_hit.has(other):
+			continue
+		if not is_instance_valid(other.body) or not other.body.is_inside_tree():
+			continue
+		var feet: Vector3 = other.body.global_position
+		if feet.distance_to(body.global_position) > 3.6:
+			continue
+		var s: float = other.body.get("_cfg").scale if other.body.get("_cfg") != null else 1.0
+		var low := feet + Vector3(0, 0.25 * s, 0)
+		var high := feet + Vector3(0, 1.72 * s, 0)
+		var touched := false
+		var at := Vector3.ZERO
+		for i in TRACE_SUBSTEPS:
+			var t := float(i + 1) / float(TRACE_SUBSTEPS)
+			var hilt: Vector3 = (a[0] as Vector3).lerp(b[0], t)
+			var tip: Vector3 = (a[1] as Vector3).lerp(b[1], t)
+			for k in TRACE_SAMPLES:
+				var p := hilt.lerp(tip, 0.15 + 0.85 * float(k) / float(TRACE_SAMPLES - 1))
+				var on_axis := Geometry3D.get_closest_point_to_segment(p, low, high)
+				_closest = minf(_closest, p.distance_to(on_axis) - BODY_RADIUS)
+				if p.distance_to(on_axis) < BODY_RADIUS:
+					touched = true
+					at = p
+					break
+			if touched:
+				break
+		if not touched:
+			continue
+		_trace_hit[other] = true
+		var h: float = (at.y - feet.y) / s
+		fighter.strike_zone = "head" if h > 1.45 else ("legs" if h < 0.85 else "torso")
+		_contact = at
+		_strike(_trace_dir, other)
+		fighter.strike_zone = ""
+		_contact = Vector3.ZERO
+		trace_hits += 1
+		if not fighter.sweeping:
+			# The blade stops in the first body it meets.
+			_tracing = false
+			return
+
+
+var _contact := Vector3.ZERO
+var _skeleton_ref: Skeleton3D = null
+
+
 ## The blade is live: everyone on another team, in reach and in front, is struck.
-func _strike(direction: String) -> void:
+## With `only`, the blade trace already decided: strike just that one, where it touched.
+func _strike(direction: String, only: Node = null) -> void:
 	if not is_instance_valid(body) or not body.is_inside_tree():
 		return
 	var reach: float = fighter.weapon().reach + EXTRA_REACH
@@ -220,15 +402,18 @@ func _strike(direction: String) -> void:
 	for other in get_tree().get_nodes_in_group(&"combatants"):
 		if other == self or other.team == team or not other.fighter.is_alive():
 			continue
+		if only != null and other != only:
+			continue
 		if not is_instance_valid(other.body) or not other.body.is_inside_tree():
 			continue
 		var to: Vector3 = other.body.global_position - body.global_position
 		to.y = 0.0
 		var dist := to.length()
-		if dist > reach:
-			continue
-		if dist > 0.05 and forward.dot(to / dist) < ARC_COS and not fighter.sweeping:
-			continue
+		if only == null:
+			if dist > reach:
+				continue
+			if dist > 0.05 and forward.dot(to / dist) < ARC_COS and not fighter.sweeping:
+				continue
 		# Two blows meeting in the air, face to face: the blades bounce off each other.
 		var of: Node = other.fighter
 		var meeting: bool = (of.state == "windup" and of.phase_left() < 0.1) or (of.state == "release" and of.phase_progress() < 0.25)
@@ -265,6 +450,8 @@ func _strike(direction: String) -> void:
 		if result.outcome in ["hit", "blocked", "parried"]:
 			# Chest height for a wound; between the two for steel on steel.
 			var at: Vector3 = other.body.global_position + Vector3(0, 1.25, 0) - to.normalized() * (0.25 if result.outcome == "hit" else 0.55)
+			if _contact != Vector3.ZERO:
+				at = _contact
 			HitFx.spawn(body.get_parent(), at, result.outcome, -to)
 			hits_shown += 1
 		if result.outcome == "hit" and other.body.has_method("push"):

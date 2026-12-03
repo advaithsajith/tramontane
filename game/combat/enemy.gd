@@ -261,7 +261,8 @@ func _physics_process(delta: float) -> void:
 		var dist := to.length()
 		var dir := to / maxf(dist, 0.001)
 		rotation.y = lerp_angle(rotation.y, atan2(-dir.x, -dir.z), minf(1.0, delta * 9.0))
-		var reach: float = f.weapon().reach
+		# Attack from where the arm and blade really reach (the blade trace decides hits).
+		var reach: float = minf(f.weapon().reach, combat.blade_reach())
 		var busy := f.state != "idle"
 		var keep: float = _cfg.get("keep", 0.0)
 		_last_target = target
@@ -385,7 +386,12 @@ func _think(delta: float, target: Node, dist: float, reach: float) -> void:
 		var heavy_blow: bool = _rng.randf() < 0.25 * float(_cfg.guard) + float(_cfg.get("heavies", 0.0))
 		if not _my_turn(target):
 			return
-		if f.start_attack(Rules.DIRECTIONS[_rng.randi() % 4], heavy_blow):
+		# Pick a blow that reaches: overheads and left cuts are shorter than right
+		# cuts and thrusts (measured by the reach play-test).
+		var dirs: Array = Rules.DIRECTIONS
+		if dist > 1.15 * _cfg.scale:
+			dirs = ["right", "thrust", "left"] if dist < 1.35 * _cfg.scale else ["right", "thrust"]
+		if f.start_attack(dirs[_rng.randi() % dirs.size()], heavy_blow):
 			_swing_clock[target.get_instance_id()] = _game_time()
 			_cooldown = _rng.randf_range(0.7, 1.5) / _cfg.aggression
 	# Knights sometimes feint to draw out a parry.

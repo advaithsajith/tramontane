@@ -196,6 +196,7 @@ func run(t) -> void:
 	pc.fighter.revive()
 	pc.attack("right")
 	await _wait(t, 1.3)
+	print("PROBE gaps=", pc.miss_gaps, " traced=", pc.trace_hits, " fb=", pc.fallback_hits, " reach=", pc.blade_reach(), " dist=", player.global_position.distance_to(cook.global_position))
 	t.check(story.bounty > 0, "hitting a townsperson sets a bounty")
 
 	for n in [cook, miller, guard_npc, player, ground]:

@@ -179,6 +179,17 @@ func play_action(clip: StringName, duration: float = 0.0) -> void:
 	tree.set(&"parameters/action/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 
+## Playback speed of the running one-off clip (the combatant steers it phase by phase).
+func set_action_rate(rate: float) -> void:
+	if has_combat:
+		tree.set(&"parameters/action_rate/scale", rate)
+
+
+## Native length of a clip in seconds, 0 if missing.
+func clip_length(clip: StringName) -> float:
+	return _ap.get_animation(clip).length if _ap.has_animation(clip) else 0.0
+
+
 func stop_action() -> void:
 	if has_combat:
 		tree.set(&"parameters/action/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)

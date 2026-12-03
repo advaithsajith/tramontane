@@ -37,7 +37,43 @@ static func attach(skeleton: Skeleton3D, weapon_id: String) -> Node3D:
 	model.rotation_degrees = cfg.rotation
 	var k: float = cfg.scale * (0.7 if weapon_id == "goblin_blade" else (1.3 if weapon_id == "longsword" else 1.0))
 	model.scale = Vector3.ONE * k
+	_measure_blade(hold, model)
 	# The sheathed sword at the hip is the same weapon; it is now in the hand.
 	for mesh in skeleton.find_children("sword", "MeshInstance3D", true, false):
 		mesh.visible = false
 	return hold
+
+
+## Finds the weapon's long axis from its meshes and stores the hilt and tip as
+## points in the hand attachment's space (meta "blade" = [hilt, tip]), for the
+## blade trace. The hilt is the end nearer the hand.
+static func _measure_blade(hold: Node3D, model: Node3D) -> void:
+	var box := AABB()
+	var first := true
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		if m.mesh == null:
+			continue
+		# Transform from the mesh into the hold's space, through the local chain.
+		var xf := Transform3D.IDENTITY
+		var n: Node = m
+		while n != hold and n is Node3D:
+			xf = (n as Node3D).transform * xf
+			n = n.get_parent()
+		var b := xf * m.mesh.get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	if first:
+		return
+	var axis := box.get_longest_axis_index()
+	var c := box.get_center()
+	var a := c
+	var z := c
+	a[axis] = box.position[axis]
+	z[axis] = box.end[axis]
+	if a.length() > z.length():
+		var t := a
+		a = z
+		z = t
+	hold.set_meta(&"blade", [a, z])
+

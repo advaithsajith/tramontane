@@ -59,6 +59,8 @@ var sweeping := false
 var _timer := 0.0
 ## Crouched: a cut or thrust goes for the legs.
 var low := false
+## Set by a blade trace just before a blow is resolved: where the steel touched.
+var strike_zone := ""
 ## Seconds left limping from a leg wound.
 var limp := 0.0
 ## Where the last blow that landed on this fighter struck.
@@ -252,7 +254,8 @@ func receive(attack_weapon: String, attack_direction: String, attacker: Node = n
 		return {"outcome": "dodged", "damage": 0.0}
 	var a_unblockable: bool = attacker != null and attacker.get("unblockable") == true
 	var a_heavy: bool = attacker != null and attacker.get("heavy") == true
-	var hit_zone := Rules.zone(attack_direction, attacker != null and attacker.get("low") == true)
+	var forced: String = String(attacker.get("strike_zone")) if attacker != null and attacker.get("strike_zone") != null else ""
+	var hit_zone := forced if forced != "" else Rules.zone(attack_direction, attacker != null and attacker.get("low") == true)
 	var result := Rules.resolve(attack_weapon, attack_direction, armour_id,
 		state == "block", block_direction, block_age, a_unblockable, hit_zone, randf() if glancing else 1.0, a_heavy)
 	var a_riposte: bool = attacker != null and attacker.get("riposte") == true

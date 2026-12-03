@@ -59,6 +59,8 @@ func _exit_tree() -> void:
 # --- navigation ---
 
 func show_page(p: String) -> void:
+	if p != "" and OS.get_cmdline_user_args().has("--trace-menu"):
+		print("MENUTRACE open ", p, " by ", get_stack())
 	if p != "" and not _pages.has(p):
 		return
 	if p == "journal":
@@ -111,6 +113,8 @@ func start_arena() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if OS.get_cmdline_user_args().has("--trace-menu") and event.is_action_pressed(&"ui_cancel"):
+		print("MENUTRACE ui_cancel from ", event)
 	if event.is_action_pressed(&"ui_cancel"):
 		toggle_pause()
 		get_viewport().set_input_as_handled()

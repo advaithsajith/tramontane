@@ -121,9 +121,7 @@ func dismount() -> void:
 	rider = null
 	gait = 0
 	galloping = false
-	# Step down on the left side, clear of the horse.
-	var side := global_transform.basis.x * -1.2
-	p.set_riding(null, global_position + side + Vector3(0, 0.3, 0))
+	p.set_riding(null, _step_down_spot())
 
 
 ## Riding controls, also used by tests: throttle -1/0/+1 changes gait once,
@@ -193,3 +191,23 @@ func _play(clip: String, rate: float) -> void:
 		_ap.play(clip, 0.25)
 		_clip = clip
 	_ap.speed_scale = rate
+
+
+## Where the rider steps down: the left side, else the right, else behind, at
+## the height of the ground there (a plain offset buried the knight on slopes).
+func _step_down_spot() -> Vector3:
+	var space := get_world_3d().direct_space_state
+	var b := global_transform.basis
+	for off in [b.x * -1.3, b.x * 1.3, b.z * 2.2, b.x * -2.0]:
+		var at: Vector3 = global_position + off
+		var down := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 4.0, at + Vector3.DOWN * 8.0, 1)
+		var hit := space.intersect_ray(down)
+		if hit.is_empty():
+			continue
+		var feet: Vector3 = hit.position + Vector3(0, 0.08, 0)
+		# Room to stand: nothing solid between the knees and above the head.
+		var body_q := PhysicsRayQueryParameters3D.create(feet + Vector3.UP * 0.4, feet + Vector3.UP * 1.8, 1)
+		if space.intersect_ray(body_q).is_empty():
+			return feet
+	return global_position + Vector3(0, 1.5, 0)
+

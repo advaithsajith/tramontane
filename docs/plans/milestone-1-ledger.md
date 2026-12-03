@@ -104,4 +104,4 @@ Trailer: game/core/trailer.gd (scripted camera tour + bot-fought arena wave), re
 - Road: terrain roughness is at least 0.82 and specular is 0.3, so it is matte.
 - Knight editor: the chosen swatch keeps a gold border, captions name the colour, and the camera frames the knight closer.
 - The "headless bug" was not found; it needs the owner to say where they saw it.
-- Headless knight (owner: "on my knight"): an enemy's beheading finisher hid the player's helm and coif, and revive never showed them again. `gore.restore_head()` now runs in `combatant.revive()`; there is a test in test_fight. Released as delta.
+- Headless knight (owner: "on my knight"): an enemy's beheading finisher hid the player's helm and coif, and revive never showed them again. `gore.restore_head()` now runs in `combatant.revive()`; there is a test in test_fight. Not released yet (the owner said to research and play-test first).

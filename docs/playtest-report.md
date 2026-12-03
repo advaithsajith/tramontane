@@ -35,3 +35,32 @@ Fix bugs 1-3 using the researched approaches, re-run all five bot play-throughs 
 - Snaiel's lock-on and parry components;
 - an attack-token autoload;
 - blade traces.
+
+---
+
+# Round 2 — 2026-12-03: fixes, each verified by the bot
+
+| Change | Basis (see research-log) | Bot result after |
+|---|---|---|
+| **Arena clears the yard:** townsfolk and guards leave during a fight and return after | Bug 1 above | Most attackers at once 3 → 1; deaths 2 → 0; damage 256 → 105; reached wave 3; no bounty |
+| **Dismount lands on solid ground:** tries left, right and behind, with a raycast to the ground and a headroom check | Godot `intersect_ray` docs | Not yet re-run; the horse scenario is next in round 3 |
+| **Pause menu opening by itself:** a trace now prints who opens it | Bug 3 | Has not happened again in 6 arena runs; the trace stays on |
+| **Blade-trace hit detection:** the sword's hilt-to-tip line is swept each physics frame, sub-stepped, against body capsules. Hit location comes from where the steel touched. A miss within 0.35 m still counts; anything further is a whiff | UE5 socket-to-socket trace; Godot ShapeCast3D and `intersect_shape` docs; DEV warning about overlap hitboxes | Player blows found by the blade: 10 of 12 |
+| **Swing clips aligned to the strike window**, notify-style: the lead-in fills the wind-up, the cut plays inside the release, the follow-through fills the recovery | Measured with `tests/probe_swing_paths.gd`: before, three of four clips cut during the *wind-up* (contact at 11-17% of the clip; the window is at 40%) | All four now reach furthest forward inside the window |
+| **Enemies attack from their real reach** (arm plus measured blade) and pick a blow that can reach | Reach play-test | Overheads are no longer thrown from 1.5 m |
+| **Trace runs on the internal physics tick** | Found while testing: the player's own physics function had overridden it, so the player's blade was never traced | Fixed |
+
+**Reach, measured with a clean yard** (training dummy, real mouse-flick input):
+
+| Distance | Right | Left | Overhead | Thrust |
+|---|---|---|---|---|
+| 1.0 m | hit | hit | hit | hit |
+| 1.3 m | hit | hit | miss (0.37 m) | hit |
+| 1.6 m | hit | miss (0.42 m) | miss (0.67 m) | hit |
+
+That's 9 of 12. The misses are real out-of-reach swings, not timing faults.
+
+**Still open:**
+- The camera came within 0.23 m of the knight at one spot in the yard, around (-5, -3.5), probably a wall or the well.
+- Death ragdolls and hit reactions (active ragdoll) are next.
+- Then the full play-through set again: horse, traverse, quest, town, arena and reach.

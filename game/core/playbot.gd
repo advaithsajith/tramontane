@@ -152,6 +152,8 @@ func _run() -> void:
 			await _quest()
 		"town":
 			await _town()
+		"reach":
+			await _reach()
 	_watch_common()
 	_save()
 	note("END", "%d checks, %d failed" % [checks.size(), checks.values().filter(func(c): return not c.ok).size()])
@@ -248,7 +250,11 @@ func _arena() -> void:
 					and e.global_position.distance_to(_player.global_position) < 3.5:
 				n += 1
 		max_swingers = maxi(max_swingers, n)
-		min_cam = minf(min_cam, _player._rig.closeness())
+		var cl: float = _player._rig.closeness()
+		if cl < min_cam:
+			min_cam = cl
+			if cl < 1.0:
+				note("CAMERA", "%.2f m from the knight at %s" % [cl, _v(_player.global_position)])
 		if foe == null:
 			await frames(5)
 			continue
@@ -284,6 +290,15 @@ func _arena() -> void:
 	check("enemies take turns (at most 1 swinging at once)", max_swingers <= 1, "max %d at once" % max_swingers)
 	check("camera never jammed into the knight", min_cam > 1.0, "closest %.2f m" % min_cam)
 	check("my blows land", landed[0] >= 3, "%d hits in 45 s" % landed[0])
+	var et := 0
+	var ef := 0
+	for e in get_tree().get_nodes_in_group(&"enemies"):
+		et += e.combat.trace_hits
+		ef += e.combat.fallback_hits
+		if not e.combat.miss_gaps.is_empty():
+			note("INFO", "%s blade missed the body by (m): %s" % [e.kind, str(e.combat.miss_gaps)])
+	note("INFO", "blade trace: player %d traced / %d fallback; enemies still in the yard %d traced / %d fallback" % [pc.trace_hits, pc.fallback_hits, et, ef])
+	check("most of my blows are found by the blade itself", pc.trace_hits >= pc.fallback_hits, "%d traced, %d fallback" % [pc.trace_hits, pc.fallback_hits])
 	note("INFO", "took %.0f damage, died %d times, arena wave %s" % [taken[0], deaths, str(arena.wave) if arena else "-"])
 
 
@@ -377,3 +392,47 @@ func _save() -> void:
 	var f := FileAccess.open(out_path, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify({"scenario": scenario, "checks": checks, "log": log}, "  "))
+
+
+## Swings at a training dummy (a passive bandit) at three distances, each of the
+## four directions picked with a mouse flick, and logs hit or miss and how close
+## the blade came. Tells us whether the blade trace and the swing clips line up.
+func _reach() -> void:
+	var pc: Node = _player.get_node("Combat")
+	var flicks := {"right": Vector2(70, 0), "left": Vector2(-70, 0), "overhead": Vector2(0, -60), "thrust": Vector2(0, 60)}
+	# A clean range: clear the yard of townsfolk and guards, as the arena does.
+	var arena := get_tree().get_first_node_in_group(&"arena")
+	if arena:
+		arena._clear_yard()
+	var hits := 0
+	var tries := 0
+	for dist in [1.0, 1.3, 1.6]:
+		for dir in flicks:
+			var dummy: CharacterBody3D = load("res://combat/enemy.gd").new()
+			dummy.kind = "bandit"
+			dummy.passive = true
+			var fwd := Vector3(-sin(float(_player.look_yaw)), 0, -cos(float(_player.look_yaw)))
+			_player.get_parent().add_child(dummy)
+			dummy.global_position = _player.global_position + fwd * dist
+			dummy.look_at(_player.global_position, Vector3.UP)
+			await secs(0.6)
+			var before: float = dummy.combat.fighter.health
+			var gaps_before: int = pc.miss_gaps.size()
+			pc.fighter.stamina = pc.fighter.max_stamina
+			mouse_move(flicks[dir])
+			await frames(1)
+			var state_before: String = pc.fighter.state
+			await tap(&"attack")
+			var started: String = pc.fighter.state
+			await secs(1.4)
+			var hit: bool = dummy.combat.fighter.health < before
+			var gap: String = str(pc.miss_gaps[gaps_before]) if pc.miss_gaps.size() > gaps_before else "-"
+			tries += 1
+			if hit:
+				hits += 1
+			note("REACH", "%.1f m %s: %s (closest miss %s m; state %s -> %s)" % [dist, dir, "HIT" if hit else "miss", gap, state_before, started])
+			dummy.queue_free()
+			# Mouse flicks turned the view: turn back to the original heading.
+			mouse_move(-flicks[dir])
+			await secs(0.3)
+	check("swings land on a dummy within reach", hits >= 8, "%d of %d" % [hits, tries])
