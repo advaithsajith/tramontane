@@ -20,6 +20,10 @@ const WEAPONS := {
 		"kinds": {"left": "crush", "right": "crush", "overhead": "crush", "thrust": "pierce"}},
 	"goblin_blade": {"damage": 14.0, "reach": 1.1, "windup": 0.3, "release": 0.18, "recover": 0.4, "stamina": 12.0,
 		"kinds": {"left": "cut", "right": "cut", "overhead": "cut", "thrust": "pierce"}},
+	# Bare hands. Before this entry existed, "fists" silently fell back to the
+	# arming sword, so townsfolk hit like armed knights.
+	"fists": {"damage": 9.0, "reach": 0.8, "windup": 0.2, "release": 0.12, "recover": 0.28, "stamina": 8.0,
+		"kinds": {"left": "crush", "right": "crush", "overhead": "crush", "thrust": "crush"}},
 }
 
 ## Share of each kind of damage that gets through.

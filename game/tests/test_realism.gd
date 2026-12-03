@@ -14,6 +14,11 @@ func _fighter(t, armour := "mail") -> Node:
 
 
 func run(t) -> void:
+	# --- bare hands are their own weapon (they used to fall back to the sword) ---
+	t.check(Rules.WEAPONS.has("fists") and Rules.WEAPONS["fists"].damage < Rules.WEAPONS["arming_sword"].damage * 0.5,
+		"fists are a weapon of their own, far weaker than a sword")
+	t.check(Rules.WEAPONS["fists"].reach < 1.0, "and short")
+
 	# --- zones ---
 	t.check(Rules.zone("overhead") == "head" and Rules.zone("left") == "torso" and Rules.zone("right", true) == "legs",
 		"overheads find the head, cuts the body, low cuts the legs")
