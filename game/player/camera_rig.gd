@@ -13,7 +13,9 @@ extends Node3D
 @export var side_clearance := 0.3
 ## Eye position relative to the head bone: up, and forward along the look yaw.
 @export var eye_up := 0.08
-@export var eye_forward := 0.1
+## Measured: 0.1 put the eye 0.24 m ahead of the shoulders, beyond the sword arm's
+## reach (0.55 m), so first-person hands locked out right in front of the lens.
+@export var eye_forward := 0.0
 ## Space kept between the first-person camera and a wall in front of the head.
 @export var eye_clearance := 0.15
 ## How quickly the first-person camera catches up with the head bone, per second.

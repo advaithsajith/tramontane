@@ -30,8 +30,12 @@ const GUARD := Vector3(0.22, -0.08, 0.34)
 ## First person: the same blows laid out in front of the eyes, so the blade
 ## sweeps across the view. Camera terms: [right, up, forward] metres.
 const FP_ARCS := {
-	"left": [Vector3(0.46, 0.14, 0.22), Vector3(0.0, -0.04, 0.6), Vector3(-0.46, -0.24, 0.36)],
-	"right": [Vector3(-0.28, 0.12, 0.28), Vector3(0.05, -0.04, 0.62), Vector3(0.48, -0.22, 0.36)],
+	# Hands kept low and well out in front (slow-motion capture: at 0.22-0.36 m the
+	# gauntlet passed through the camera and the blade swept off-screen).
+	# Kept within the arm's reach of the shoulder (probe_fp_arm.gd), so the elbow bends
+	# naturally and the blade, not a locked-out fist, does the reaching.
+	"left": [Vector3(0.42, -0.04, 0.36), Vector3(0.0, -0.2, 0.42), Vector3(-0.34, -0.32, 0.34)],
+	"right": [Vector3(-0.34, -0.06, 0.36), Vector3(0.02, -0.2, 0.42), Vector3(0.4, -0.32, 0.34)],
 	"overhead": [Vector3(0.16, 0.16, 0.38), Vector3(0.06, 0.06, 0.56), Vector3(0.05, -0.36, 0.5)],
 	"thrust": [Vector3(0.26, -0.2, 0.24), Vector3(0.12, -0.08, 0.74), Vector3(0.12, -0.08, 0.76)],
 }
@@ -237,10 +241,20 @@ func _first_person(sk: Skeleton3D, _delta: float) -> void:
 		# forward as an overhead comes down.
 		var out: Vector3
 		match String(fighter.direction):
-			"left":
-				out = Vector3(-0.85, 0.12, 0.5)
-			"right":
-				out = Vector3(0.85, 0.12, 0.5)
+			"left", "right":
+				# The tip leads the slash round: back over the starting shoulder,
+				# straight ahead at the moment of contact (mid-swing), out past
+				# the far side at the end. Pointing it sideways throughout (as
+				# before) left the tip short of anyone in front (reach play-test:
+				# side cuts missed at 1.3 m by up to 0.9 m).
+				var sweep: float = -1.0 if String(fighter.direction) == "left" else 1.0
+				var t: float = 0.0
+				if state == "release":
+					t = pow(p, 0.75)
+				elif state == "recover":
+					t = 1.0
+				var ang: float = deg_to_rad(lerpf(-105.0, 80.0, t)) * sweep
+				out = Vector3(sin(ang), lerpf(0.25, 0.02, t), cos(ang))
 			_:
 				var down: float = p if state == "release" else (1.0 if state == "recover" else 0.0)
 				out = Vector3(-0.05, lerpf(0.9, -0.35, down), lerpf(-0.1, 0.9, down))

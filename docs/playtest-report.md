@@ -64,3 +64,28 @@ That's 9 of 12. The misses are real out-of-reach swings, not timing faults.
 - The camera came within 0.23 m of the knight at one spot in the yard, around (-5, -3.5), probably a wall or the well.
 - Death ragdolls and hit reactions (active ragdoll) are next.
 - Then the full play-through set again: horse, traverse, quest, town, arena and reach.
+
+---
+
+# Round 3 — 2026-12-03
+
+| Change | Evidence |
+|---|---|
+| **The camera ignores small props** (the well, barrels, carts are on physics layer 4); only walls, buildings and terrain stop it | Arena: the camera's closest approach went from 0.23 m to 3.16 m |
+| **The blade trace now covers everyone** | Arena: player 13 of 13 and enemies 20 of 20 hits found by the blade, no phantom hits |
+| **Death ragdolls** for normal-size fighters, adapted from godot-active-ragdoll (MIT, credited) | First try: a goblin (scale 0.72) blew apart, because Godot can't simulate scaled ragdoll bodies. Scaled fighters (goblins, shamans, brutes) keep the death clip; normal-size dummies fall and sprawl naturally (seen on video) |
+| **First person, side cuts:** the blade now rotates with its tip leading (back over the shoulder, ahead at contact, out past the far side) | First-person reach: 8 of 12 → 12 of 12 |
+| **First person, camera:** the eye was 0.24 m ahead of the shoulders, beyond the 0.55 m arm's reach, so the hands locked out in front of the lens. The eye moved back over the head, and the slash paths now sit within reach | `tests/probe_fp_arm.gd`. Reach is still 12 of 12 |
+
+**First person, honest state:** hits are right, but it doesn't *look* like Chivalry yet. In the wind-up the gauntlet fills the middle of the screen and the blade lies flat instead of being raised over the shoulder. Two tries failed:
+- tuning the code-driven arcs by hand;
+- showing the third-person animations from the head camera, which put the sword below the screen (Mordhau's true first person only works because its animations are made for it).
+
+The real fix is dedicated first-person swing animations: wind-up, cut and recovery for each direction, plus blocks, keyframed and tested in slow motion. That's a decision for the owner.
+
+**Tools added:**
+- `tests/probe_swing_paths.gd` (blade path per swing);
+- `tests/probe_fp_arm.gd` (first-person hand versus target);
+- bot `--wave=N`;
+- bot reach scenario with a cleared yard;
+- 120 fps slow-motion capture.
